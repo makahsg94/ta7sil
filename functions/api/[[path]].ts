@@ -1259,7 +1259,13 @@ const matched = match(method, segs)
     if (hit) {
       return new Response(hit, {
         status: 200,
-        headers: { ...SECURITY_HEADERS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-cache': 'hit' },
+        headers: {
+          ...SECURITY_HEADERS,
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-cache': 'hit',
+          'x-db': dbDriver(env),
+        },
       })
     }
   }
@@ -1281,6 +1287,7 @@ const matched = match(method, segs)
     const out = withSecurityHeaders(res)
     try {
       out.headers.set('x-db', dbDriver(env))
+      if (cacheInfo) out.headers.set('x-cache', 'miss')
     } catch {
       /* الهيدر للتشخيص بس */
     }
