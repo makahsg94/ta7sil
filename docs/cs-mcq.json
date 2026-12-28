@@ -1,0 +1,1101 @@
+{
+ "1": [
+  {
+   "n": 1,
+   "q": "What is the main func on of a computer? ما الوظيفة الأساسية للحاسب الآلي؟",
+   "options": [
+    "To receive, process, store, and produce data",
+    "To display images only",
+    "To store electricity",
+    "To replace human beings completely"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 2,
+   "q": "Which of the following represents the basic computer opera on cycle? أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+   "options": [
+    "Output → Input → Storage → Processing",
+    "Input → Processing → Output → Storage",
+    "Storage → Output → Input → Processing",
+    "Processing → Storage → Input → Output"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 3,
+   "q": "What is Data? ؟Dataما المقصود بالبيانات",
+   "options": [
+    "Processed informa on",
+    "Raw facts or values before processing",
+    "Computer programs",
+    "Output devices"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 4,
+   "q": "What is Informa on? ؟Informa onما المقصود بالمعلومات",
+   "options": [
+    "Raw data only",
+    "Unprocessed numbers",
+    "Processed data that has meaning",
+    "Electronic signals only"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 5,
+   "q": "Which of the following is Hardware? ؟Hardwareأي مما يلي يعتبر من الـ",
+   "options": [
+    "Windows",
+    "Microso Word",
+    "Keyboard",
+    "Web Browser"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 6,
+   "q": "Which of the following is So ware? ؟So wareأي مما يلي يعتبر من الـ",
+   "options": [
+    "CPU",
+    "RAM",
+    "Keyboard",
+    "Opera ng System"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 7,
+   "q": "Which device is an Input Device? أي جهاز مما يلي يعتبر جهاز إدخال؟",
+   "options": [
+    "Monitor",
+    "Printer",
+    "Keyboard",
+    "Speaker"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 8,
+   "q": "Which device is an Output Device? أي جهاز مما يلي يعتبر جهاز إخراج؟",
+   "options": [
+    "Mouse",
+    "Keyboard",
+    "Microphone",
+    "Monitor"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 9,
+   "q": "Why does a computer use the Binary System? لماذا يستخدم الكمبيوتر النظام الثنائي؟",
+   "options": [
+    "Because humans prefer numbers",
+    "Because electronic systems can represent two dis nguishable states",
+    "Because binary is easier to read",
+    "Because computers cannot store le ers"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 10,
+   "q": "Which two values are used in the Binary System? ما القيمتان المستخدمتان في النظام الثنائي؟",
+   "options": [
+    "1 and 2",
+    "0 and 1",
+    "0 and 9",
+    "2 and 10"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 11,
+   "q": "What does the term Bit mean? ؟Bitماذا يعني المصطلح",
+   "options": [
+    "Binary Digit",
+    "Basic Informa on Table",
+    "Binary Informa on Tool",
+    "Computer Byte"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 12,
+   "q": "How many bits are contained in one Byte? واحد؟Byte الموجودة فيBits كم عدد الـ",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 13,
+   "q": "What is a transistor? ما هو الترانزستور؟",
+   "options": [
+    "A storage device",
+    "An electronic component used to control electrical signals",
+    "An output device",
+    "A programming language"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 14,
+   "q": "A transistor can be simplified as an electronic: :يمكن تبسيط فكرة الترانزستور باعتباره",
+   "options": [
+    "Screen",
+    "Storage unit",
+    "Switch",
+    "Keyboard"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 15,
+   "q": "In a simplified digital representa on, ON can be represented by: : بـON يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "10"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 16,
+   "q": "Which component performs arithme c and logical opera ons? أي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+   "options": [
+    "ALU",
+    "Monitor",
+    "Keyboard",
+    "Printer"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 17,
+   "q": "What does CPU stand for? ؟CPUماذا يعني الاختصار",
+   "options": [
+    "Computer Processing U lity",
+    "Central Processing Unit",
+    "Central Program User",
+    "Computer Power Unit"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 18,
+   "q": "Which sequence correctly shows the rela onship between transistors and CPU? ؟CPUأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+   "options": [
+    "CPU → Transistors → Logic Gates",
+    "Transistors → Logic Gates → Electronic Circuits → CPU",
+    "Logic Gates → Keyboard → CPU",
+    "RAM → Transistors → Monitor"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 19,
+   "q": "How can a computer represent a character such as \"A\"? \" ؟A\"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+   "options": [
+    "By storing the physical shape of the le er",
+    "By using a digital character encoding",
+    "By storing the le er as electricity only",
+    "By conver ng it directly into an image"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 20,
+   "q": "Which statement best describes the main idea of this lecture? أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+   "options": [
+    "Computers only work with text",
+    "Computers only store informa on",
+    "Computers process different types of data using digital representa ons based on binary",
+    "Computers do not need hardware"
+   ],
+   "answer": "C"
+  }
+ ],
+ "2": [
+  {
+   "n": 1,
+   "q": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟ Which component is mainly responsible for execu ng instruc ons in a computer?",
+   "options": [
+    "RAM",
+    "CPU",
+    "HDD",
+    "Power Supply"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 2,
+   "q": "؟ALUما الوظيفة الأساسية للـ What is the main func on of the ALU?",
+   "options": [
+    "Storing files",
+    "Performing arithme c and logical opera ons",
+    "Controlling the monitor",
+    "Supplying electrical power"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 3,
+   "q": "؟Control Unitما الوظيفة الأساسية لوحدة التحكم What is the main func on of the Control Unit?",
+   "options": [
+    "Performing all calcula ons",
+    "Storing permanent files",
+    "Controlling and coordina ng CPU opera ons",
+    "Displaying images"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 4,
+   "q": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟ What is the correct order of the instruc on cycle?",
+   "options": [
+    "Execute → Decode → Fetch",
+    "Fetch → Decode → Execute",
+    "Decode → Execute → Fetch",
+    "Fetch → Execute → Decode"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 5,
+   "q": "في المعالج؟Core ماذا تعني كلمة What does the term Core mean in a CPU?",
+   "options": [
+    "A storage device",
+    "An independent processing unit inside the CPU",
+    "A type of RAM",
+    "A motherboard connector"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 6,
+   "q": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟ Which type of memory loses its contents when the computer is turned off?",
+   "options": [
+    "SSD",
+    "HDD",
+    "RAM",
+    "ROM"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 7,
+   "q": "؟RAMما الوظيفة الأساسية للـ What is the main func on of RAM?",
+   "options": [
+    "Permanent file storage",
+    "Temporarily storing data and programs currently being used",
+    "Genera ng electrical power",
+    "Displaying graphics"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 8,
+   "q": "أيهما أسرع عادةً؟ Which is generally faster?",
+   "options": [
+    "HDD",
+    "RAM",
+    "DVD",
+    "USB Flash Drive"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 9,
+   "q": "؟Cache Memoryما وظيفة What is the purpose of Cache Memory?",
+   "options": [
+    "Long-term file storage",
+    "Providing fast access to frequently needed data and instruc ons",
+    "Supplying power to the CPU",
+    "Connec ng the computer to the Internet"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 10,
+   "q": "؟CPU يكون عادةً الأقرب إلىCache أي مستوى من مستويات Which cache level is generally closest to the CPU?",
+   "options": [
+    "L1",
+    "L2",
+    "L3",
+    "HDD Cache"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 11,
+   "q": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟ Which storage device uses mechanical moving parts?",
+   "options": [
+    "NVMe SSD",
+    "SATA SSD",
+    "HDD",
+    "RAM"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 12,
+   "q": "؟SSDما المقصود بـ What does SSD stand for?",
+   "options": [
+    "Solid State Drive",
+    "System Storage Device",
+    "So ware System Drive",
+    "Serial Storage Data"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 13,
+   "q": "؟Motherboardما وظيفة الـ What is the main func on of the motherboard?",
+   "options": [
+    "To store all user files permanently",
+    "To connect and allow communica on between major computer components",
+    "To replace the CPU",
+    "To generate images only"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 14,
+   "q": "؟Power Supply Unit (PSU)ما وظيفة What is the func on of the Power Supply Unit (PSU)?",
+   "options": [
+    "Processing instruc ons",
+    "Storing data",
+    "Providing electrical power to computer components",
+    "Displaying video"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 15,
+   "q": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟ Which component is especially important for graphics processing and gaming?",
+   "options": [
+    "GPU",
+    "PSU",
+    "Keyboard",
+    "HDD"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 16,
+   "q": "في مواصفات جهاز؟GB DDR5 5600 ١٦ ماذا يعني What does 16GB DDR5 5600 mean in a computer specifica on?",
+   "options": [
+    "16GB of storage on an HDD",
+    "16GB RAM using DDR5 technology with a rated data rate of 5600 MT/s",
+    "5600GB of RAM",
+    "16 CPU cores"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 17,
+   "q": "؟TB NVMe SSD١ ماذا يعني What does 1TB NVMe SSD mean?",
+   "options": [
+    "1TB RAM",
+    "1TB of fast solid-state storage using the NVMe interface/protocol",
+    "1TB GPU memory",
+    "1TB CPU Cache"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 18,
+   "q": "؟F ماذا يعني الحرف، Intel Core i5-14400Fفي المواصفات In Intel Core i5-14400F, what does the le er F generally indicate?",
+   "options": [
+    "The CPU has a larger cache",
+    "The CPU does not include integrated graphics",
+    "The CPU has five cores",
+    "The CPU is designed only for laptops"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 19,
+   "q": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟ Which factor should be considered when comparing two CPUs?",
+   "options": [
+    "CPU name only",
+    "Number of cores only",
+    "Clock speed only",
+    "Architecture, cores, threads, cache, clock speed, genera on, and intended use"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 20,
+   "q": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟ What is the most important rule when buying computer components?",
+   "options": [
+    "Always buy the component with the biggest number",
+    "Always choose Core i7",
+    "Make sure the components are compa ble and balanced",
+    "Buy the most expensive motherboard"
+   ],
+   "answer": "C"
+  }
+ ],
+ "3": [
+  {
+   "n": 1,
+   "q": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟ Which number system is mainly used in everyday life?",
+   "options": [
+    "Binary",
+    "Decimal",
+    "Octal",
+    "Hexadecimal"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 2,
+   "q": "كم عدد الرموز التي يستخدمها النظام الثنائي؟ How many digits does the Binary Number System use?",
+   "options": [
+    "2",
+    "8",
+    "10",
+    "16"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 3,
+   "q": "ما الرقمان المستخدمان في النظام الثنائي؟ Which two digits are used in the Binary Number System?",
+   "options": [
+    "1 and 2",
+    "0 and 1",
+    "0 and 9",
+    "1 and 10"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 4,
+   "q": "ما أصغر وحدة للبيانات الرقمية؟ What is the smallest unit of digital data?",
+   "options": [
+    "Byte",
+    "Bit",
+    "KB",
+    "Word"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 5,
+   "q": "كمBit يوجد فيByte واحد؟ How many bits are there in one byte?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 6,
+   "q": "أي من الأرقام التالية يمثلBinary Number صحي ًحا؟ Which of the following is a valid binary number?",
+   "options": [
+    "1021",
+    "1234",
+    "101101",
+    "9081"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 7,
+   "q": "؟١٠١١2 ما القيمة العشرية للعدد الثنائي What is the decimal value of 10112?",
+   "options": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 8,
+   "q": "؟١٣ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 13?",
+   "options": [
+    "1010",
+    "1011",
+    "1100",
+    "1101"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 9,
+   "q": "النظام الثمانيOctal يعتمد على كم رقم؟ How many digits does the Octal system use?",
+   "options": [
+    "2",
+    "8",
+    "10",
+    "16"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 10,
+   "q": "ما الأرقام المسموح باستخدامها في النظام الثماني؟ Which digits are used in the Octal system?",
+   "options": [
+    "0–7",
+    "0–8",
+    "1–8",
+    "0–9"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 11,
+   "q": "كم رمزً ا يستخدم النظام السداسي عشرHexadecimal؟ How many symbols are used in the Hexadecimal system?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "16"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 12,
+   "q": "ماذا يمثل الرمزA فيHexadecimal؟ What does A represent in Hexadecimal?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 13,
+   "q": "ماذا يمثل الرمزF فيHexadecimal؟ What does F represent in Hexadecimal?",
+   "options": [
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 14,
+   "q": "لماذا يستخدمHexadecimal كثيرا في علوم الحاسب؟ ً Why is Hexadecimal commonly used in compu ng?",
+   "options": [
+    "لأنه أسهل في القراءة منBinary الطويل",
+    "رقم١٠٠ لأنه يستخدم",
+    "لأنه أسرع منCPU",
+    "لأنه نوع من الذاكرة"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 15,
+   "q": "كمBit يمكن تمثيلها برمزHexadecimal واحد؟ How many bits can be represented by one hexadecimal digit?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 16,
+   "q": "ما القيمة العشرية للحرفA فيASCII؟ What is the decimal ASCII value of the character A?",
+   "options": [
+    "64",
+    "65",
+    "66",
+    "97"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 17,
+   "q": "؟٦٥ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 65?",
+   "options": [
+    "01000001",
+    "01000010",
+    "01000101",
+    "10000001"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 18,
+   "q": "ما المشكلة الأساسية فيASCII؟ What is a major limita on of ASCII?",
+   "options": [
+    "ٍلا يمثل كل لغات العالم بشكل كاف",
+    "لا يستطيع تمثيل الأرقام",
+    "لا يستخدمBinary",
+    "لا يستخدم في الكمبيوتر"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 19,
+   "q": "ما الهدف الأساسي منUnicode؟ What is the main purpose of Unicode?",
+   "options": [
+    "زيادة سرعةCPU",
+    "تمثيل عدد كبير من الحروف والرموز من لغات مختلفة",
+    "زيادة حجمRAM",
+    "تخزين الملفات علىHDD"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 20,
+   "q": "ماUTF-8؟ What is UTF-8?",
+   "options": [
+    "نوع من أنواعCPU",
+    "نوع من أنواعRAM",
+    "طريقة شائعة لترميزUnicode",
+    "نظام تشغيل"
+   ],
+   "answer": "C"
+  }
+ ],
+ "4": [
+  {
+   "n": 1,
+   "q": "؟Logic Gatesما المقصود بالبوابات المنطقية What are Logic Gates?",
+   "options": [
+    "وحدات لتخزين الملفات",
+    "دوائر إلكترونية تنفذ عمليات منطقية",
+    "وحدات لتوصيل اإلنترنت",
+    "أجهزة إدخال البيانات"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 2,
+   "q": "المستخدمة في األمثلة؟AND كم عدد المدخالت في بوابة How many inputs does the AND Gate have in our examples?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 3,
+   "q": "؟1 يساويAND متى يكون خرج When does an AND Gate produce an output of 1?",
+   "options": [
+    "When both inputs are 0",
+    "When at least one input is 1",
+    "When both inputs are 1",
+    "When the inputs are different"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 4,
+   "q": "؟1 يساويOR متى يكون خرج When does an OR Gate produce an output of 1?",
+   "options": [
+    "When at least one input is 1",
+    "Only when both inputs are 0",
+    "Only when both inputs are 1",
+    "When the inputs are different only"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 5,
+   "q": "؟NOTما وظيفة بوابة What is the function of a NOT Gate?",
+   "options": [
+    "جمع رقمين",
+    "عكس قيمة المدخل",
+    "تخزين البيانات",
+    "مقارنة حجم الملفات"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 6,
+   "q": "؟1 القيمةXOR متى تنتج بوابة When does an XOR Gate produce an output of 1?",
+   "options": [
+    "When the inputs are equal",
+    "When both inputs are 0",
+    "When the inputs are different",
+    "Always"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 7,
+   "q": "؟AND 01 ما الناتج الصحيح للعملية What is the result of 1 AND 0?",
+   "options": [
+    "0",
+    "1",
+    "10",
+    "11"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 8,
+   "q": "؟OR 01 ما الناتج الصحيح للعملية What is the result of 1 OR 0?",
+   "options": [
+    "0",
+    "1",
+    "10",
+    "11"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 9,
+   "q": "؟NOT 1ما الناتج الصحيح للعملية What is the result of NOT 1?",
+   "options": [
+    "0",
+    "1",
+    "10",
+    "11"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 10,
+   "q": "؟XOR 11 ما الناتج الصحيح للعملية What is the result of 1 XOR 1?",
+   "options": [
+    "0",
+    "1",
+    "10",
+    "11"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 11,
+   "q": "؟1 + 1 ما ناتج الجمع الثنائي What is the result of binary addition 1 + 1?",
+   "options": [
+    "0",
+    "1",
+    "10",
+    "11"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 12,
+   "q": "في عملية الجمع الثنائي؟Carry ما المقصود بـ What does Carry mean in binary addition?",
+   "options": [
+    "رقم يتم حذفه",
+    "قيمة تنتقل إلى الخانة التالية",
+    "نوع من أنواع الذاكرة",
+    "NOTمدخل خاص ببوابة"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 13,
+   "q": "؟Half Adderما وظيفة What is the function of a Half Adder?",
+   "options": [
+    "جمع رقمين عشريين",
+    "ين ثنائيينBitجمع",
+    "تخزين البيانات",
+    "تنفيذ عمليات المقارنة فقط"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 14,
+   "q": "؟Half Adderما عدد المخرجات في How many outputs does a Half Adder have?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 15,
+   "q": "؟Half Adder فيSum أي بوابة تستخدم إلنتاج Which gate is used to produce the Sum in a Half Adder?",
+   "options": [
+    "AND",
+    "OR",
+    "NOT",
+    "XOR"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 16,
+   "q": "؟Half Adder فيCarry أي بوابة تستخدم إلنتاج Which gate is used to produce the Carry in a Half Adder?",
+   "options": [
+    "AND",
+    "OR",
+    "NOT",
+    "XOR"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 18,
+   "q": "؟Full Adderكم عدد المدخالت في How many inputs does a Full Adder have?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 19,
+   "q": "داخل المعالج؟ALU ما وظيفة What is the function of the ALU inside the CPU?",
+   "options": [
+    "تخزين الملفات",
+    "تنفيذ العمليات الحسابية والمنطقية",
+    "عرض الصور",
+    "تشغيل لوحة المفاتيح"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 20,
+   "q": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟ What is the correct sequence of the following components?",
+   "options": [
+    "CPU → ALU → Transistors → Logic Gates",
+    "Transistors → Logic Gates → Logic Circuits → ALU → CPU",
+    "ALU → Transistors → CPU → Logic Gates",
+    "Logic Gates → CPU → Transistors → ALU"
+   ],
+   "answer": "B"
+  }
+ ],
+ "5": [
+  {
+   "n": 1,
+   "q": "؟ Soundما المقصود بالصوت ?What is Sound",
+   "options": [
+    "موجات ضوئية",
+    "اهتزازات تنتقل خالل وسط مادي",
+    "إشارات رقمية فقط",
+    "بيانات مخزنة في الذاكرة"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 2,
+   "q": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?What type of signal represents natural sound",
+   "options": [
+    "Digital Signal",
+    "Binary Signal",
+    "Analog Signal",
+    "Logic Signal"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 3,
+   "q": "؟ Microphoneما وظيفة الميكروفون ?What is the function of a microphone",
+   "options": [
+    "تحويل الصوت إلى إشارة كهربائية",
+    "تحويل الصوت إلى صورة",
+    "تخزين الملفات الصوتية",
+    "ضغط البيانات الصوتية"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 4,
+   "q": "؟ ADCما المقصود بـ ?What does ADC stand for",
+   "options": [
+    "Audio Digital Control",
+    "Analog-to-Digital Converter",
+    "Automatic Data Control",
+    "Audio Device Connection"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 5,
+   "q": "ما وظيفةADC؟ What is the function of an ADC?",
+   "options": [
+    "تحويلDigital إلىAnalog",
+    "تحويلAnalog إلىDigital",
+    "تشغيل السماعات",
+    "تخزين الصوت فقط"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 6,
+   "q": "ما المقصود بعمليةSampling؟ What is Sampling?",
+   "options": [
+    "ضغط الملفات الصوتية",
+    "قياس اإلشارة الصوتية على فترات زمنية منتظمة",
+    "تشغيل الصوت من السماعة",
+    "حذف الضوضاء من التسجيل"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 7,
+   "q": "ماذا يعنيSampling Rate؟ What does Sampling Rate mean?",
+   "options": [
+    "عدد العينات في الثانية",
+    "عدد السماعات المستخدمة",
+    "حجم الملف الصوتي",
+    "عدد قنوات الصوت"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 8,
+   "q": "ما وحدة قياسSampling Rate؟ What is the unit used to measure Sampling Rate?",
+   "options": [
+    "Byte",
+    "Hertz",
+    "Meter",
+    "Volt"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 9,
+   "q": "ماذا يعنيSampling Rate 44.1 بقيمةkHz؟ What does a Sampling Rate of 44.1 kHz mean?",
+   "options": [
+    "44.1 samples per minute",
+    "44,100 samples per second",
+    "44,100 bits per second",
+    "44.1 bytes per second"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 10,
+   "q": "ما المقصود بـQuantization؟ What is Quantization?",
+   "options": [
+    "تحويل الصوت إلى صورة",
+    "تحديد أقرب مستوى رقمي لقيمة كل عينة",
+    "زيادة سرعة المعالج",
+    "تشغيل اإلشارة الصوتية"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 11,
+   "q": "ماذا يعنيBit Depth؟ What does Bit Depth mean?",
+   "options": [
+    "عدد العينات في الثانية",
+    "عددBits المستخدمة لتمثيل كل عينة",
+    "عدد قنوات الصوت",
+    "مدة التسجيل"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 12,
+   "q": "8 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 8-bit?",
+   "options": [
+    "128",
+    "256",
+    "512",
+    "1024"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 13,
+   "q": "16 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 16-bit?",
+   "options": [
+    "256",
+    "1,024",
+    "32,768",
+    "65,536"
+   ],
+   "answer": "D"
+  },
+  {
+   "n": 14,
+   "q": "ما الفرق األساسي بينSampling Rate وBit Depth؟ What is the main difference between Sampling Rate and Bit Depth?",
+   "options": [
+    "كالهما يقيس حجم الملف فقط",
+    "Sampling Rate و،يقيس عدد العيناتBit Depth يحدد مستويات تمثيل كل عينة",
+    "Sampling Rate و،يقيس عدد القنواتBit Depth يقيس مدة التسجيل",
+    "ال يوجد فرق بينهما"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 15,
+   "q": "ما وظيفةDAC؟ What is the function of a DAC?",
+   "options": [
+    "تحويلAnalog إلىDigital",
+    "تحويلDigital إلىAnalog",
+    "ضغط الصوت",
+    "تسجيل الصوت من الميكروفون"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 16,
+   "q": "ماذا يعنيMono Audio؟ What does Mono Audio mean?",
+   "options": [
+    "صوت بقناة واحدة",
+    "صوت بقناتين",
+    "صوت بدون بيانات",
+    "صوت مضغوط فقط"
+   ],
+   "answer": "A"
+  },
+  {
+   "n": 17,
+   "q": "ماذا يعنيStereo Audio؟ What does Stereo Audio mean?",
+   "options": [
+    "قناة صوتية واحدة",
+    "قناتان صوتيتان",
+    "أربع قنوات دائ ًما",
+    "صوت بدون ميكروفون"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 18,
+   "q": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟ Which of the following audio formats uses lossy compression?",
+   "options": [
+    "WAV",
+    "FLAC",
+    "MP3",
+    "PCM"
+   ],
+   "answer": "C"
+  },
+  {
+   "n": 19,
+   "q": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟ Which of the following formats uses lossless compression?",
+   "options": [
+    "MP3",
+    "FLAC",
+    "AAC",
+    "JPEG"
+   ],
+   "answer": "B"
+  },
+  {
+   "n": 20,
+   "q": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟ What is the correct sequence for recording and playing sound?",
+   "options": [
+    "Speaker → DAC → ADC → Microphone",
+    "Microphone → ADC → Digital Audio → DAC → Speaker",
+    "ADC → Microphone → Speaker → DAC",
+    "DAC → Digital Audio → Microphone → ADC"
+   ],
+   "answer": "B"
+  }
+ ]
+}

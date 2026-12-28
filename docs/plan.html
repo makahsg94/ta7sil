@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>خطة المنتج — منصة النظم والمعلومات</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif; color: #15181d; font-size: 10.5pt; line-height: 1.75; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.2px; }
+  .sub { color: #6d737c; font-size: 10pt; margin-bottom: 18px; }
+  h2 { font-size: 12.5pt; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e2ddd3; font-weight: 700; }
+  h3 { font-size: 10.5pt; margin: 14px 0 4px; font-weight: 700; color: #0f5148; }
+  p { margin: 0 0 8px; }
+  ul { margin: 0 0 8px; padding-inline-start: 16px; }
+  li { margin-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  th { text-align: right; background: #f6f3ec; font-weight: 700; padding: 6px 8px; border: 1px solid #e2ddd3; }
+  td { padding: 5px 8px; border: 1px solid #e8e3d9; vertical-align: top; }
+  .muted { color: #6d737c; }
+  .head { display: flex; align-items: flex-start; gap: 12px; border-bottom: 2px solid #0f5148; padding-bottom: 12px; }
+  .mark { width: 34px; height: 34px; border-radius: 8px; background: #0f5148; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13pt; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid #e2ddd3; border-radius: 6px; padding: 10px 12px; background: #fbfaf7; }
+  .box h3 { margin-top: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; border: 1px solid #cfe0db; background: #e9f1ee; color: #0b3d36; border-radius: 4px; padding: 0 6px; margin-inline-start: 4px; }
+  .warn { border-inline-start: 3px solid #b6852a; background: #fbf6ea; padding: 8px 12px; margin: 8px 0; }
+  code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; background: #f4f1ea; padding: 1px 4px; border-radius: 3px; direction: ltr; display: inline-block; }
+  .foot { margin-top: 22px; border-top: 1px solid #e2ddd3; padding-top: 8px; font-size: 8.5pt; color: #6d737c; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="mark">ن</div>
+  <div>
+    <h1>منصة النظم والمعلومات</h1>
+    <div class="sub">منصة تعلّم مستقلة — خطة المنتج قبل التنفيذ · 27 ديسمبر 2026</div>
+  </div>
+</div>
+
+<h2>1. المنتج في سطر واحد</h2>
+<p>منصة تعلم مستقلة لمجال «النظم والمعلومات»: مواد وفصول، ملخصات وملفات مراجعة، بنك أسئلة، وامتحانات بخمسة أنواع من الأسئلة، مع تصحيح ومتابعة أداء حقيقية. المنصة غير مرتبطة بأي معهد، ولا تحتوي على حسابات أو أسماء مدرسين أو دكاترة.</p>
+<p class="muted">المحتوى يبدأ فارغًا ويُرفع من لوحة الإدارة. لا تُنشأ مواد أو أسئلة أو إحصاءات مُختلقة، ولأغراض العرض فقط تُضاف «مادة تجريبية» موسومة بوضوح ويمكن حذفها بضغطة.</p>
+
+<h2>2. المعمارية التقنية</h2>
+<table>
+  <tr><th style="width:22%">الطبقة</th><th>القرار</th></tr>
+  <tr><td>الواجهة</td><td>React + Vite (تطبيق صفحة واحدة) عربي أولًا مع دعم RTL كامل، تعمل على Cloudflare Pages.</td></tr>
+  <tr><td>الـAPI</td><td>Cloudflare Pages Functions بـ TypeScript تحت <code>/api</code> على نفس النطاق: لا CORS، وكوكيز جلسة آمنة.</td></tr>
+  <tr><td>قاعدة البيانات</td><td>Cloudflare D1 (SQLite) — 21 جدولًا مع مفاتيح أجنبية وفهارس وقيود.</td></tr>
+  <tr><td>الملفات</td><td>روابط ملفات (PDF/Drive) تُدار من لوحة الإدارة. تخزين الملفات داخل المنصة (R2) يحتاج بطاقة دفع حتى في الخطة المجانية، فتُترك كخيار لاحق.</td></tr>
+  <tr><td>الجلسات</td><td>كوكي <code>HttpOnly; Secure; SameSite=Lax</code> + جلسات مخزّنة في D1 (7 أيام)، وتُلغى عند تغيير كلمة المرور.</td></tr>
+  <tr><td>كلمات المرور</td><td>PBKDF2‑SHA256 بـ 150 ألف تكرار ومِلح عشوائي لكل حساب، والمقارنة بزمن ثابت.</td></tr>
+  <tr><td>فصل الطبقات</td><td><code>http</code> (استجابة/تحقق/كوكيز)، <code>auth</code> (جلسات وصلاحيات)، <code>grading</code> (تصحيح)، <code>exams</code> (محرك الامتحانات)، <code>admin</code> (إدارة المحتوى والحسابات).</td></tr>
+</table>
+
+<h3>مبادئ الأمان المطبّقة</h3>
+<ul>
+  <li>الإجابات الصحيحة والتفسيرات لا تُرسل للواجهة قبل تسليم الامتحان؛ التصحيح يتم على السيرفر.</li>
+  <li>كل صلاحية تُفحص على السيرفر، ولا يُعتمد على الواجهة في أي قرار.</li>
+  <li>تحقق من صحة كل حقل، وحدود معدل على تسجيل الدخول (8 محاولات فاشلة/10 دقائق لكل IP).</li>
+  <li>منع الطلبات عبر المواقع الأخرى (SameSite + فحص Origin + JSON فقط).</li>
+</ul>
+
+<h2>3. قاعدة البيانات</h2>
+<div class="cols">
+  <div class="box">
+    <h3>الهوية والوصول</h3>
+    <ul>
+      <li><code>users</code> — الحساب، الدور، الحالة</li>
+      <li><code>sessions</code> — الجلسات (هاش التوكن فقط)</li>
+      <li><code>login_attempts</code> — حد المعدل</li>
+      <li><code>password_requests</code> — طلبات استعادة كلمة المرور</li>
+    </ul>
+    <h3>الهيكل الأكاديمي</h3>
+    <ul>
+      <li><code>academic_years</code> ← <code>semesters</code> ← <code>subjects</code></li>
+      <li><code>chapters</code> — فصول المادة وملخصاتها</li>
+      <li><code>enrollments</code> — تسجيل الطالب في مادة</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>المحتوى والأسئلة</h3>
+    <ul>
+      <li><code>resources</code> — ملخصات/محاضرات/مراجعات مرتبطة بمادة وفصل ومصدر</li>
+      <li><code>questions</code> — النوع، الصعوبة، التفسير، المصدر، الهدف التعليمي</li>
+      <li><code>question_options</code> — خيارات وإجابات صحيحة</li>
+      <li><code>question_pairs</code> — أزواج أسئلة المطابقة</li>
+    </ul>
+    <h3>الامتحانات والنتائج</h3>
+    <ul>
+      <li><code>exams</code> + <code>exam_questions</code> — الإعدادات واختيار الأسئلة ودرجاتها</li>
+      <li><code>attempts</code> + <code>attempt_questions</code> — محاولة بتجميد ترتيب الأسئلة</li>
+      <li><code>answers</code> — إجابة كل سؤال ودرجتها وملاحظة المصحح</li>
+      <li><code>activity</code>, <code>announcements</code>, <code>settings</code></li>
+    </ul>
+  </div>
+</div>
+<p class="muted">قيود مهمة: منع محاولتين مفتوحتين لنفس الامتحان (فهرس فريد جزئي)، حذف متتابع للمحتوى المرتبط، وقيود CHECK على الأدوار والحالات وأنواع الأسئلة.</p>
+
+<h2>4. الأدوار والصلاحيات</h2>
+<table>
+  <tr><th>القدرة</th><th style="width:16%">مسؤول عام</th><th style="width:16%">مدير محتوى</th><th style="width:16%">طالب</th></tr>
+  <tr><td>إدارة الحسابات والأدوار وإيقاف الحساب</td><td>✔</td><td>—</td><td>—</td></tr>
+  <tr><td>إعادة تعيين كلمات المرور</td><td>✔</td><td>—</td><td>—</td></tr>
+  <tr><td>إنشاء وتعديل المواد والترم والسنوات</td><td>✔</td><td>✔</td><td>—</td></tr>
+  <tr><td>رفع الملخصات والملفات ونشرها</td><td>✔</td><td>✔</td><td>—</td></tr>
+  <tr><td>بناء بنك الأسئلة وإنشاء الامتحانات</td><td>✔</td><td>✔</td><td>—</td></tr>
+  <tr><td>مشاهدة النتائج وتصحيح الأسئلة المقالية</td><td>✔</td><td>✔</td><td>—</td></tr>
+  <tr><td>الإعلانات</td><td>✔</td><td>✔</td><td>—</td></tr>
+  <tr><td>الدراسة، أداء الامتحانات، رؤية نتائجه فقط</td><td>✔</td><td>✔</td><td>✔</td></tr>
+</table>
+<p class="muted">لا يوجد دور «مدرّس» ولا أي حقل لأسماء مدرسين، بحسب طلبك.</p>
+
+<h2>5. الصفحات الرئيسية</h2>
+<div class="cols">
+  <div class="box">
+    <h3>واجهة الطالب</h3>
+    <ul>
+      <li>لوحة رئيسية: الترم الحالي، المواد، امتحانات متاحة، متوسط الدرجات، آخر نشاط، إعلانات</li>
+      <li>المواد: قائمة + صفحة مادة (نظرة عامة، فصول، ملخصات، امتحانات)</li>
+      <li>مكتبة الملخصات: بحث وتصفية بالنوع والمادة</li>
+      <li>الامتحانات: المتاح، تاريخ المحاولات، شاشة أداء الامتحان بمؤقت، شاشة النتيجة والمراجعة</li>
+      <li>أدائي: متوسطات، تطور الدرجات، أداء لكل مادة وفصل، أضعف الموضوعات</li>
+      <li>بحث شامل، حسابي، استعادة كلمة المرور</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>لوحة الإدارة</h3>
+    <ul>
+      <li>نظرة عامة: أعداد المحتوى، محاولات حديثة، ما يحتاج تصحيحًا</li>
+      <li>المواد والمحتوى: سنوات/ترم/مواد/فصول/ملفات</li>
+      <li>بنك الأسئلة: إنشاء بخمسة أنواع، تصفية، معاينة الإجابة</li>
+      <li>الامتحانات: الإعدادات، اختيار الأسئلة يدويًا أو تلقائيًا بالتصفية، النشر</li>
+      <li>النتائج: كل المحاولات، تصحيح الأسئلة المقالية بدرجة وملاحظة</li>
+      <li>الطلاب والحسابات، الإعلانات</li>
+    </ul>
+  </div>
+</div>
+
+<h2>6. اتجاه التصميم</h2>
+<p>هوية هادئة وجادّة تشبه منتجات العمل الحديثة: مساحة بيضاء دافئة، خطوط فاصلة رقيقة بدل الظلال والبطاقات المتكررة، تسلسل طباعي واضح، وحركة محدودة (140–220ms).</p>
+<table>
+  <tr><th style="width:24%">العنصر</th><th>القرار</th></tr>
+  <tr><td>اللوحة اللونية</td><td>خلفية ورقية دافئة <code>#faf8f4</code>، حبر داكن <code>#15181d</code>، لون أساسي أخضر عميق <code>#0f5148</code>، ولمسة كهرمانية للتنبيه.</td></tr>
+  <tr><td>الخطوط</td><td>IBM Plex Sans Arabic (مستضاف داخل المنصة، 4 أوزان) — عربي وإنجليزي وأرقام جدولية.</td></tr>
+  <tr><td>التخطيط</td><td>شريط جانبي يمين على سطح المكتب يتحول إلى قائمة منسدلة على الجوال، جدولات وقوائم صفوف بدل شبكات البطاقات.</td></tr>
+  <tr><td>الحالات</td><td>حالات تحميل وفراغ وخطأ ومؤشرات نجاح، وكل زر يؤدي فعلًا حقيقيًا.</td></tr>
+  <tr><td>ممنوع</td><td>تدرجات، زجاجية، أيقونات عشوائية، عناوين ضخمة، أرقام أو شهادات مُختلقة، دارك مود.</td></tr>
+</table>
+
+<h2>7. خريطة الطريق والحالة</h2>
+<table>
+  <tr><th style="width:34%">المرحلة</th><th style="width:16%">الحالة</th><th>المخرج</th></tr>
+  <tr><td>1 — التخطيط والمعمارية</td><td><span class="tag">مكتمل</span></td><td>هذه الوثيقة + المخطط والصلاحيات</td></tr>
+  <tr><td>2 — الهوية ونظام التصميم</td><td><span class="tag">قيد التنفيذ</span></td><td>مكونات، تخطيط، صفحة دخول، لوحة الطالب، المواد وصفحة المادة</td></tr>
+  <tr><td>3 — الوظائف الأساسية</td><td><span class="tag">قيد التنفيذ</span></td><td>حسابات، إدارة محتوى، بنك أسئلة، محرك امتحانات، نتائج</td></tr>
+  <tr><td>4 — المتقدم</td><td>لاحقًا</td><td>تحليلات مفصّلة، توصيات مراجعة، بحث موسّع</td></tr>
+  <tr><td>5 — الاختبار والتحسين</td><td>لاحقًا</td><td>اختبار كل رحلة مستخدم على أحجام الشاشات الثلاثة</td></tr>
+  <tr><td>6 — النشر</td><td>لاحقًا</td><td>ربط النطاق إن رغبت، ومراجعة نهائية قبل الإطلاق</td></tr>
+</table>
+
+<h2>8. قرارات مفتوحة</h2>
+<div class="warn">
+  <p style="margin:0 0 6px"><strong>تخزين الملفات:</strong> الرفع المباشر (PDF) داخل المنصة يحتاج تفعيل R2 ببطاقة دفع، حتى مع الاستخدام المجاني. البديل الحالي: روابط ملفات (Drive أو أي رابط) تُدار من لوحة الإدارة مع ذكر المصدر. لو أردت الرفع المباشر، أخبرني وسأجهّزه لاحقًا.</p>
+  <p style="margin:0 0 6px"><strong>استعادة كلمة المرور:</strong> لا يوجد بريد إرسالي مجاني موثوق، فالطلب يصل للإدارة وتُعيَّن كلمة مرور جديدة من لوحة الحسابات.</p>
+  <p style="margin:0"><strong>الاسم التجاري:</strong> مستخدم حاليًا «النظم والمعلومات» كاسم وصفي. لو عندك اسم تجاري تفضّله، يتغيّر في دقائق.</p>
+</div>
+
+<h2>9. معايير الجودة المتفق عليها</h2>
+<ul>
+  <li>لا وظائف وهمية ولا أزرار بلا فعل ولا صفحات نائبة تُقدَّم كمكتملة.</li>
+  <li>لا محتوى تعليمي أو أسماء مُختلقة، وكل ملف منشور يحمل مصدره.</li>
+  <li>لا أسرار في الكود ولا حسابات ثابتة داخل التطبيق.</li>
+  <li>كل رحلة مستخدم مطلوبة تعمل فعليًا: دخول ← مادة ← فصل ← ملخص ← امتحان ← مراجعة ← متابعة.</li>
+</ul>
+
+<div class="foot">خطة المنتج — النسخة الأولى · تُحدَّث عند أي تغيير في النطاق أو القرارات.</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "note": "أسئلة المراجعة الرسمية لمادة English 1 منقولة من ملفات المراجعة المرفوعة مع المحاضرات، بإجاباتها كما وردت في الملفات.",
+  "parts": [
+    {
+      "key": "enrev1",
+      "title": "مراجعة الأسبوع 6 — صح / خطأ",
+      "source": "ملف مراجعة الأسبوع 6 (Revision 1) — صح/خطأ مع الإجابات",
+      "items": [
+        { "text": "Management is the process of managing organizational resources to make the achievement of predetermined goals.", "answer": true, "explain": "الإجابة في ملف المراجعة: صح. وهو تعريف الإدارة في محاضرة الأسبوع 4." },
+        { "text": "Efficiency is the extent to which someone or something is successful towards meeting the desired outcome.", "answer": false, "explain": "الإجابة: خطأ. الوصف ده هو تعريف Effectiveness، أما Efficiency فهي أداء الأنشطة بأقل إهدار للوقت." },
+        { "text": "Banknote means ورقة نقدية.", "answer": true, "explain": "الإجابة: صح. من مفردات محاضرة الأسبوع 3." },
+        { "text": "Currency in circulation means العملة المتداولة.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Organizing is to motivate workers to perform better at their tasks.", "answer": false, "explain": "الإجابة: خطأ. تحفيز العاملين هو Leading، أما Organizing فهو ترتيب الناس والمواد والماكينات والمال." },
+        { "text": "Controlling is the step dealing with measuring and monitoring performance against the past targets.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Economic bubble means فقاعة اقتصادية.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Technical skills are the ability to understand the nature of the work itself, and knowledge of tools and methods related to the field.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Price fluctuation means سعر البيع.", "answer": false, "explain": "الإجابة: خطأ. Price fluctuation = تذبذب الأسعار." },
+        { "text": "Human skills are the ability to work well with people.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Farmer's market: سوق الاستعمال الثاني.", "answer": false, "explain": "الإجابة: خطأ. Farmer's market = السوق الشعبي، وسوق البضائع المستعملة مصطلح مختلف." },
+        { "text": "Mobile commerce: التجارة الهواتف المحمولة.", "answer": false, "explain": "الإجابة: خطأ. المصطلح في المحاضرة mobile commerce = التجارة الخلوية." },
+        { "text": "Target Audience: العميل المستهدف.", "answer": true, "explain": "الإجابة: صح (الجمهور المستهدف)." },
+        { "text": "TLM is the professional who comes in c-suite positions and works as the head of the organization.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "MLM are operational managers who directly interact with the actual employees of the organization.", "answer": false, "explain": "الإجابة: خطأ. المديرون التشغيليون الذين يتعاملون مباشرة مع المنفذين هم LLM." },
+        { "text": "CEO and CFO are TLM.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "LLM provide the progress report to TLM.", "answer": false, "explain": "الإجابة: خطأ. رفع تقارير التقدم للإدارة العليا من مهام MLM." },
+        { "text": "HR managers are MLM.", "answer": true, "explain": "الإجابة: صح. مديرو الموارد البشرية من أمثلة الإدارة الوسطى." },
+        { "text": "They are operational managers: LLM.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Functional manager is an executive responsible for managing a company's overall operations.", "answer": false, "explain": "الإجابة: خطأ. الوصف ده للمدير العام (General Manager)، أما Functional Manager فمسؤول عن قسم متخصص." },
+        { "text": "A General Manager is an executive responsible for managing a company's overall operations.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "A Staff Manager is a manager who leads a team or department.", "answer": false, "explain": "الإجابة في الملف: خطأ، لأن التعريف ناقص — المدير الاستشاري يترأس قسمًا يقدم دعمًا واستشارات وخدمات متخصصة لأقسام المنظمة دون مشاركة مباشرة في الإنتاج." }
+      ]
+    },
+    {
+      "key": "enrev2",
+      "title": "مراجعة الأسبوع 7 — اختيار من متعدد",
+      "source": "ملف مراجعة الأسبوع 7 (Revision 2) — اختيار من متعدد مع الإجابات",
+      "items": [
+        { "text": "The process of managing organizational resources to make the achievement of predetermined goals.", "options": ["Management", "Making plans", "Efficiency", "Leading"], "correct": 0, "explain": "الإجابة في ملف المراجعة: Management." },
+        { "text": "Refers to the act of performing activities with minimum wastage of time and optimum usage of resources.", "options": ["Effectiveness", "Efficiency", "Organizing", "Monitoring"], "correct": 1, "explain": "الإجابة: Efficiency." },
+        { "text": "It is the extent to which someone or something is successful towards meeting the desired outcome.", "options": ["Efficiency", "Management process", "Effectiveness", "Organizing"], "correct": 2, "explain": "الإجابة: Effectiveness." },
+        { "text": "Is a detailed plan for business goals with expected results in mind.", "options": ["Planning", "Organizing", "Leading", "Controlling"], "correct": 0, "explain": "الإجابة: Planning." },
+        { "text": "Arranging people, materials, machines and money to achieve set objectives.", "options": ["Planning", "Controlling", "Organizing", "Leading"], "correct": 2, "explain": "الإجابة: Organizing." },
+        { "text": "Is a professional who takes a leadership role in an organization and manages a team of employees.", "options": ["Owner", "Manager", "Leader", "Professor"], "correct": 1, "explain": "الإجابة: Manager." },
+        { "text": "Is the professional who comes in c-suite positions and works as the head of the organization.", "options": ["Top level manager", "Middle level manager", "Lower level manager", "COO"], "correct": 0, "explain": "الإجابة: Top level manager." },
+        { "text": "They are operational managers who directly interact with the actual employees of the organization like supervisors.", "options": ["Top level manager", "Middle level manager", "Lower level manager", "CFO"], "correct": 2, "explain": "الإجابة: Lower level manager." },
+        { "text": "This step deals with measuring and monitoring performance against the past targets.", "options": ["Planning", "Controlling", "Organizing", "Leading"], "correct": 1, "explain": "الإجابة: Controlling." },
+        { "text": "This process is related to motivating people/workers to perform better at their tasks.", "options": ["Planning", "Controlling", "Organizing", "Leading"], "correct": 3, "explain": "الإجابة: Leading." },
+        { "text": "The ability to understand the nature of the work itself and knowledge of tools and methods related to the field.", "options": ["Technical skills", "Conceptual skills", "Human skills", "Managerial skills"], "correct": 0, "explain": "الإجابة: Technical skills." },
+        { "text": "The ability to think strategically and see the big picture, and set long-term goals and plans.", "options": ["Technical skills", "Conceptual skills", "Human skills", "Managerial skills"], "correct": 1, "explain": "الإجابة: Conceptual skills." },
+        { "text": "The ability to work well with people.", "options": ["Technical skills", "Conceptual skills", "Human skills", "Managerial skills"], "correct": 2, "explain": "الإجابة: Human skills." },
+        { "text": "They work under top managers and are responsible for setting plans and guiding department people.", "options": ["Top level manager", "Middle level manager", "Lower level manager", "COO"], "correct": 1, "explain": "الإجابة: Middle level manager." },
+        { "text": "They are responsible for managing the organization's finances, including budgeting.", "options": ["IT Management", "Financial Managers", "Strategic Management"], "correct": 1, "explain": "الإجابة: Financial Managers." },
+        { "text": "R&D manager is:", "options": ["Marketing manager", "Research and development manager", "Manages RD teams"], "correct": 1, "explain": "الإجابة: Research and development manager." },
+        { "text": "Bank account means:", "options": ["عملة نقدية", "حساب بنكي", "دفتر توفير"], "correct": 1, "explain": "الإجابة: حساب بنكي." },
+        { "text": "Is an executive responsible for managing a company's overall operations.", "options": ["CFO", "General manager", "Staff manager"], "correct": 1, "explain": "الإجابة: General manager." },
+        { "text": "Brainstorming means:", "options": ["مخ منظم", "عصف ذهني", "ذكاء اصطناعي"], "correct": 1, "explain": "الإجابة: عصف ذهني." },
+        { "text": "Current price means:", "options": ["سعر ثابت", "سعر البيع", "السعر الحالي"], "correct": 2, "explain": "الإجابة: السعر الحالي." },
+        { "text": "Is a manager who is responsible for a specific, specialized unit or department within an organization.", "options": ["Marketing manager", "Staff manager", "Functional Manager"], "correct": 2, "explain": "الإجابة: Functional Manager." },
+        { "text": "Is a manager who leads a team or department that provides specialized support, advice, and services to other parts of the organization.", "options": ["General manager", "Staff manager", "Functional Manager"], "correct": 1, "explain": "الإجابة: Staff manager." },
+        { "text": "Bankruptcy means:", "options": ["إفلاس", "إجازة بنكية", "حساب مصرفي"], "correct": 0, "explain": "الإجابة: إفلاس." },
+        { "text": "Loan collateral means:", "options": ["مخ منظم", "عصف ذهني", "إلتزام قانوني"], "correct": 2, "explain": "الإجابة: إلتزام قانوني." }
+      ]
+    }
+  ]
+}

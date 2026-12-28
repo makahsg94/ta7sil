@@ -1,0 +1,128 @@
+{
+  "subject_id": "a9b3b985-2e76-4401-a889-99caed1ecc5a",
+  "title": "مدخل إلى الإدارة (Chapter One: Management)",
+  "summary": "محاضرة الأسبوع الرابع: تعريف الإدارة، والفرق بين الكفاءة والفاعلية، وخطوات العملية الإدارية الأربع (تخطيط، تنظيم، قيادة، رقابة)، ومهارات المدير الثلاث.",
+  "source_note": "محاضرة الأسبوع 4 — English 1 (Chapter One: Management)",
+  "position": 4,
+  "content": "## نظرة عامة على المحاضرة\n\nالمحاضرة بتفتح الفصل الأول في الإدارة (Chapter One: Management)، وبتجاوب على سؤال: إيه اللي بيميّز الإدارة الناجحة؟ الإجابة عندها في أربع نقاط: تعريف الإدارة، والفرق بين الكفاءة والفاعلية، وخطوات العملية الإدارية، والمهارات اللي محتاجها المدير.\n\n## تعريف الإدارة (Management)\n\nالإدارة هي عملية إدارة موارد المنظمة (organizational resources) عشان تحقيق الأهداف والغايات المحددة مسبقًا (predetermined goals and objectives) للشركة بأكبر قدر من الفاعلية والكفاءة.\n\nوبتتحقق عن طريق ثلاث حاجات مذكورة في المحاضرة:\n\n- عمل الخطط والسياسات (making plans and policies).\n- إدارة الناس (managing people).\n- تنفيذ الخطط (implementing the plans).\n\n## الكفاءة والفاعلية (Efficiency and Effectiveness)\n\n- **Efficiency (الكفاءة)**: أداء الأنشطة بأقل قدر من إهدار الوقت (minimum wastage of time) وأفضل استخدام ممكن للموارد (optimum usage of resources).\n- **Effectiveness (الفاعلية)**: مدى نجاح شخص أو شيء في الوصول للنتيجة المطلوبة (meeting the desired outcome).\n\nالمحاضرة بتسأل: الكفاءة والفاعلية ولا الاتنين؟ والإجابة إن الإدارة بتحتاج الاتنين: الفاعلية بتحدد إنك بتعمل الصح، والكفاءة بتحدد إنك بتعمله بأقل هدر.\n\n## خطوات العملية الإدارية (Management Processes)\n\n1. **Planning (التخطيط)**: خطة عمل مفصّلة لأهداف العمل مع النتائج المتوقعة، مثال المحاضرة: زيادة المبيعات.\n2. **Organizing (التنظيم)**: ترتيب الناس والمواد والماكينات والمعدات والمال لتحقيق الأهداف المحددة.\n3. **Leading (القيادة)**: تحفيز الناس والعاملين على أداء أفضل في مهامهم.\n4. **Controlling (الرقابة)**: قياس ومتابعة الأداء مقابل الأهداف السابقة.\n\n## مهارات المدير (Managerial Skills)\n\nمهارات الإدارة هي القدرات اللي محتاجها المدير أو القائد عشان يدير فريق أو منظمة بنجاح، والمحاضرة بتقسمها لثلاث فئات:\n\n- **Technical Skills (المهارات الفنية)**: فهم طبيعة العمل نفسه، ومعرفة الأدوات والأساليب المرتبطة بالمجال. مثال المحاضرة: مدير في شركة برمجيات لازم يكون فاهم البرمجة أو نظم المعلومات كويس، حتى لو مش بيستخدمها يوميًا.\n- **Human / Interpersonal Skills (المهارات الإنسانية)**: القدرة على التعامل الجيد مع الناس: تحفيز الفريق، وحل الصراعات، وبناء علاقات قوية. ومن أمثلتها الاستماع الفعّال والتواصل الفعّال والذكاء العاطفي.\n- **Conceptual Skills (المهارات الفكرية/الاستراتيجية)**: القدرة على التفكير الاستراتيجي ورؤية الصورة الكبيرة: وضع أهداف وخطط طويلة المدى، واتخاذ قرارات على أساس تحليل شامل للمعلومات.\n\n## ما لم تفصّله المحاضرة\n\nالمحاضرة بتعرّف الخطوات الأربع والمهارات الثلاث تعريفات موجزة، من غير أمثلة تفصيلية لكل خطوة على شركة حقيقية. الأمثلة اللي هنا هي أمثلة المحاضرة نفسها بس (زيادة المبيعات، ومدير شركة البرمجيات). كمان المحاضرة ما بتذكرش أدوات قياس للكفاءة أو الفاعلية، فمفيش هنا أرقام أو مؤشرات مخترعة.\n\nالمصدر: محاضرة الأسبوع 4 — English 1 (Chapter One: Management).",
+  "quiz": [
+    {
+      "id": "q1",
+      "section": "تعريف الإدارة (Management)",
+      "q": "الإدارة كما عرّفتها المحاضرة هي:",
+      "options": [
+        "عملية إدارة موارد المنظمة لتحقيق أهداف محددة مسبقًا",
+        "عملية بيع المنتجات للعملاء",
+        "عملية تسجيل الشركة في السجلات التجارية"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Management is the process of managing organizational resources to make the achievement of predetermined goals and objectives."
+    },
+    {
+      "id": "q2",
+      "section": "الكفاءة والفاعلية (Efficiency and Effectiveness)",
+      "q": "أداء الأنشطة بأقل إهدار للوقت وأفضل استخدام للموارد هو تعريف:",
+      "options": [
+        "Efficiency (الكفاءة)",
+        "Effectiveness (الفاعلية)",
+        "Controlling (الرقابة)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Efficiency refers to the act of performing activities with minimum wastage of time and optimum usage of resources."
+    },
+    {
+      "id": "q3",
+      "section": "الكفاءة والفاعلية (Efficiency and Effectiveness)",
+      "q": "مدى نجاح شخص أو شيء في الوصول للنتيجة المطلوبة هو تعريف:",
+      "options": [
+        "Effectiveness (الفاعلية)",
+        "Efficiency (الكفاءة)",
+        "Organizing (التنظيم)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Effectiveness is the extent to which someone or something is successful towards meeting the desired outcome."
+    },
+    {
+      "id": "q4",
+      "section": "خطوات العملية الإدارية (Management Processes)",
+      "q": "ترتيب الناس والمواد والماكينات والمعدات والمال لتحقيق الأهداف هو خطوة:",
+      "options": [
+        "Organizing (التنظيم)",
+        "Planning (التخطيط)",
+        "Leading (القيادة)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Organizing is arranging people, materials, machines, equipment and money to achieve set objectives."
+    },
+    {
+      "id": "q5",
+      "section": "خطوات العملية الإدارية (Management Processes)",
+      "q": "الخطوة اللي بتتعامل مع قياس ومتابعة الأداء مقابل الأهداف السابقة هي:",
+      "options": [
+        "Controlling (الرقابة)",
+        "Leading (القيادة)",
+        "Planning (التخطيط)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Controlling deals with measuring and monitoring performance against the past targets."
+    },
+    {
+      "id": "q6",
+      "section": "مهارات المدير (Managerial Skills)",
+      "q": "القدرة على فهم طبيعة العمل نفسه ومعرفة الأدوات والأساليب المرتبطة بالمجال هي:",
+      "options": [
+        "Technical Skills",
+        "Conceptual Skills",
+        "Human Skills"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Technical skills are the ability to understand the nature of the work itself."
+    },
+    {
+      "id": "q7",
+      "section": "مهارات المدير (Managerial Skills)",
+      "q": "القدرة على التفكير الاستراتيجي ورؤية الصورة الكبيرة ووضع خطط طويلة المدى هي:",
+      "options": [
+        "Conceptual Skills",
+        "Technical Skills",
+        "Human Skills"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Conceptual skills are the ability to think strategically and see the big picture."
+    },
+    {
+      "id": "q8",
+      "section": "خطوات العملية الإدارية (Management Processes)",
+      "q": "الخطوة المرتبطة بتحفيز العاملين على أداء أفضل في مهامهم هي:",
+      "options": [
+        "Leading (القيادة)",
+        "Controlling (الرقابة)",
+        "Organizing (التنظيم)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Leading is related to motivating people to perform better at their tasks."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Management",
+      "def": "عملية إدارة موارد المنظمة لتحقيق أهداف وغايات محددة مسبقًا بفاعلية وكفاءة."
+    },
+    {
+      "term": "Efficiency",
+      "def": "أداء الأنشطة بأقل إهدار للوقت وأفضل استخدام للموارد."
+    },
+    {
+      "term": "Effectiveness",
+      "def": "مدى نجاح شخص أو شيء في الوصول للنتيجة المطلوبة."
+    },
+    {
+      "term": "Managerial Skills",
+      "def": "القدرات التي يحتاجها المدير أو القائد لإدارة فريق أو منظمة بنجاح، وتقسم إلى فنية وإنسانية وفكرية."
+    },
+    {
+      "term": "Controlling",
+      "def": "خطوة قياس ومتابعة الأداء مقابل الأهداف السابقة."
+    }
+  ]
+}

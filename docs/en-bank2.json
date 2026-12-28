@@ -1,0 +1,43 @@
+{
+  "note": "أسئلة المراجعة النهائية لمادة English 1 منقولة من ملف «final rev26 lec 12» بإجاباتها.",
+  "parts": [
+    {
+      "key": "enrev3",
+      "title": "المراجعة النهائية — صح / خطأ",
+      "source": "ملف المراجعة النهائية (final rev26 lec 12) — صح/خطأ مع الإجابات",
+      "items": [
+        { "text": "Marketing is the activity and processes for creating, communicating, delivering, and exchanging offers that have value for customers.", "answer": true, "explain": "الإجابة في الملف: صح." },
+        { "text": "Price refers to an item or items the business plans to offer to customers.", "answer": false, "explain": "الإجابة: خطأ. الوصف ده للمنتج (Product)، أما Price فهو سعر بيع المنتج." },
+        { "text": "Place refers to how much the company will sell the product.", "answer": false, "explain": "الإجابة: خطأ. Place = توزيع المنتج، والسعر هو Price." },
+        { "text": "Promotions are the integrated marketing communications campaign.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Guerrilla marketing is a type of marketing that uses creative and unusual ideas to grab people's attention.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Marketing is what makes a company better than its competitors.", "answer": false, "explain": "الإجابة: خطأ. الوصف ده للميزة التنافسية (Competitive advantage)." },
+        { "text": "A market is where buyers and sellers can meet to facilitate the exchange or transaction of goods and services.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "The sellers create supply, while buyers generate demand.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Non-physical market is a set up where buyers can physically meet the sellers and purchase the desired goods from them in exchange of money.", "answer": false, "explain": "الإجابة: خطأ. الوصف ده للسوق الفعلي (physical market)." },
+        { "text": "Business Marketing (B2B) refers to the sale of either products or services or both by one organization to other organizations.", "answer": true, "explain": "الإجابة: صح." },
+        { "text": "Mechanistic structure is more creative.", "answer": false, "explain": "الإجابة: خطأ. من عيوب الهيكل الميكانيكي أن الابتكار فيه أقل." }
+      ]
+    },
+    {
+      "key": "enrev4",
+      "title": "المراجعة النهائية — اختيار من متعدد",
+      "source": "ملف المراجعة النهائية (final rev26 lec 12) — اختيار من متعدد",
+      "items": [
+        { "text": "Healthcare and education follow:", "options": ["Organic structure", "Mechanistic structure", "Flat structure"], "correct": 1, "explain": "الإجابة: Mechanistic structure — من أمثلة المحاضرة للأقسام المفصولة بسلطة مركزية." },
+        { "text": "Organic structure is called:", "options": ["Flat structure", "Organic structure", "Managerial structure"], "correct": 0, "explain": "الإجابة: Flat structure." },
+        { "text": "Organizational structure is like a:", "options": ["Chart", "Graph", "Map"], "correct": 2, "explain": "الإجابة: Map — خريطة توضح طريقة عمل الشركة." },
+        { "text": "Refers to the distribution of the product.", "options": ["Product", "Place", "Price"], "correct": 1, "explain": "الإجابة: Place." },
+        { "text": "When a company sells its products directly to customers:", "options": ["Direct Marketing", "Guerrilla marketing", "Physical Marketing"], "correct": 0, "explain": "الإجابة: Direct Marketing." },
+        { "text": "Establishes the prices for goods and services.", "options": ["Product", "Place", "Market"], "correct": 2, "explain": "الإجابة: Market." },
+        { "text": "Is a set up where buyers can physically meet the sellers and purchase the desired goods.", "options": ["physical Market", "Non physical market"], "correct": 0, "explain": "الإجابة: physical Market." },
+        { "text": "Refers to the transaction of goods and services between organizations and customers.", "options": ["B2C", "B2B", "C2C"], "correct": 0, "explain": "الإجابة: B2C." },
+        { "text": "Is a document that provides a detailed summary of a person's education, work experience, skills, and achievements.", "options": ["CV", "Interview", "HR letter"], "correct": 0, "explain": "الإجابة: CV." },
+        { "text": "Hardworking means:", "options": ["مجتهد", "يمكن الاعتماد عليه", "ذكي"], "correct": 0, "explain": "الإجابة: مجتهد." },
+        { "text": "Reliable means:", "options": ["مجتهد", "يمكن الاعتماد عليه", "ذكي"], "correct": 1, "explain": "الإجابة: يمكن الاعتماد عليه." },
+        { "text": "Is when a company sells its products directly to customers:", "options": ["Direct Marketing", "PR", "Guerrilla Marketing"], "correct": 0, "explain": "الإجابة: Direct Marketing." },
+        { "text": "Detail-oriented means:", "options": ["مجتهد", "يمكن الاعتماد عليه", "دقيق في التفاصيل"], "correct": 2, "explain": "الإجابة: دقيق في التفاصيل." }
+      ]
+    }
+  ]
+}

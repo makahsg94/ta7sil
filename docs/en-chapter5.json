@@ -1,0 +1,128 @@
+{
+  "subject_id": "a9b3b985-2e76-4401-a889-99caed1ecc5a",
+  "title": "السيرة الذاتية والمقابلة الشخصية",
+  "summary": "محاضرة الأسبوع العاشر: تعريف السيرة الذاتية وأقسامها، وكلمات مفيدة فيها، وأسئلة المقابلة الشخصية الشائعة، وعبارات التعريف بالنفس ونقاط القوة والضعف وتوقعات الراتب وإنهاء المقابلة.",
+  "source_note": "محاضرة الأسبوع 10 — English 1 (Interview and CV Terminology)",
+  "position": 10,
+  "content": "## نظرة عامة على المحاضرة\n\nالمحاضرة دي مصطلحات المقابلة الشخصية والسيرة الذاتية (Interview and CV Terminology): إيه هي الـ CV وإيه أقسامها، وكلمات إنجليزية بتتكتب فيها، وأسئلة المقابلة الشائعة، وعبارات جاهزة تستخدمها في المقابلة من أول التحية لآخر كلام.\n\n## السيرة الذاتية (CV)\n\nالـ CV هو مستند بيقدّم ملخصًا مفصّلًا لتعليم الشخص وخبرته العملية ومهاراته وإنجازاته.\n\n## أقسام السيرة الذاتية\n\n- Personal Information — البيانات الشخصية.\n- Career Objective — الهدف المهني.\n- Education — التعليم.\n- Work Experience — الخبرات العملية.\n- Skills — المهارات.\n- Languages — اللغات.\n- Training Courses — الدورات التدريبية.\n- Hobbies — الهوايات.\n\n## كلمات مفيدة في السيرة الذاتية\n\n- **Hard-working** — مجتهد.\n- **Team player** — يعمل بروح الفريق.\n- **Detail-oriented** — دقيق في التفاصيل.\n- **Fast learner** — سريع التعلم.\n- **Reliable** — يمكن الاعتماد عليه.\n- **Good communication skills** — مهارات تواصل جيدة.\n\n## أسئلة المقابلة الشخصية\n\n- Tell me about yourself — عرّف نفسك.\n- What are your strengths? — ما هي نقاط قوتك؟\n- What are your weaknesses? — ما هي نقاط ضعفك؟\n- Why do you want to work with us? — لماذا تريد العمل معنا؟\n- Where do you see yourself in 5 years? — أين ترى نفسك بعد 5 سنوات؟\n- What are your salary expectations? — ما توقعاتك للراتب؟\n\n## عبارات التعريف بالنفس\n\n- Good morning, it's a pleasure to meet you — صباح الخير، سعدت بلقائكم.\n- Thank you for giving me this opportunity — شكرًا لإتاحة هذه الفرصة لي.\n- My name is [Name], and I'm really excited to be here today — اسمي [الاسم]، وأنا متحمس جدًا لوجودي هنا اليوم.\n- I'm a [field] graduate with strong interest in [field] — أنا خريج [المجال] ولدي اهتمام بمجال [التخصص].\n- I enjoy working in a team — أستمتع بالعمل ضمن فريق.\n- I'm looking for an opportunity to grow and develop my skills — أبحث عن فرصة تساعدني على التطور.\n\n## نقاط القوة والضعف\n\n- قوة: **I'm organized and reliable** — منظم ويمكن الاعتماد عليّ.\n- ضعف: **Sometimes I focus too much on details** — أحيانًا أركز على التفاصيل أكثر من اللازم.\n\n## الدوافع وتوقعات الراتب وإنهاء المقابلة\n\n- **I admire your company's values** — أنا معجب بقيم الشركة.\n- **I see myself improving my skills and taking on more responsibilities** — أرى نفسي أطوّر مهاراتي وأتحمل مسؤوليات أكبر.\n- **I'm open to discussing a fair salary that matches my skills and experience** — منفتح لمناقشة راتب مناسب لمهاراتي وخبرتي.\n- **Thank you for your time, it was great talking to you** — شكرًا على وقتكم، سعدت بالحديث معكم.\n- **I look forward to hear from you soon** — أتطلع إلى سماع ردكم قريبًا.\n\n## ما لم تفصّله المحاضرة\n\nالمحاضرة بتعرض العبارات الإنجليزية ومقابلها العربي كقوالب جاهزة، من غير تدريب على مواقف مختلفة أو نماذج سيرة ذاتية كاملة. الفصل بيحافظ على نفس القوالب، ومفيش نماذج أو أمثلة سيرة ذاتية مخترعة.\n\nالمصدر: محاضرة الأسبوع 10 — English 1.",
+  "quiz": [
+    {
+      "id": "q1",
+      "section": "السيرة الذاتية (CV)",
+      "q": "الـ CV كما عرّفته المحاضرة هو:",
+      "options": [
+        "مستند يقدم ملخصًا مفصلًا للتعليم والخبرة العملية والمهارات والإنجازات",
+        "خطاب توصية من صاحب عمل سابق",
+        "عقد عمل بين الشركة والموظف"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: A CV is a document that provides a detailed summary of a person's education, work experience, skills, and achievements."
+    },
+    {
+      "id": "q2",
+      "section": "أقسام السيرة الذاتية",
+      "q": "أي من التالي من أقسام السيرة الذاتية المذكورة في المحاضرة؟",
+      "options": [
+        "Career Objective (الهدف المهني)",
+        "Bank Account (الحساب البنكي)",
+        "Span of Control (نطاق الإشراف)"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: من أقسام الـ CV: Personal Information, Career Objective, Education, Work Experience, Skills, Languages, Training Courses, Hobbies."
+    },
+    {
+      "id": "q3",
+      "section": "كلمات مفيدة في السيرة الذاتية",
+      "q": "كلمة Reliable تعني:",
+      "options": [
+        "يمكن الاعتماد عليه",
+        "مجتهد",
+        "سريع التعلم"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Reliable = يمكن الاعتماد عليه، و Hard-working = مجتهد، و Fast learner = سريع التعلم."
+    },
+    {
+      "id": "q4",
+      "section": "كلمات مفيدة في السيرة الذاتية",
+      "q": "كلمة Detail-oriented تعني:",
+      "options": [
+        "دقيق في التفاصيل",
+        "يعمل بروح الفريق",
+        "مهارات تواصل جيدة"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Detail-oriented = دقيق في التفاصيل."
+    },
+    {
+      "id": "q5",
+      "section": "أسئلة المقابلة الشخصية",
+      "q": "أي سؤال من أسئلة المقابلة يسأل عن توقعات الراتب؟",
+      "options": [
+        "What are your salary expectations?",
+        "Where do you see yourself in 5 years?",
+        "Why do you want to work with us?"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: What are your salary expectations? = ما توقعاتك للراتب؟"
+    },
+    {
+      "id": "q6",
+      "section": "عبارات التعريف بالنفس",
+      "q": "أي عبارة تستخدمها لشكر الشركة على إتاحة الفرصة؟",
+      "options": [
+        "Thank you for giving me this opportunity",
+        "I enjoy working in a team",
+        "I'm open to discussing a fair salary"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Thank you for giving me this opportunity = شكرًا لإتاحة هذه الفرصة لي."
+    },
+    {
+      "id": "q7",
+      "section": "نقاط القوة والضعف",
+      "q": "أي عبارة تُستخدم كنقطة ضعف في المقابلة حسب المحاضرة؟",
+      "options": [
+        "Sometimes I focus too much on details",
+        "I'm organized and reliable",
+        "I admire your company's values"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: Weakness: Sometimes I focus too much on details."
+    },
+    {
+      "id": "q8",
+      "section": "الدوافع وتوقعات الراتب وإنهاء المقابلة",
+      "q": "عبارة I look forward to hear from you soon تُستخدم في:",
+      "options": [
+        "إنهاء المقابلة والتطلع لسماع الرد",
+        "وصف الخبرة العملية في السيرة الذاتية",
+        "تحديد الراتب المتوقع"
+      ],
+      "correct": 0,
+      "explain": "المحاضرة: تُقال في ختام المقابلة بمعنى: أتطلع إلى سماع ردكم قريبًا."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "CV",
+      "def": "مستند يقدم ملخصًا مفصلًا للتعليم والخبرة العملية والمهارات والإنجازات."
+    },
+    {
+      "term": "Career Objective",
+      "def": "الهدف المهني — أحد أقسام السيرة الذاتية."
+    },
+    {
+      "term": "Detail-oriented",
+      "def": "دقيق في التفاصيل."
+    },
+    {
+      "term": "Reliable",
+      "def": "يمكن الاعتماد عليه."
+    },
+    {
+      "term": "What are your salary expectations?",
+      "def": "توقعات الراتب، ومن أسئلة المقابلة الشائعة."
+    }
+  ]
+}
