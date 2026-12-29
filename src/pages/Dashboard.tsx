@@ -334,9 +334,26 @@ export function DashboardPage() {
           <SectionHead title="موادك" meta={data.subjects.length ? `${data.subjects.length} مادة` : undefined} link={<Link to="/subjects">كل المواد</Link>} />
           {hasContent ? (
             <div className="rows">
-              {data.subjects.slice(0, 6).map((subject, index) => (
-                <Link key={subject.id} to={`/subjects/${subject.id}`} className="row-item">
-                  <span className="row-index num">{String(index + 1).padStart(2, '0')}</span>
+              {[...data.subjects]
+                .sort((a, b) => {
+                  if ((b.exams || 0) !== (a.exams || 0)) return (b.exams || 0) - (a.exams || 0)
+                  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+                })
+                .slice(0, 6)
+                .map((subject) => (
+                <Link
+                  key={subject.id}
+                  to={`/subjects/${subject.id}`}
+                  className="row-item row-subject-id"
+                  style={{ background: subjectTone(subject.name).wash, borderColor: subjectTone(subject.name).soft }}
+                >
+                  <span
+                    className="row-glyph"
+                    style={{ background: subjectTone(subject.name).soft, color: subjectTone(subject.name).ink }}
+                    aria-hidden="true"
+                  >
+                    <SubjectGlyph name={subject.name} size={20} />
+                  </span>
                   <span className="row-main">
                     <span className="row-title">
                       {subject.name}

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead } from '../components/ui'
 import raw from '../data/summaries.json'
+import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
 
 type Idea = { title: string; gist: string }
 type Lecture = { id: string; title: string; source: string; sections: Idea[] }
@@ -59,8 +60,20 @@ export function SummariesPage() {
       <SectionHead title="جاهزة" meta={`${published.length} مادة`} />
       <div className="sum-grid">
         {published.map((book) => (
-          <Link key={book.id} to={`/summaries/${book.id}`} className="sum-card">
+          <Link
+            key={book.id}
+            to={`/summaries/${book.id}`}
+            className="sum-card sum-card-id"
+            style={{ background: subjectTone(book.name).wash, borderColor: subjectTone(book.name).soft }}
+          >
             <span className="sum-card-top">
+              <span
+                className="head-glyph"
+                style={{ background: subjectTone(book.name).soft, color: subjectTone(book.name).ink }}
+                aria-hidden="true"
+              >
+                <SubjectGlyph name={book.name} size={18} />
+              </span>
               <span className="sum-card-name">{book.name}</span>
               <span className="sum-card-arrow">
                 <Icon name="arrow" size={16} />

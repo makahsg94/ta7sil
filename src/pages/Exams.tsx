@@ -5,6 +5,7 @@ import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { useAuth } from '../lib/session'
 import { EXAM_MODES, formatDateTime, formatPercent, minutesLabel, STATUS_LABELS } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
+import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
 
 type ExamRow = {
   id: string
@@ -92,7 +93,18 @@ export function ExamsPage() {
         return list.map((group) => (
           <section key={group.name} className="section exam-group">
             <SectionHead
-              title={group.name}
+              title={
+                <span className="head-subject">
+                  <span
+                    className="head-glyph"
+                    style={{ background: subjectTone(group.name).soft, color: subjectTone(group.name).ink }}
+                    aria-hidden="true"
+                  >
+                    <SubjectGlyph name={group.name} size={18} />
+                  </span>
+                  {group.name}
+                </span>
+              }
               meta={group.rows.length ? `${group.rows.length} امتحان` : 'قيد الإعداد'}
             />
             {group.rows.length ? (

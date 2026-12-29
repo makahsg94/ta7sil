@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { AuthProvider, isStaff, useAuth } from './lib/session'
 import { ToastProvider, Loading, MaintenanceBar } from './components/ui'
+import { Splash } from './components/Splash'
 import { AppShell } from './components/AppShell'
 import { AdminShell } from './components/AdminShell'
 import { ForgotPage, LoginPage, RegisterPage, SetupPage } from './pages/AuthPages'
@@ -101,7 +102,13 @@ function Shell() {
   const { user, loading, needsSetup } = useAuth()
   const location = useLocation()
 
-  if (loading) return <Loading label="جارٍ تحميل المنصة…" />
+  if (loading)
+    return (
+      <>
+        <Splash done={false} />
+        <span className="sr-only">جارٍ تحميل المنصة…</span>
+      </>
+    )
 
   if (needsSetup && location.pathname !== '/setup') {
     return (

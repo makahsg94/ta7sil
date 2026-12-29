@@ -62,6 +62,14 @@ export function SubjectsPage() {
       list.push(subject)
       map.set(key, list)
     }
+    /* نفس قاعدة صفحة الامتحانات: المواد اللي عندها امتحانات أكتر الأول،
+       واللي لسه قيد الإعداد (صفر) آخر القايمة. التساوي بترتيب ثابت بالاسم. */
+    for (const list of map.values()) {
+      list.sort((a, b) => {
+        if ((b.exams || 0) !== (a.exams || 0)) return (b.exams || 0) - (a.exams || 0)
+        return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+      })
+    }
     return [...map.entries()]
   }, [data])
 

@@ -162,7 +162,7 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
   )
 }
 
-export function SectionHead({ title, meta, link }: { title: string; meta?: React.ReactNode; link?: React.ReactNode }) {
+export function SectionHead({ title, meta, link }: { title: React.ReactNode; meta?: React.ReactNode; link?: React.ReactNode }) {
   return (
     <div className="section-head">
       <h2>{title}</h2>

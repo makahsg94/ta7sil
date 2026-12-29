@@ -107,6 +107,17 @@ try {
 
   await send('Page.navigate', { url: base + path })
 
+  /* --immediate: صوّر على طول من غير ما تستنى المحتوى (لشاشة الافتتاح) */
+  const immediate = args.includes('--immediate')
+  if (immediate) {
+    await sleep(waitMs)
+    const shot0 = await send('Page.captureScreenshot', { format: 'png' })
+    writeFileSync(out, Buffer.from(shot0.data, 'base64'))
+    console.log(JSON.stringify({ ok: true, out, immediate: true }))
+    chrome.kill('SIGKILL')
+    process.exit(0)
+  }
+
   /* استنى لحد ما الصفحة تطلع محتوى حقيقي مش سبينر تحميل */
   const deadline = Date.now() + Math.max(waitMs, 15000)
   let textLen = 0
