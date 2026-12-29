@@ -28,6 +28,7 @@ const height = Number(arg('height', '2400'))
 const dark = args.includes('--dark')
 const waitMs = Number(arg('wait', '1800'))
 const port = Number(arg('port', '9333'))
+const width = Number(arg('width', '390'))
 
 const profile = mkdtempSync(join(tmpdir(), 'cdp-'))
 const chrome = spawn('/usr/bin/google-chrome', [
@@ -75,7 +76,7 @@ try {
 
   await send('Page.enable')
   await send('Runtime.enable')
-  await send('Emulation.setDeviceMetricsOverride', { width: 390, height, deviceScaleFactor: 2, mobile: true })
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: width < 700 })
   await send('Page.navigate', { url: base + '/login' })
   await sleep(1200)
 
@@ -114,10 +115,15 @@ try {
 
   const h = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })
   const full = Math.min(7000, Math.max(600, Number(h?.result?.value || height)))
-  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: full, deviceScaleFactor: 2, mobile: true })
+  await send('Emulation.setDeviceMetricsOverride', { width, height: full, deviceScaleFactor: 2, mobile: width < 700 })
   await sleep(600)
 
   const expr = arg('expr', '')
+  const pre = arg('pre', '')
+  if (pre) {
+    await send('Runtime.evaluate', { expression: pre, awaitPromise: true })
+    await sleep(700)
+  }
   if (expr) {
     const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })
     console.log(JSON.stringify({ eval: r?.result?.value }))

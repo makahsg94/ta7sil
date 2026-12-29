@@ -6,6 +6,7 @@ import { isStaff, useAuth } from '../lib/session'
 import { openResource } from './Subjects'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
 import { MasteryRadar, TrendLine } from '../components/MasteryMap'
+import { DashHero } from '../components/DashHero'
 
 type Dashboard = {
   user: { name: string; role: string }
@@ -88,18 +89,29 @@ export function DashboardPage() {
 
   return (
     <>
-      <PageHead
-        title={`أهلًا، ${firstName}`}
-        sub={data.semester ? `${data.semester.name} · ${data.semester.year_name}` : 'لم يُحدَّد ترم دراسي حالي بعد'}
-        actions={
-          isStaff(user?.role) ? (
-            <Link className="btn btn-ghost" to="/admin">
-              <Icon name="grid" />
-              لوحة الإدارة
-            </Link>
-          ) : null
-        }
-      />
+      {(() => {
+        const mastery = data.mastery
+        const attempts = data.stats.attempts
+        const minutes = mastery?.minutes ?? 0
+        const points = board?.entries.find((entry) => entry.isMe)?.points ?? 0
+        const accuracy = mastery?.accuracy ?? 0
+        const show = (n: number) => (n > 0 ? formatNumber(n) : '—')
+        const firstName = data.user.name.split(' ')[0]
+        return (
+          <DashHero
+            name={firstName}
+            subline="محاضرات وملخصات وامتحانات في مكان واحد، مع سبورة بالصوت ومساعد يجاوبك من المحاضرة نفسها."
+            ctaLabel={attempts > 0 ? 'كمّل من حيث وقفت' : 'ابدأ أول امتحان'}
+            ctaTo={attempts > 0 ? '/subjects' : '/exams'}
+            float={{ value: attempts > 0 ? `${accuracy}%` : '—', label: 'دقة إجاباتك' }}
+            tiles={[
+              { key: 'attempts', value: show(attempts), label: 'امتحان محلول', tone: 'lilac', icon: 'exam' },
+              { key: 'minutes', value: show(minutes), label: 'دقيقة مذاكرة', tone: 'sky', icon: 'clock' },
+              { key: 'points', value: show(points), label: 'نقطة', tone: 'amber', icon: 'flag' },
+            ]}
+          />
+        )
+      })()}
 
       {(() => {
         const rows = data.continueLearning || []
@@ -156,26 +168,6 @@ export function DashboardPage() {
 
         return (
           <>
-            <div className="mastery-chips">
-              <span className="mchip">
-                <Icon name="flag" />
-                <b className="num">{formatNumber(mastery?.streak || 0)}</b>
-                <span>يوم متتابع</span>
-              </span>
-              <span className="mchip">
-                <Icon name="target" />
-                <b className="num">{formatNumber(mastery?.accuracy || 0)}%</b>
-                <span>دقة الإجابات</span>
-              </span>
-              {myEntry && (
-                <span className="mchip">
-                  <Icon name="chart" />
-                  <b className="num">{formatNumber(myEntry.points)}</b>
-                  <span>نقطة · ترتيب {myEntry.rank}</span>
-                </span>
-              )}
-            </div>
-
             <section className="mastery-hero">
               <div className="mastery-hero-head">
                 <div>

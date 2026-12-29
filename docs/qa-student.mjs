@@ -7,7 +7,7 @@ import { connect } from '@tursodatabase/serverless'
 const args = process.argv.slice(2)
 const cmd = args[0]
 const name = (args[args.indexOf('--name') + 1] || '').trim()
-if (!/^qa_radar_[a-z0-9]{1,4}$/.test(name)) throw new Error('bad name')
+if (!/^qa_pc_[a-z0-9]{1,4}$/.test(name)) throw new Error('bad name')
 const conn = connect({ url: process.env.TURSO_URL, authToken: process.env.TURSO_TOKEN })
 const now = new Date().toISOString()
 if (cmd === 'create') {

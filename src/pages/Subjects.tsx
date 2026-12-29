@@ -30,6 +30,15 @@ type SubjectRow = {
   exams: number
 }
 
+/* الوصف اللي في القاعدة لسه فيه جملة «المحتوى بيتجهّز» لبعض المواد اللي بقى عندها
+   محاضرات فعلاً — بنخفي الجملة دي لما المادة عندها محتوى، ونبينها بس لو فعلاً فاضية. */
+const PENDING_NOTE = /المحتوى العلمي لسه بيتجهّز على المنصة[^.]*\.\s*/g
+function cleanDescription(description: string | undefined, chapters: number) {
+  const text = (description || '').trim()
+  if (!text) return ''
+  return chapters > 0 ? text.replace(PENDING_NOTE, '').trim() : text
+}
+
 export function SubjectsPage() {
   const [data, setData] = useState<{ subjects: SubjectRow[]; semesters: { id: string; name: string; year_name: string }[] } | null>(null)
   const [q, setQ] = useState('')
@@ -92,7 +101,9 @@ export function SubjectsPage() {
                   <span className="subject-name">{subject.name}</span>
                   {subject.code && <span className="subject-code">{subject.code}</span>}
                 </div>
-                {subject.description && <p className="subject-desc">{subject.description}</p>}
+                {cleanDescription(subject.description, subject.chapters) && (
+                  <p className="subject-desc">{cleanDescription(subject.description, subject.chapters)}</p>
+                )}
                 <div className="subject-stats">
                   {subject.chapters > 0 && (
                     <span className="sstat">
@@ -212,7 +223,7 @@ export function SubjectDetailPage() {
       <HeroCard
         eyebrow="مادة دراسية"
         title={subject.name}
-        sub={subject.description || undefined}
+        sub={cleanDescription(subject.description, data.chapters.length) || undefined}
         chips={[
           `${data.chapters.length} محاضرة`,
           `${data.resources.length} ملف`,

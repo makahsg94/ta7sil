@@ -6,6 +6,7 @@ import { Badge, EmptyState, Icon, Loading, PageHead, Progress, useToast } from '
 import { openResource } from './Subjects'
 import { FloatingList } from '../components/FloatingList'
 import { LectureAssistant } from '../components/LectureAssistant'
+import { AnnotatedProse } from '../components/AnnotatedProse'
 import { decorateSayable, speakEnglish } from '../lib/say'
 import { clearLecture, downloadLecture, isSaved, readChapterPayload, useOnline } from '../lib/offline'
 
@@ -496,13 +497,9 @@ export function ChapterPage() {
                 <div className="section-collapse">
                   <div>
                     <div className="section-body">
-                      <article
-                        className="prose prose-flat"
-                        ref={articleRef}
-                        onClick={onSayTap}
-                        onKeyDown={onSayKey}
-                        dangerouslySetInnerHTML={{ __html: highlightTerms(renderMarkdown(section.markdown), data.glossary) }}
-                      />
+                      <div ref={articleRef} onClick={onSayTap} onKeyDown={onSayKey} role="presentation">
+                        <AnnotatedProse className="prose prose-flat" html={highlightTerms(renderMarkdown(section.markdown), data.glossary)} />
+                      </div>
                       {checks.length > 0 && (
                         <div className="quick-check">
                           <div className="quick-check-label">تحقق سريع</div>
