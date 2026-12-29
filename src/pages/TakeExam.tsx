@@ -306,7 +306,7 @@ export function TakeExamPage() {
                         value={answer.text || ''}
                         onChange={(e) => setAnswer(question.id, { text: e.target.value }, 700)}
                       />
-                      <span className="hint">الإجابة القصيرة قد تُصحح يدويًا من فريق المحتوى.</span>
+                      <span className="hint">الإجابة المقالية بتتصحح يدويًا من فريق المحتوى، وهتشوف الإجابة النموذجية بعد التسليم.</span>
                     </div>
                   )}
 

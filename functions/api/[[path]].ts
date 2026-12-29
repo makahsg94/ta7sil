@@ -432,6 +432,77 @@ add('GET', 'dashboard', async (ctx) => {
     .bind(user.id)
     .all()
 
+  /* -------- خريطة الإتقان: نسب المواد، أقوى/أضعف المواضيع، اتجاه آخر ٧ أيام -------- */
+  const masterySubjects: any = await env.DB.prepare(
+    `SELECT sub.id, sub.name, COUNT(aa.id) AS answered,
+            COALESCE(AVG(CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END), 0) AS accuracy,
+            COUNT(DISTINCT at.id) AS quizzes
+       FROM answers aa
+       JOIN attempts at ON at.id = aa.attempt_id AND at.user_id = ? AND at.status != 'in_progress'
+       JOIN questions q ON q.id = aa.question_id
+       JOIN subjects sub ON sub.id = q.subject_id
+      WHERE aa.is_correct IS NOT NULL
+      GROUP BY sub.id, sub.name`,
+  )
+    .bind(user.id)
+    .all()
+
+  const masteryTopics: any = await env.DB.prepare(
+    `SELECT c.id, c.title, sub.id AS subject_id, sub.name AS subject_name,
+            COUNT(aa.id) AS answered,
+            COALESCE(AVG(CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END), 0) AS accuracy
+       FROM answers aa
+       JOIN attempts at ON at.id = aa.attempt_id AND at.user_id = ? AND at.status != 'in_progress'
+       JOIN questions q ON q.id = aa.question_id
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN subjects sub ON sub.id = q.subject_id
+      WHERE aa.is_correct IS NOT NULL
+      GROUP BY c.id, c.title, sub.id, sub.name
+      HAVING answered >= 2`,
+  )
+    .bind(user.id)
+    .all()
+
+  const trendRows: any = await env.DB.prepare(
+    `SELECT date(submitted_at) AS day, COUNT(*) AS attempts, COALESCE(AVG(percent), 0) AS avg_percent
+       FROM attempts
+      WHERE user_id = ? AND status != 'in_progress' AND submitted_at IS NOT NULL
+        AND date(submitted_at) >= date('now', '-7 days')
+      GROUP BY day ORDER BY day`,
+  )
+    .bind(user.id)
+    .all()
+
+  const masteryTotals: any = await env.DB.prepare(
+    `SELECT COUNT(DISTINCT at.id) AS quizzes,
+            COALESCE(SUM(CASE WHEN at.submitted_at IS NOT NULL
+              THEN (julianday(at.submitted_at) - julianday(at.started_at)) * 24 * 60 ELSE 0 END), 0) AS minutes,
+            COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0) AS accuracy
+       FROM attempts at LEFT JOIN answers aa ON aa.attempt_id = at.id
+      WHERE at.user_id = ? AND at.status != 'in_progress'`,
+  )
+    .bind(user.id)
+    .first()
+
+  const activeDays: any = await env.DB.prepare(
+    `SELECT DISTINCT date(created_at) AS day FROM activity WHERE user_id = ? ORDER BY day DESC LIMIT 60`,
+  )
+    .bind(user.id)
+    .all()
+
+  /* سلسلة الأيام المتتابعة اللي فيها نشاط، من غير ما نعدّ الأيام الفاضية */
+  let streak = 0
+  {
+    const days = new Set((activeDays.results || []).map((r: any) => String(r.day)))
+    const cursor = new Date()
+    const key = (d: Date) => d.toISOString().slice(0, 10)
+    if (!days.has(key(cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1)
+    while (days.has(key(cursor))) {
+      streak++
+      cursor.setUTCDate(cursor.getUTCDate() - 1)
+    }
+  }
+
   return json({
     user: publicUser(user),
     semester: currentSemester || null,
@@ -455,6 +526,32 @@ add('GET', 'dashboard', async (ctx) => {
     suggested,
     announcements: announcements.results || [],
     performance: bySubject.results || [],
+    mastery: {
+      subjects: (masterySubjects.results || []).map((row: any) => ({
+        id: row.id,
+        name: row.name,
+        percent: Math.round(Number(row.accuracy || 0)),
+        answered: Number(row.answered || 0),
+        quizzes: Number(row.quizzes || 0),
+      })),
+      topics: (masteryTopics.results || []).map((row: any) => ({
+        id: row.id,
+        title: row.title,
+        subjectId: row.subject_id,
+        subjectName: row.subject_name,
+        answered: Number(row.answered || 0),
+        percent: Math.round(Number(row.accuracy || 0)),
+      })),
+      trend: (trendRows.results || []).map((row: any) => ({
+        day: row.day,
+        attempts: Number(row.attempts || 0),
+        percent: Math.round(Number(row.avg_percent || 0)),
+      })),
+      quizzes: Number(masteryTotals?.quizzes || 0),
+      minutes: Math.round(Number(masteryTotals?.minutes || 0)),
+      accuracy: Math.round(Number(masteryTotals?.accuracy || 0)),
+      streak,
+    },
   })
 })
 

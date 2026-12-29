@@ -5,6 +5,7 @@ import { formatNumber, formatPercent, minutesLabel, relativeTime, EXAM_MODES } f
 import { isStaff, useAuth } from '../lib/session'
 import { openResource } from './Subjects'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
+import { MasteryRadar, TrendLine } from '../components/MasteryMap'
 
 type Dashboard = {
   user: { name: string; role: string }
@@ -20,6 +21,15 @@ type Dashboard = {
   openedResources: { id: string; title: string; kind: string; opened_at: string; subject_name: string; subject_id: string }[]
   weakChapters: { id: string; title: string; subject_name: string; answered: number; accuracy: number }[]
   suggested: { id: string; title: string; kind: string; chapter_title?: string; subject_name: string; subject_id: string }[]
+  mastery?: {
+    subjects: { id: string; name: string; percent: number; answered: number; quizzes: number }[]
+    topics: { id: string; title: string; subjectId: string; subjectName: string; answered: number; percent: number }[]
+    trend: { day: string; attempts: number; percent: number }[]
+    quizzes: number
+    minutes: number
+    accuracy: number
+    streak: number
+  }
 }
 
 const ACTIVITY_LABELS: Record<string, string> = {
@@ -43,6 +53,7 @@ export function DashboardPage() {
   const [data, setData] = useState<Dashboard | null>(null)
   const [error, setError] = useState('')
   const [board, setBoard] = useState<{ entries: { rank: number; id: string; name: string; points: number; photo?: string | null; isMe: boolean }[]; total: number } | null>(null)
+  const [selSubject, setSelSubject] = useState<string | undefined>(undefined)
   const push = useToast()
 
   useEffect(() => {
@@ -80,24 +91,158 @@ export function DashboardPage() {
         }
       />
 
-      <div className="stat-row">
-        <div className="stat">
-          <div className="stat-label">المواد المتاحة</div>
-          <div className="stat-value num">{formatNumber(data.subjects.length)}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">المحاضرات المتاحة</div>
-          <div className="stat-value num">{formatNumber(data.subjects.reduce((sum, subject) => sum + (subject.chapters || 0), 0))}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">أسئلة في بنك الأسئلة</div>
-          <div className="stat-value num">{formatNumber(data.bank?.total || 0)}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">امتحانات مكتملة</div>
-          <div className="stat-value num">{formatNumber(data.stats.attempts)}</div>
-        </div>
-      </div>
+      {(() => {
+        const mastery = data.mastery
+        const subjectsMastery = mastery?.subjects || []
+        const selected = subjectsMastery.find((row) => row.id === selSubject) || subjectsMastery[0]
+        const topics = (mastery?.topics || []).filter((row) => row.subjectId === selected?.id)
+        const strengths = [...topics].sort((a, b) => b.percent - a.percent).slice(0, 3)
+        const needsWork = [...topics]
+          .filter((row) => !strengths.some((s) => s.id === row.id))
+          .sort((a, b) => a.percent - b.percent)
+          .slice(0, 3)
+        const myEntry = board?.entries.find((entry) => entry.isMe)
+        const hasMastery = subjectsMastery.length > 0
+
+        return (
+          <>
+            <div className="mastery-chips">
+              <span className="mchip">
+                <Icon name="flag" />
+                <b className="num">{formatNumber(mastery?.streak || 0)}</b>
+                <span>يوم متتابع</span>
+              </span>
+              <span className="mchip">
+                <Icon name="target" />
+                <b className="num">{formatNumber(mastery?.accuracy || 0)}%</b>
+                <span>دقة الإجابات</span>
+              </span>
+              {myEntry && (
+                <span className="mchip">
+                  <Icon name="chart" />
+                  <b className="num">{formatNumber(myEntry.points)}</b>
+                  <span>نقطة · ترتيب {myEntry.rank}</span>
+                </span>
+              )}
+            </div>
+
+            <section className="mastery-hero">
+              <div className="mastery-hero-head">
+                <div>
+                  <div className="eyebrow">خريطة الإتقان</div>
+                  <h2>مستواك في كل مادة</h2>
+                </div>
+                <Link className="btn btn-sm" to="/exams">
+                  <Icon name="exam" />
+                  ابدأ امتحان
+                </Link>
+              </div>
+
+              {hasMastery ? (
+                <MasteryRadar subjects={subjectsMastery} selectedId={selected?.id} onSelect={setSelSubject} />
+              ) : (
+                <div className="mastery-empty">
+                  <p>لسه مفيش امتحانات محلولة، فمفيش خريطة تتعرض. أول امتحان تدريب هيرسمها.</p>
+                  <Link className="btn" to="/exams">
+                    اختار امتحان وابدأ
+                  </Link>
+                </div>
+              )}
+
+              <div className="mastery-bars">
+                {subjectsMastery.map((row) => (
+                  <button
+                    key={row.id}
+                    type="button"
+                    className={row.id === selected?.id ? 'mbar mbar-on' : 'mbar'}
+                    onClick={() => setSelSubject(row.id)}
+                  >
+                    <span className="mbar-name">{row.name}</span>
+                    <span className="mbar-track">
+                      <span className="mbar-fill" style={{ width: `${Math.max(3, Math.min(100, row.percent))}%` }} />
+                    </span>
+                    <span className="mbar-value num">{row.percent}%</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {selected && topics.length > 0 && (
+              <section className="mastery-detail">
+                <div className="mastery-detail-head">
+                  <div>
+                    <div className="eyebrow">تفصيل المادة</div>
+                    <h3>{selected.name}</h3>
+                  </div>
+                  <span className="mastery-detail-score num">{selected.percent}%</span>
+                </div>
+
+                <div className="mastery-cols">
+                  <div>
+                    <div className="mastery-col-title">
+                      <span className="dot dot-ok" />
+                      نقاط قوتك
+                    </div>
+                    {strengths.map((row) => (
+                      <div key={row.id} className="topic">
+                        <span className="topic-name">{row.title}</span>
+                        <span className="topic-track">
+                          <span className="topic-fill topic-fill-ok" style={{ width: `${Math.max(4, row.percent)}%` }} />
+                        </span>
+                        <span className="topic-value num">{row.percent}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  {needsWork.length > 0 && (
+                  <div>
+                    <div className="mastery-col-title">
+                      <span className="dot dot-warn" />
+                      محتاج تراجع
+                    </div>
+                    {needsWork.map((row) => (
+                      <div key={row.id} className="topic">
+                        <span className="topic-name">{row.title}</span>
+                        <span className="topic-track">
+                          <span className="topic-fill topic-fill-warn" style={{ width: `${Math.max(4, row.percent)}%` }} />
+                        </span>
+                        <span className="topic-value num">{row.percent}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  )}
+                </div>
+
+                <Link className="btn btn-quiet btn-sm btn-block" to={`/subjects/${selected.id}`} style={{ marginTop: 12 }}>
+                  افتح محاضرات المادة
+                </Link>
+              </section>
+            )}
+
+            <div className="mastery-stats">
+              <div className="mstat">
+                <span className="mstat-label">امتحانات خلّصتها</span>
+                <b className="mstat-value num">{formatNumber(mastery?.quizzes || 0)}</b>
+              </div>
+              <div className="mstat">
+                <span className="mstat-label">وقت المراجعة</span>
+                <b className="mstat-value num">{mastery?.minutes ? minutesLabel(mastery.minutes) : '٠ د'}</b>
+              </div>
+              <div className="mstat">
+                <span className="mstat-label">المواد المتاحة</span>
+                <b className="mstat-value num">{formatNumber(data.subjects.length)}</b>
+              </div>
+            </div>
+
+            <section className="mastery-trend">
+              <div className="mastery-trend-head">
+                <div className="eyebrow">آخر ٧ أيام</div>
+                <span className="tiny muted">متوسط نسبة كل يوم</span>
+              </div>
+              <TrendLine points={mastery?.trend || []} />
+            </section>
+          </>
+        )
+      })()}
 
         {board && board.entries.length > 0 && (
           <div className="panel" style={{ marginBottom: 16 }}>

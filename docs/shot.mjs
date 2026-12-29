@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+/**
+ * تصوير صفحة على مقاس موبايل 390 عبر Chrome headless + CDP.
+ *
+ * الاستخدام:
+ *   node docs/shot.mjs --url http://localhost:8788 --path /dashboard --out /tmp/shot.png \
+ *        --user USER --pass PASS [--height 2400] [--dark] [--wait 1500]
+ *
+ * بيعمل تسجيل دخول بالـAPI من جوّه المتصفح (الكوكي بتتحفظ تلقائيًا)، وبعدين يفتح
+ * الصفحة ويصوّرها بالطول الكامل.
+ */
+import { spawn } from 'node:child_process'
+import { writeFileSync, mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const args = process.argv.slice(2)
+const arg = (n, d) => {
+  const i = args.indexOf('--' + n)
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d
+}
+const base = arg('url', 'http://localhost:8788')
+const path = arg('path', '/dashboard')
+const out = arg('out', '/tmp/shot.png')
+const user = arg('user')
+const pass = arg('pass')
+const height = Number(arg('height', '2400'))
+const dark = args.includes('--dark')
+const waitMs = Number(arg('wait', '1800'))
+const port = Number(arg('port', '9333'))
+
+const profile = mkdtempSync(join(tmpdir(), 'cdp-'))
+const chrome = spawn('/usr/bin/google-chrome', [
+  '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+  '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars',
+  '--force-device-scale-factor=2', 'about:blank',
+], { stdio: 'ignore' })
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+async function version() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const r = await fetch(`http://127.0.0.1:${port}/json/version`)
+      if (r.ok) return await r.json()
+    } catch {}
+    await sleep(250)
+  }
+  throw new Error('chrome did not start')
+}
+
+let id = 0
+function rpc(ws, method, params = {}, sessionId) {
+  return new Promise((resolve, reject) => {
+    const msgId = ++id
+    const onMsg = (ev) => {
+      const m = JSON.parse(ev.data)
+      if (m.id !== msgId) return
+      ws.removeEventListener('message', onMsg)
+      m.error ? reject(new Error(method + ': ' + m.error.message)) : resolve(m.result)
+    }
+    ws.addEventListener('message', onMsg)
+    ws.send(JSON.stringify({ id: msgId, method, params, ...(sessionId ? { sessionId } : {}) }))
+  })
+}
+
+try {
+  const v = await version()
+  const ws = new WebSocket(v.webSocketDebuggerUrl)
+  await new Promise((r) => ws.addEventListener('open', r, { once: true }))
+
+  const { targetId } = await rpc(ws, 'Target.createTarget', { url: 'about:blank' })
+  const { sessionId } = await rpc(ws, 'Target.attachToTarget', { targetId, flatten: true })
+  const send = (m, p) => rpc(ws, m, p, sessionId)
+
+  await send('Page.enable')
+  await send('Runtime.enable')
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height, deviceScaleFactor: 2, mobile: true })
+  await send('Page.navigate', { url: base + '/login' })
+  await sleep(1200)
+
+  if (dark) {
+    await send('Runtime.evaluate', { expression: `localStorage.setItem('ta7sil.theme','dark')` })
+  }
+
+  if (user) {
+    const login = await send('Runtime.evaluate', {
+      expression: `fetch('/api/auth/login',{method:'POST',headers:{'content-type':'application/json',origin:location.origin},credentials:'same-origin',body:JSON.stringify({username:${JSON.stringify(user)},password:${JSON.stringify(pass)}})}).then(r=>r.status)`,
+      awaitPromise: true,
+    })
+    const status = login?.result?.value
+    if (status !== 200) throw new Error('login failed: HTTP ' + status)
+  }
+
+  await send('Page.navigate', { url: base + path })
+
+  /* استنى لحد ما الصفحة تطلع محتوى حقيقي مش سبينر تحميل */
+  const deadline = Date.now() + Math.max(waitMs, 15000)
+  let textLen = 0
+  while (Date.now() < deadline) {
+    const r = await send('Runtime.evaluate', {
+      expression: `(document.body.innerText||'').replace(/\s+/g,' ').trim().length`,
+      returnByValue: true,
+    })
+    textLen = Number(r?.result?.value || 0)
+    const loading = await send('Runtime.evaluate', {
+      expression: `!!document.querySelector('.loading,.spinner,[class*=loading]')`,
+      returnByValue: true,
+    })
+    if (textLen > 200 && !loading?.result?.value) break
+    await sleep(400)
+  }
+  await sleep(900)
+
+  const h = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })
+  const full = Math.min(7000, Math.max(600, Number(h?.result?.value || height)))
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: full, deviceScaleFactor: 2, mobile: true })
+  await sleep(600)
+
+  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })
+  writeFileSync(out, Buffer.from(shot.data, 'base64'))
+  console.log(JSON.stringify({ ok: true, out, height: full }))
+} finally {
+  chrome.kill('SIGKILL')
+}
