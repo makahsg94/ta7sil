@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, qs } from '../lib/api'
+import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { hasLectures } from '../lib/study'
 import { PUBLISHED_SUMMARY_IDS } from './Summaries'
 import { EXAM_MODES, RESOURCE_KINDS, formatPercent, minutesLabel, relativeTime } from '../lib/format'
@@ -197,57 +198,44 @@ export function SubjectDetailPage() {
         }
       />
 
-      <div className="panel subject-overview">
-        <div className="overview-main">
-          <div className="eyebrow">نظرة عامة</div>
-          <p style={{ lineHeight: 1.95, marginTop: 8 }}>
-            {subject.description || 'لسه مفيش وصف للمادة. الفصول والمحتوى متاحين تحت.'}
-          </p>
-          <dl className="kv" style={{ marginTop: 14 }}>
-            <dt>العام والترم</dt>
-            <dd>{subject.semester_name ? `${subject.year_name} · ${subject.semester_name}` : 'غير محدد'}</dd>
-            <dt>المحاضرات</dt>
-            <dd className="num">{data.chapters.length}</dd>
-            {totalQuestions > 0 && (
-              <>
-                <dt>أسئلة في الفصول</dt>
-                <dd className="num">{totalQuestions}</dd>
-              </>
+      <HeroCard
+        eyebrow="مادة دراسية"
+        title={subject.name}
+        sub={subject.description || undefined}
+        chips={[
+          `${data.chapters.length} محاضرة`,
+          `${data.resources.length} ملف`,
+          `${data.exams.length} امتحان`,
+          totalQuestions > 0 ? `${totalQuestions} سؤال` : '',
+        ].filter(Boolean)}
+        right={<Ring percent={data.progress.percent} caption="إنجاز الملفات" />}
+        actions={
+          <>
+            {hasLectures(data.chapters) ? (
+              <Link className="btn" to={`/subjects/${subject.id}/study`}>
+                <Icon name="play" />
+                ابدأ المذاكرة
+              </Link>
+            ) : null}
+            {data.exams.length > 0 && (
+              <Link className="btn btn-ghost" to="/exams">
+                <Icon name="exam" />
+                امتحانات المادة
+              </Link>
             )}
-            {data.resources.length > 0 && (
-              <>
-                <dt>ملفات ومصادر</dt>
-                <dd className="num">{data.resources.length}</dd>
-              </>
-            )}
-          </dl>
-        </div>
-        <div className="overview-side">
-          <div className="eyebrow" style={{ marginBottom: 10 }}>تقدّمك في المادة</div>
-          {data.progress.totalResources > 0 ? (
-            <>
-              <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}>
-                <span className="small muted">الملفات المذاكرة</span>
-                <span className="small"><Counter value={data.progress.doneResources} total={data.progress.totalResources} /></span>
-              </div>
-              <Progress value={data.progress.percent} />
-            </>
-          ) : (
-            <p className="small muted" style={{ lineHeight: 1.8 }}>
-              التقدّم بيظهر أول ما تتحسب ملفات للمادة. المحتوى كله مفتوح للقراءة دلوقتي.
-            </p>
-          )}
-          <div className="small muted" style={{ marginTop: 8 }}>
-            التقدّم بيتحسب من الملفات اللي علّمتها كمذاكرة. المحتوى نفسه مفتوح للقراءة في أي وقت.
-          </div>
-          {firstChapter && (
-            <Link className="btn btn-block" style={{ marginTop: 16 }} to={`/subjects/${subject.id}/chapters/${firstChapter.id}`}>
-              <Icon name="play" />
-              ابدأ من أول محاضرة
-            </Link>
-          )}
-        </div>
-      </div>
+          </>
+        }
+        footer={
+          <HeroStats
+            items={[
+              { label: 'محاضرات', value: String(data.chapters.length) },
+              { label: 'ملفات', value: String(data.resources.length) },
+              { label: 'امتحانات', value: String(data.exams.length) },
+              { label: 'تمرين', value: String(practiceExams) },
+            ]}
+          />
+        }
+      />
 
       <section className="section">
         <SectionHead title="المحاضرات والمحتوى" meta={`${data.chapters.length} محاضرة`} />

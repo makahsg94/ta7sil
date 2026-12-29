@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { EXAM_MODES, formatPercent, minutesLabel } from '../lib/format'
@@ -40,6 +40,7 @@ type Solution = {
 
 const SECTIONS = [
   { id: 'map', label: 'خريطة المادة' },
+  { id: 'board', label: 'السبورة بالصوت' },
   { id: 'definitions', label: 'التعريفات' },
   { id: 'bank', label: 'بنك الأسئلة' },
   { id: 'notes', label: 'المراجعة النهائية' },
@@ -51,6 +52,83 @@ function Counter({ value, total }: { value: number; total: number }) {
     <span className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>
       {value} / {total}
     </span>
+  )
+}
+
+
+/** السبورة بالصوت: تشغيل متتابع لمقاطع الفصل (١، ٢، ٣…) لغاية آخر مقطع موجود. */
+function NarratedBoard({ chapters }: { chapters: ChapterRef[] }) {
+  const [active, setActive] = useState<{ id: string; clip: number } | null>(null)
+  const [heard, setHeard] = useState<Record<string, number>>({})
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    const element = audioRef.current
+    if (!element || !active) return
+    element.src = `/board/${active.id}/${active.clip}.mp3`
+    element.load()
+    element.play().catch(() => setActive(null))
+  }, [active])
+
+  if (!chapters.length) {
+    return (
+      <div className="panel">
+        <EmptyState title="مفيش فصول منشورة" text="السبورة بالصوت بتتولّد من فصول المادة المنشورة." icon="layers" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="panel">
+      <div className="rows">
+        {chapters.map((c) => {
+          const playing = active?.id === c.id
+          const doneClips = heard[c.id] || 0
+          return (
+            <div key={c.id} className="row-item">
+              <span className="row-index num">{String(c.position).padStart(2, '0')}</span>
+              <span className="row-main">
+                <span className="row-title">{c.title}</span>
+                <span className="row-meta">
+                  {playing
+                    ? `بيتشغّل دلوقتي — مقطع ${active!.clip}`
+                    : doneClips
+                      ? `اتسمع بالكامل — ${doneClips} مقطع`
+                      : 'شرح صوتي على السبورة'}
+                </span>
+              </span>
+              <span className="row-side" style={{ display: 'flex', gap: 8 }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${playing ? 'btn-ghost' : ''}`}
+                  onClick={() => setActive(playing ? null : { id: c.id, clip: 1 })}
+                  aria-pressed={playing}
+                >
+                  <Icon name={playing ? 'x' : 'play'} />
+                  {playing ? 'إيقاف' : 'تشغيل'}
+                </button>
+                <Link className="btn btn-quiet btn-sm" to={`/chapters/${c.id}/board`}>
+                  <Icon name="chevron" />
+                  السبورة
+                </Link>
+              </span>
+            </div>
+          )
+        })}
+      </div>
+      <audio
+        ref={audioRef}
+        preload="none"
+        onEnded={() => setActive((a) => (a ? { ...a, clip: a.clip + 1 } : a))}
+        onError={() =>
+          setActive((a) => {
+            if (a) setHeard((h) => ({ ...h, [a.id]: Math.max(a.clip - 1, 0) }))
+            return null
+          })
+        }
+        hidden
+      />
+    </div>
   )
 }
 
@@ -219,6 +297,17 @@ export function SubjectRevisionPage() {
             <EmptyState title="لا توجد خريطة بعد" text="خريطة المادة تُبنى من فصول المادة المنشورة." icon="layers" />
           </div>
         )}
+      </section>
+
+      <section id="board" className="section">
+        <SectionHead
+          title="السبورة بالصوت"
+          meta={`${data.chapters.length} فصل`}
+          link={
+            <span className="small muted">شرح كل فصل صوتيًا على السبورة، مقطع ورا مقطع</span>
+          }
+        />
+        <NarratedBoard chapters={data.chapters} />
       </section>
 
       <section id="definitions" className="section">

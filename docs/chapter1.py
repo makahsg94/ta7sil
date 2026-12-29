@@ -73,12 +73,11 @@ payload = {
 
 import subprocess
 law = subprocess.run(
-    ["npx", "wrangler", "d1", "execute", "abqir-platform-db", "--remote", "--json",
-     "--command", "SELECT id FROM subjects WHERE name='قانون'"],
+    ["node", "/workspace/abqir-platform/docs/_turso-sql.mjs",
+     "SELECT id FROM subjects WHERE name='قانون'"],
     cwd="/workspace/abqir-platform", capture_output=True, text=True,
-    env={**__import__("os").environ}
 )
-data = json.loads(law.stdout)
+data = json.loads(law.stdout or "[]")
 subject_id = data[0]["results"][0]["id"]
 payload["subjectId"] = subject_id
 open("/tmp/chapter.json", "w").write(json.dumps(payload, ensure_ascii=False))

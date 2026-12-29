@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../lib/session'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
+import { HeroCard, HeroStats } from '../components/ProHero'
 import { DIFFICULTY, QUESTION_TYPES, formatDateTime, formatPercent } from '../lib/format'
 import { Badge, Icon, Loading, PageHead, Progress } from '../components/ui'
 
@@ -60,11 +61,22 @@ export function AttemptReviewPage() {
     return (
       <>
         <PageHead title={data.attempt.title} sub={`${data.attempt.subjectName} · ${formatDateTime(data.attempt.submittedAt)}`} />
-        <div className="panel" style={{ marginBottom: 18 }}>
-          <p style={{ lineHeight: 1.95 }}>
-            دي مراجعة إجاباتك بعد التسليم: كل سؤال بإجابتك، والصحيح، والتفسير. الدرجة مش بتتعرض هنا.
-          </p>
-        </div>
+        <HeroCard
+          eyebrow="مراجعة بعد التسليم"
+          title="إجاباتك سؤال بسؤال"
+          sub="كل سؤال بإجابتك، والصحيح، والتفسير. الدرجة مش بتتعرض هنا."
+          chips={['إجابتك', 'الإجابة الصحيحة', 'التفسير']}
+          footer={
+            <HeroStats
+              items={[
+                { label: 'أسئلة الامتحان', value: String(data.questions.length) },
+                { label: 'معلّق للمراجعة', value: String(data.questions.filter((q) => q.isCorrect === null).length) },
+                { label: 'المادة', value: data.attempt.subjectName },
+                { label: 'تاريخ التسليم', value: formatDateTime(data.attempt.submittedAt).split('·')[0].trim() },
+              ]}
+            />
+          }
+        />
         {data.questions.map((question, index) => {
           const answer = question.answer
           const chosenIds: string[] = answer?.optionId ? [answer.optionId] : Array.isArray(answer?.optionIds) ? answer.optionIds : []

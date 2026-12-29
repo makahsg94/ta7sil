@@ -62,7 +62,7 @@ export const QUESTION_TYPES: Record<string, string> = {
   mcq: 'اختيار من متعدد',
   true_false: 'صح / خطأ',
   multi_select: 'اختيار متعدد الإجابات',
-  short_answer: 'إجابة قصيرة',
+  short_answer: 'مقالي',
   matching: 'مطابقة',
 }
 

@@ -11,7 +11,13 @@ type Book = { id: string; name: string; lectures: Lecture[] }
 const BOOKS = (raw as { subjects: Book[] }).subjects
 
 /* only subjects whose summary shape the owner has approved are shown in full */
-export const PUBLISHED_SUMMARY_IDS: string[] = ['62285d22-8b5c-44af-a080-2852075310a2']
+export const PUBLISHED_SUMMARY_IDS: string[] = [
+  '62285d22-8b5c-44af-a080-2852075310a2', // قانون — ١٢ محاضرة / ٨٣ فكرة
+  '6c676e9d-c3b9-4f31-910e-c19402f7248a', // إنجليزي — ٦ محاضرات / ٤١ فكرة
+  '0a3a37bf-2716-4bcc-91f1-49c8193cfba3', // حاسب آلي — ٥ محاضرات / ٧٨ فكرة
+  'fad5754d-17a7-4db9-856d-fa526944e69a', // محاسبة مالية — ٦ محاضرات / ٣٢ فكرة
+  '0b46f5c8-0fb0-4169-a6b5-4674685b61f3', // إدارة أعمال — ٦ محاضرات / ٤٥ فكرة
+]
 
 const PUBLISHED = PUBLISHED_SUMMARY_IDS
 

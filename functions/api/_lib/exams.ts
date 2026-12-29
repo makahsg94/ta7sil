@@ -72,8 +72,19 @@ export function handleExamRoutes(add: Add) {
     )
       .bind(exam.id, user.id, nowIso())
       .first()
+    /* أنواع الأسئلة المتاحة في الامتحان وعدد كل نوع — عشان الطالب يختار قبل ما يبدأ */
+    const typeRows: any = await ctx.env.DB.prepare(
+      `SELECT q.type, COUNT(*) AS n
+         FROM exam_questions eq JOIN questions q ON q.id = eq.question_id
+        WHERE eq.exam_id = ? AND q.status='published'
+        GROUP BY q.type`,
+    )
+      .bind(exam.id)
+      .all()
+    const typeCounts: Record<string, number> = {}
+    for (const row of typeRows.results || []) typeCounts[row.type] = Number(row.n) || 0
     delete exam.created_by
-    return json({ exam, history: history.results || [], openAttemptId: open?.id || null })
+    return json({ exam, history: history.results || [], openAttemptId: open?.id || null, typeCounts })
   })
 
   add('POST', 'exams/:id/attempts', async (ctx) => {
@@ -108,15 +119,33 @@ export function handleExamRoutes(add: Add) {
       if ((used?.n || 0) >= exam.max_attempts) return fail('استهلكت كل المحاولات المسموح بها لهذا الامتحان', 403)
     }
 
+    /* نوع الأسئلة المطلوب للمحاولة: اختياري / صح وغلط / مقالي / ميكس.
+       من غير تحديد (أو mix) بناخد كل أسئلة الامتحان زي الأول. */
+    const body: any = await readJson(ctx.req).catch(() => ({}))
+    const ALLOWED = ['mcq', 'true_false', 'short_answer']
+    const wanted = Array.isArray(body?.types)
+      ? body.types.filter((t: any) => ALLOWED.includes(t))
+      : typeof body?.type === 'string' && ALLOWED.includes(body.type)
+        ? [body.type]
+        : []
+    const typeFilter = wanted.length && wanted.length < ALLOWED.length ? wanted : []
+
     const questions: any = await env.DB.prepare(
       `SELECT q.id, q.type, q.difficulty, eq.position, eq.points
          FROM exam_questions eq JOIN questions q ON q.id = eq.question_id
-        WHERE eq.exam_id = ? AND q.status='published' ORDER BY eq.position`,
+        WHERE eq.exam_id = ? AND q.status='published'
+          ${typeFilter.length ? `AND q.type IN (${typeFilter.map(() => '?').join(',')})` : ''}
+        ORDER BY eq.position`,
     )
-      .bind(exam.id)
+      .bind(exam.id, ...typeFilter)
       .all()
     const list = questions.results || []
-    if (!list.length) return fail('هذا الامتحان لا يحتوي على أسئلة بعد', 400)
+    if (!list.length) {
+      return fail(
+        typeFilter.length ? 'مفيش أسئلة من النوع اللي اخترته في الامتحان ده — جرّب نوع تاني أو الميكس' : 'هذا الامتحان لا يحتوي على أسئلة بعد',
+        400,
+      )
+    }
     const ordered = exam.randomize_questions ? shuffle(list) : list
 
     const attemptId = uid()
@@ -138,7 +167,7 @@ export function handleExamRoutes(add: Add) {
     ]
     await env.DB.batch(statements)
     await logActivity(env, user.id, 'start_attempt', { subjectId: exam.subject_id, attemptId, label: exam.title })
-    return json({ attemptId, resumed: false }, 201)
+    return json({ attemptId, resumed: false, types: typeFilter.length ? typeFilter : ALLOWED, questionCount: ordered.length }, 201)
   })
 
   add('GET', 'attempts', async (ctx) => {

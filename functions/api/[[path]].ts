@@ -432,6 +432,91 @@ add('GET', 'dashboard', async (ctx) => {
     .bind(user.id)
     .all()
 
+  /* -------- خريطة الإتقان: نسب المواد، أقوى/أضعف المواضيع، اتجاه آخر ٧ أيام -------- */
+  const masterySubjects: any = await env.DB.prepare(
+    `SELECT sub.id, sub.name, COUNT(aa.id) AS answered,
+            COALESCE(AVG(CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END), 0) AS accuracy,
+            COUNT(DISTINCT at.id) AS quizzes
+       FROM answers aa
+       JOIN attempts at ON at.id = aa.attempt_id AND at.user_id = ? AND at.status != 'in_progress'
+       JOIN questions q ON q.id = aa.question_id
+       JOIN subjects sub ON sub.id = q.subject_id
+      WHERE aa.is_correct IS NOT NULL
+      GROUP BY sub.id, sub.name`,
+  )
+    .bind(user.id)
+    .all()
+
+  /* «أكمل من حيث وقفت» — آخر المحاضرات اللي الطالب فتحها فعليًا، من chapter_progress */
+  const continueRows: any = await env.DB.prepare(
+    `SELECT cp.chapter_id, cp.sections_done, cp.updated_at, c.title, c.content,
+            sub.id AS subject_id, sub.name AS subject_name
+       FROM chapter_progress cp
+       JOIN chapters c ON c.id = cp.chapter_id AND c.status = 'published'
+       JOIN subjects sub ON sub.id = c.subject_id AND sub.status = 'published'
+      WHERE cp.user_id = ?
+      ORDER BY cp.updated_at DESC
+      LIMIT 4`,
+  )
+    .bind(user.id)
+    .all()
+
+  const masteryTopics: any = await env.DB.prepare(
+    `SELECT c.id, c.title, sub.id AS subject_id, sub.name AS subject_name,
+            COUNT(aa.id) AS answered,
+            COALESCE(AVG(CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END), 0) AS accuracy
+       FROM answers aa
+       JOIN attempts at ON at.id = aa.attempt_id AND at.user_id = ? AND at.status != 'in_progress'
+       JOIN questions q ON q.id = aa.question_id
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN subjects sub ON sub.id = q.subject_id
+      WHERE aa.is_correct IS NOT NULL
+      GROUP BY c.id, c.title, sub.id, sub.name
+      HAVING answered >= 2`,
+  )
+    .bind(user.id)
+    .all()
+
+  const trendRows: any = await env.DB.prepare(
+    `SELECT date(submitted_at) AS day, COUNT(*) AS attempts, COALESCE(AVG(percent), 0) AS avg_percent
+       FROM attempts
+      WHERE user_id = ? AND status != 'in_progress' AND submitted_at IS NOT NULL
+        AND date(submitted_at) >= date('now', '-7 days')
+      GROUP BY day ORDER BY day`,
+  )
+    .bind(user.id)
+    .all()
+
+  const masteryTotals: any = await env.DB.prepare(
+    `SELECT COUNT(DISTINCT at.id) AS quizzes,
+            COALESCE(SUM(CASE WHEN at.submitted_at IS NOT NULL
+              THEN (julianday(at.submitted_at) - julianday(at.started_at)) * 24 * 60 ELSE 0 END), 0) AS minutes,
+            COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0) AS accuracy
+       FROM attempts at LEFT JOIN answers aa ON aa.attempt_id = at.id
+      WHERE at.user_id = ? AND at.status != 'in_progress'`,
+  )
+    .bind(user.id)
+    .first()
+
+  const activeDays: any = await env.DB.prepare(
+    `SELECT DISTINCT date(created_at) AS day FROM activity WHERE user_id = ? ORDER BY day DESC LIMIT 60`,
+  )
+    .bind(user.id)
+    .all()
+
+  /* سلسلة الأيام المتتابعة اللي فيها نشاط، من غير ما نعدّ الأيام الفاضية */
+  let streak = 0
+  {
+    const days = new Set((activeDays.results || []).map((r: any) => String(r.day)))
+    const cursor = new Date()
+    const key = (d: Date) => d.toISOString().slice(0, 10)
+    if (!days.has(key(cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1)
+    while (days.has(key(cursor))) {
+      streak++
+      cursor.setUTCDate(cursor.getUTCDate() - 1)
+    }
+  }
+
   return json({
     user: publicUser(user),
     semester: currentSemester || null,
@@ -455,6 +540,52 @@ add('GET', 'dashboard', async (ctx) => {
     suggested,
     announcements: announcements.results || [],
     performance: bySubject.results || [],
+    continueLearning: (continueRows.results || []).map((row: any) => {
+      const total = Math.max(((row.content || '').match(/^##\s+/gm) || []).length, 1)
+      let done = 0
+      try {
+        done = (JSON.parse(row.sections_done || '[]') || []).length
+      } catch {
+        done = 0
+      }
+      done = Math.min(done, total)
+      return {
+        chapterId: row.chapter_id,
+        title: row.title,
+        subjectId: row.subject_id,
+        subjectName: row.subject_name,
+        done,
+        total,
+        percent: Math.round((done / total) * 100),
+        updatedAt: row.updated_at,
+      }
+    }),
+    mastery: {
+      subjects: (masterySubjects.results || []).map((row: any) => ({
+        id: row.id,
+        name: row.name,
+        percent: Math.round(Number(row.accuracy || 0)),
+        answered: Number(row.answered || 0),
+        quizzes: Number(row.quizzes || 0),
+      })),
+      topics: (masteryTopics.results || []).map((row: any) => ({
+        id: row.id,
+        title: row.title,
+        subjectId: row.subject_id,
+        subjectName: row.subject_name,
+        answered: Number(row.answered || 0),
+        percent: Math.round(Number(row.accuracy || 0)),
+      })),
+      trend: (trendRows.results || []).map((row: any) => ({
+        day: row.day,
+        attempts: Number(row.attempts || 0),
+        percent: Math.round(Number(row.avg_percent || 0)),
+      })),
+      quizzes: Number(masteryTotals?.quizzes || 0),
+      minutes: Math.round(Number(masteryTotals?.minutes || 0)),
+      accuracy: Math.round(Number(masteryTotals?.accuracy || 0)),
+      streak,
+    },
   })
 })
 
@@ -669,6 +800,93 @@ add('GET', 'exams/:id/solutions', async (ctx) => {
     exam,
     questions: ((rows.results || []) as any[]).map((r) => ({ ...r, options: byQuestion.get(r.id) || [] })),
   })
+})
+
+/* ------------------------------------------------- مساعد المحاضرة (AI) */
+
+/**
+ * إجابة على سؤال الطالب من نص المحاضرة نفسه.
+ * - السياق بيتاخد من محتوى الفصل المنشور، مش من أي حاجة تانية.
+ * - لو الإجابة مش في المحاضرة، المساعد يقول كده بدل ما يخترع.
+ * - الحصة المجانية اليومية بتخلص، فبنعدّ الأسئلة لكل طالب وبنرجع رسالة واضحة.
+ */
+add('POST', 'chapters/:id/ask', async (ctx) => {
+  const user = requireUser(ctx)
+  const id = ctx.params[1]
+  const body: any = await ctx.req.json().catch(() => ({}))
+  const question = String(body?.question || '').trim()
+  if (question.length < 3) return fail('اكتب سؤالك الأول')
+  if (question.length > 400) return fail('السؤال طويل — اختصره شوية')
+
+  const chapter: any = await ctx.env.DB.prepare(
+    `SELECT c.id, c.title, c.content FROM chapters c JOIN subjects s ON s.id = c.subject_id
+      WHERE c.id = ? AND c.status = 'published' AND s.status = 'published'`,
+  )
+    .bind(id)
+    .first()
+  if (!chapter) return fail('المحاضرة غير موجودة', 404)
+
+  const ai: any = (ctx.env as any).AI
+  if (!ai) return fail('مساعد المحاضرة مش متاح دلوقتي', 503)
+
+  const today = new Date().toISOString().slice(0, 10)
+  const used: any = await ctx.env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM activity WHERE user_id = ? AND kind = 'assistant_ask' AND date(created_at) = ?",
+  )
+    .bind(user.id, today)
+    .first()
+  const asked = Number(used?.n || 0)
+  const DAILY_LIMIT = 30
+  if (asked >= DAILY_LIMIT) return fail(`وصلت حد ${DAILY_LIMIT} سؤال في اليوم — جرّب بكرة`, 429)
+
+  const lecture = String(chapter.content || '').slice(0, 9000)
+  const messages = [
+    {
+      role: 'system',
+      content:
+        'أنت مساعد مذاكرة لمحاضرة جامعية. جاوب بالعربي المصري البسيط، وباختصار (٣–٦ سطور). ' +
+        'استخدم نص المحاضرة المرفق فقط. لو الإجابة مش موجودة في النص، قول: «الحتة دي مش موجودة في المحاضرة» واقترح أقرب جزء موجود. ' +
+        'ممنوع تألّف أرقام أو تعريفات أو أمثلة من بره النص، وممنوع تحل امتحان أو تدّي إجابة سؤال امتحان.',
+    },
+    {
+      role: 'user',
+      content: `نص المحاضرة (${chapter.title}):
+"""
+${lecture}
+"""
+
+سؤال الطالب: ${question}`,
+    },
+  ]
+
+  /* بنجرّب موديلات Workers AI بالترتيب — أول واحد شغّال على الحساب بيكمّل.
+     (كتالوج الموديلات بيتغير، فالقائمة دي بتخلّي المساعد ما يقفش لو موديل اتشال.) */
+  const MODELS = [
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    '@cf/qwen/qwen2.5-7b-instruct',
+    '@cf/meta/llama-3.1-8b-instruct-fast',
+    '@cf/mistralai/mistral-small-3.1-24b-instruct',
+  ]
+  let answer = ''
+  let lastError = ''
+  for (const model of MODELS) {
+    try {
+      const res: any = await ai.run(model, { messages, max_tokens: 420, temperature: 0.2 })
+      const text = String(res?.response || res?.choices?.[0]?.message?.content || '').trim()
+      if (text) {
+        answer = text
+        break
+      }
+      lastError = 'empty response'
+    } catch (err: any) {
+      lastError = String(err?.message || err).slice(0, 140)
+    }
+  }
+  if (!answer) return fail('المساعد مش متاح دلوقتي — جرّب تاني بعد شوية', 503)
+  if (!answer) return fail('مفيش إجابة — جرّب تعيد صياغة السؤال', 502)
+
+  await logActivity(ctx.env, user.id, 'assistant_ask', { label: 'سؤال للمساعد' })
+  return json({ answer, remaining: Math.max(DAILY_LIMIT - asked - 1, 0) })
 })
 
 add('GET', 'chapters/:id', async (ctx) => {

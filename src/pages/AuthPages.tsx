@@ -2,7 +2,23 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/session'
-import { ErrorNote } from '../components/ui'
+import { ErrorNote, Icon } from '../components/ui'
+import { useTheme } from '../lib/theme'
+
+function ThemeToggle() {
+  const [theme, toggle] = useTheme()
+  return (
+    <button
+      type="button"
+      className="icon-btn theme-btn"
+      onClick={toggle}
+      aria-label={theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الليلي'}
+      title={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الليلي'}
+    >
+      <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+    </button>
+  )
+}
 
 function AuthFrame({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -23,6 +39,7 @@ function AuthFrame({ title, sub, children }: { title: string; sub: string; child
       </div>
       <div className="auth-main">
         <div className="auth-card">
+          <div className="auth-theme-row"><ThemeToggle /></div>
           <img className="auth-card-logo" src="/icons/logo-full.png" alt="تحصيل" />
           <h1>{title}</h1>
           <p className="sub">{sub}</p>

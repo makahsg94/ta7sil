@@ -600,7 +600,7 @@ ol {
 .textarea {
   width: 100%;
   border: 1px solid var(--line-strong);
-  background: #ffffff;
+  background: var(--canvas);
   border-radius: 8px;
   padding: 9px 12px;
   font-family: inherit;

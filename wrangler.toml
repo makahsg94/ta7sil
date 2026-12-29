@@ -1,8 +1,13 @@
 name = "abqir-platform"
 compatibility_date = "2026-12-27"
+compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "./dist"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "abqir-platform-db"
 database_id = "e3cb03c4-4214-44bf-947e-292d8954127e"
+
+# Workers AI — مساعد المادة (الحصة المجانية اليومية، من غير مفتاح ولا كارت)
+[ai]
+binding = "AI"

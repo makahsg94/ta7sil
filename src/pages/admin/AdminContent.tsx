@@ -215,7 +215,7 @@ function QuestionEditor({ open, onClose, onSaved, subjects, chapters, initial }:
 
       {form.type === 'short_answer' && (
         <div className="field">
-          <label className="label">الإجابات المقبولة (تصحيح تلقائي)</label>
+          <label className="label">الإجابات المقبولة (تصحيح تلقائي) — سيبها فاضية لو مقالي</label>
           {form.options.map((option: any, index: number) => (
             <div className="row" key={index} style={{ marginBottom: 6 }}>
               <input
@@ -279,7 +279,7 @@ function QuestionEditor({ open, onClose, onSaved, subjects, chapters, initial }:
       )}
 
       <div className="field">
-        <label className="label">التفسير</label>
+        <label className="label">التفسير / الإجابة النموذجية (للأسئلة المقالية)</label>
         <textarea className="textarea" value={form.explanation} onChange={(e) => setForm({ ...form, explanation: e.target.value })} />
       </div>
       <div className="row">

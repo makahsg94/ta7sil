@@ -86,18 +86,50 @@ if (DRY) {
 
 const conn = connect({ url, authToken: token })
 const started = Date.now()
-let done = 0
-for (let i = 0; i < statements.length; i += CHUNK) {
-  const batch = statements.slice(i, i + CHUNK)
-  try {
-    await conn.batch(batch, 'immediate')
-  } catch (err) {
-    console.error(`فشل عند الاستعلام ${i + 1}: ${String(err.message).slice(0, 300)}`)
-    console.error('النص:', batch[0].slice(0, 300))
-    process.exit(1)
+
+/* مرحلتين: كل الـDDL الأول (فالجداول تتعمل كلها قبل أي إدخال، وإلا قيد
+   FOREIGN KEY بيرفض الإدخال في جدول لسه ما اتعملش)، وبعدين البيانات. */
+const isDDL = (s) => /^(CREATE|ALTER|DROP|REINDEX)\b/i.test(s)
+const ddl = statements.filter(isDDL)
+const dml = statements.filter((s) => !isDDL(s))
+
+async function runPass(list, label) {
+  let done = 0
+  for (let i = 0; i < list.length; i += CHUNK) {
+    const batch = list.slice(i, i + CHUNK)
+    try {
+      await conn.batch(batch, 'immediate')
+    } catch (err) {
+      console.error(`فشل في ${label} عند ${i + 1}: ${String(err.message).slice(0, 300)}`)
+      console.error('النص:', batch[0].slice(0, 300))
+      process.exit(1)
+    }
+    done += batch.length
+    if (list.length > 500 && done % 2000 < CHUNK) {
+      console.log(`  ${label}: ${done}/${list.length} — ${((Date.now() - started) / 1000).toFixed(1)}s`)
+    }
   }
-  done += batch.length
-  if (done % 2000 < CHUNK) console.log(`  ${done}/${statements.length} — ${((Date.now() - started) / 1000).toFixed(1)}s`)
+  console.log(`  ${label}: ${list.length} خلصوا — ${((Date.now() - started) / 1000).toFixed(1)}s`)
+}
+
+/* تحقّق المفاتيح الأجنبية بيوقف التحميل لأن ترتيب ملف الـdump أبجدي مش
+   ترتيب التبعية (sessions قبل users مثلًا). بنقفله وقت التحميل بس وبعدين
+   نرجّعه، وبنفحص التكامل في الآخر بـPRAGMA foreign_key_check. */
+try {
+  await conn.exec('PRAGMA foreign_keys=OFF')
+} catch (err) {
+  console.log('تحذير: مقدرتش أقفل foreign_keys —', String(err.message).slice(0, 120))
+}
+
+await runPass(ddl, 'الجداول والفهارس')
+await runPass(dml, 'البيانات')
+
+try {
+  await conn.exec('PRAGMA foreign_keys=ON')
+  const bad = await conn.all('PRAGMA foreign_key_check')
+  console.log(bad && bad.length ? `  ⚠️ صفوف فيها كسر في المفاتيح الأجنبية: ${bad.length}` : '  ✅ التكامل المرجعي سليم (foreign_key_check فاضي)')
+} catch (err) {
+  console.log('  (تعذّر فحص التكامل:', String(err.message).slice(0, 100) + ')')
 }
 
 /* تحقق سريع: عدد الصفوف في أهم الجداول */

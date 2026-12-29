@@ -1,4 +1,4 @@
-"""Insert (or replace) one chapter directly in D1 from a JSON file.
+"""Insert (or replace) one chapter directly in Turso (was D1) from a JSON file.
 
 Usage: python3 docs/seed_chapter.py docs/chapterN.json
 
@@ -17,7 +17,6 @@ import sys
 import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DB = "abqir-platform-db"
 LAW_SUBJECT = "62285d22-8b5c-44af-a080-2852075310a2"
 
 
@@ -42,12 +41,9 @@ ON CONFLICT(id) DO UPDATE SET title=excluded.title, summary=excluded.summary, po
     sql_path = pathlib.Path("/tmp") / f"seed-{chapter_id}.sql"
     sql_path.write_text(sql, encoding="utf-8")
 
-    token = (ROOT / ".cf-token").read_text().strip()
-    account = (ROOT / ".cf-account").read_text().strip()
-    env = dict(os.environ, CLOUDFLARE_API_TOKEN=token, CLOUDFLARE_ACCOUNT_ID=account)
     out = subprocess.run(
-        ["npx", "wrangler", "d1", "execute", DB, "--remote", f"--file={sql_path}"],
-        cwd=ROOT, env=env, capture_output=True, text=True,
+        ["node", str(ROOT / "docs" / "_turso-sql.mjs"), "--file", str(sql_path)],
+        cwd=ROOT, capture_output=True, text=True,
     )
     print(out.stdout[-800:])
     if out.returncode != 0:

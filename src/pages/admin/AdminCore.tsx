@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../../lib/api'
+import { HeroCard, HeroStats } from '../../components/ProHero'
 import { formatPercent, relativeTime, RESOURCE_KINDS, STATUS_LABELS } from '../../lib/format'
 import { Badge, EmptyState, ErrorNote, Icon, Loading, Modal, PageHead, SectionHead, useToast } from '../../components/ui'
 
@@ -28,41 +29,33 @@ export function AdminOverviewPage() {
 
   return (
     <>
-      <PageHead
+      <HeroCard
+        eyebrow="الإدارة"
         title="لوحة الإدارة"
         sub="حالة المحتوى والمحاولات، وكل ما يحتاج انتباهك."
         actions={
           <>
-            <Link className="btn btn-ghost" to="/admin/questions">
+            <Link className="btn" to="/admin/questions">
               <Icon name="plus" />
               سؤال جديد
             </Link>
-            <Link className="btn" to="/admin/subjects">
+            <Link className="btn btn-ghost" to="/admin/subjects">
               <Icon name="layers" />
               إدارة المحتوى
             </Link>
           </>
         }
+        footer={
+          <HeroStats
+            items={[
+              { label: 'مواد منشورة', value: String(c.subjects_published || 0) },
+              { label: 'أسئلة في البنك', value: String(c.questions || 0) },
+              { label: 'امتحانات منشورة', value: String(c.exams_published || 0) },
+              { label: 'محاولات الطلاب', value: String(c.attempts || 0) },
+            ]}
+          />
+        }
       />
-
-      <div className="stat-row">
-        <div className="stat">
-          <div className="stat-label">مواد منشورة</div>
-          <div className="stat-value num">{c.subjects_published || 0}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">أسئلة في البنك</div>
-          <div className="stat-value num">{c.questions || 0}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">امتحانات منشورة</div>
-          <div className="stat-value num">{c.exams_published || 0}</div>
-        </div>
-        <div className="stat">
-          <div className="stat-label">محاولات الطلاب</div>
-          <div className="stat-value num">{c.attempts || 0}</div>
-        </div>
-      </div>
 
       <div className="split" style={{ marginTop: 26 }}>
         <div>

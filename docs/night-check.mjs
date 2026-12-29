@@ -25,6 +25,7 @@ const flag = (name, def) => {
 const BASE = flag('base', 'https://ta7sil.pages.dev').replace(/\/$/, '')
 const CLEANUP_ONLY = args.includes('--cleanup')
 const LOCAL = args.includes('--local')
+const TURSO = args.includes('--turso')
 const KEEP = args.includes('--keep')
 const ORIGIN = new URL(BASE).origin
 const TAG = 'nc' + Math.random().toString(36).slice(2, 8)
@@ -46,6 +47,16 @@ function cfEnv() {
 }
 
 function sql(command) {
+  // Turso هي الافتراضي — D1 مبقى بيتلمسش غير مع --local على قاعدة محلية.
+  if (!LOCAL) {
+    const out = execFileSync('node', [ROOT + 'docs/_turso-sql.mjs', command], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: process.env,
+      maxBuffer: 256 * 1024 * 1024,
+    })
+    return JSON.parse(out)
+  }
   const where = LOCAL ? '--local' : '--remote'
   const out = execFileSync('npx', ['wrangler', 'd1', 'execute', DB, where, '--json', '--command', command], {
     cwd: ROOT,

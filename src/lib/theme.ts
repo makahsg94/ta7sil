@@ -20,7 +20,7 @@ export function applyTheme(theme: Theme) {
   root.style.colorScheme = theme
   root.setAttribute('data-theme-mode', theme)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#12141a' : '#0f5148')
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1f1a' : '#0f5148')
 }
 
 export function useTheme(): [Theme, () => void] {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, qs } from '../lib/api'
+import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { useAuth } from '../lib/session'
 import { EXAM_MODES, formatDateTime, formatPercent, minutesLabel, STATUS_LABELS } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
@@ -28,7 +29,13 @@ export function ExamsPage() {
   const [history, setHistory] = useState<any[]>([])
   const [error, setError] = useState('')
 
+  const [subjects, setSubjects] = useState<{ id: string; name: string }[]>([])
+
   useEffect(() => {
+    api
+      .get<{ subjects: { id: string; name: string }[] }>('/subjects')
+      .then((res) => setSubjects(res.subjects))
+      .catch(() => setSubjects([]))
     api
       .get<{ exams: ExamRow[] }>(`/exams`)
       .then((res) => setExams(subject ? res.exams.filter((e) => e.subject_id === subject) : res.exams))
@@ -50,30 +57,60 @@ export function ExamsPage() {
         </div>
       )}
 
-      {exams && exams.length > 0 && (
-        <div className="rows">
-          {exams.map((exam) => (
-            <Link key={exam.id} to={`/exams/${exam.id}`} className="row-item">
-              <span className="row-main">
-                <span className="row-title">
-                  {exam.title}
-                  <Badge tone="accent">{EXAM_MODES[exam.mode] || 'امتحان'}</Badge>
-                  {user?.role !== 'student' && exam.attempts > 0 && <Badge tone="ok">درجته {formatPercent(exam.record_percent)}</Badge>}
-                </span>
-                <span className="row-meta">
-                  <span>{exam.subject_name}</span>
-                  {exam.chapter_title && <span>{exam.chapter_title}</span>}
-                  <span>{exam.question_count} سؤال</span>
-                  <span>{minutesLabel(exam.duration_minutes)}</span>
-                </span>
-              </span>
-              <span className="row-side">
-                <span className="btn btn-ghost btn-sm">{exam.attempts ? 'محاولة أخرى' : 'ابدأ'}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      )}
+      {exams && exams.length > 0 && (() => {
+        /* قائمة لكل مادة لوحدها: عنوان المادة وعدد امتحاناتها، والمادة اللي لسه
+           مفيهاش امتحانات بتظهر «قيد الإعداد» بدل ما تختفي. */
+        const order = subjects.map((sub) => sub.name)
+        const groups = new Map<string, { name: string; rows: ExamRow[] }>()
+        for (const sub of subjects) groups.set(sub.name, { name: sub.name, rows: [] })
+        for (const exam of exams) {
+          const key = exam.subject_name || 'بدون مادة'
+          if (!groups.has(key)) groups.set(key, { name: key, rows: [] })
+          groups.get(key)!.rows.push(exam)
+        }
+        const list = [...groups.values()].sort((a, b) => {
+          const ia = order.indexOf(a.name)
+          const ib = order.indexOf(b.name)
+          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
+        })
+        return list.map((group) => (
+          <section key={group.name} className="section exam-group">
+            <SectionHead
+              title={group.name}
+              meta={group.rows.length ? `${group.rows.length} امتحان` : 'قيد الإعداد'}
+            />
+            {group.rows.length ? (
+              <div className="rows">
+                {group.rows.map((exam) => (
+                  <Link key={exam.id} to={`/exams/${exam.id}`} className="row-item">
+                    <span className="row-main">
+                      <span className="row-title">
+                        {exam.title}
+                        <Badge tone="accent">{EXAM_MODES[exam.mode] || 'امتحان'}</Badge>
+                        {user?.role !== 'student' && exam.attempts > 0 && (
+                          <Badge tone="ok">درجته {formatPercent(exam.record_percent)}</Badge>
+                        )}
+                      </span>
+                      <span className="row-meta">
+                        {exam.chapter_title && <span>{exam.chapter_title}</span>}
+                        <span>{exam.question_count} سؤال</span>
+                        <span>{minutesLabel(exam.duration_minutes)}</span>
+                      </span>
+                    </span>
+                    <span className="row-side">
+                      <span className="btn btn-ghost btn-sm">{exam.attempts ? 'محاولة أخرى' : 'ابدأ'}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="panel exam-pending">
+                <span className="small muted">امتحانات المادة دي لسه بتتجهّز — هتظهر هنا أول ما تتنشر.</span>
+              </div>
+            )}
+          </section>
+        ))
+      })()}
 
       <div className="section">
         <SectionHead title="سجل المحاولات" meta={finished.length ? `${finished.length} محاولة` : undefined} />
@@ -137,6 +174,7 @@ type ExamDetail = {
   }
   history: { id: string; status: string; score: number; max_score: number; percent: number; passed: number; started_at: string; submitted_at?: string }[]
   openAttemptId: string | null
+  typeCounts?: Record<string, number>
 }
 
 export function ExamIntroPage() {
@@ -147,6 +185,7 @@ export function ExamIntroPage() {
   const [data, setData] = useState<ExamDetail | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [examType, setExamType] = useState<'mix' | 'mcq' | 'true_false' | 'short_answer'>('mix')
 
   useEffect(() => {
     if (!id) return
@@ -165,7 +204,10 @@ export function ExamIntroPage() {
   const start = async () => {
     setBusy(true)
     try {
-      const res = await api.post<{ attemptId: string }>(`/exams/${id}/attempts`)
+      const res = await api.post<{ attemptId: string }>(
+        `/exams/${id}/attempts`,
+        examType === 'mix' ? {} : { types: [examType] },
+      )
       navigate(`/attempts/${res.attemptId}`)
     } catch (e: any) {
       push(e.message, 'error')
@@ -186,51 +228,95 @@ export function ExamIntroPage() {
         }
       />
 
+      <HeroCard
+        eyebrow={EXAM_MODES[data.exam.mode] || 'امتحان'}
+        title={data.exam.title}
+        sub={data.exam.description || `${data.exam.subject_name}${data.exam.chapter_title ? ' · ' + data.exam.chapter_title : ''}`}
+        chips={[
+          `${data.exam.question_count} سؤال`,
+          minutesLabel(data.exam.duration_minutes),
+          `درجة النجاح ${data.exam.pass_score}٪`,
+          attemptsLeft === null ? 'محاولات غير محدودة' : attemptsLeft > 0 ? `باقي ${attemptsLeft} محاولة` : 'استهلكت المحاولات',
+        ]}
+        right={
+          <Ring
+            percent={data.history.filter((h) => h.status !== 'in_progress').reduce((best, h) => Math.max(best, h.percent || 0), 0)}
+            caption="أفضل نتيجة"
+          />
+        }
+        actions={
+          data.openAttemptId ? (
+            <Link className="btn" to={`/attempts/${data.openAttemptId}`}>
+              <Icon name="play" />
+              استكمال المحاولة
+            </Link>
+          ) : attemptsLeft !== null && attemptsLeft <= 0 ? (
+            <button className="btn" disabled>
+              استهلكت المحاولات المسموح بها
+            </button>
+          ) : (
+            <button className="btn" onClick={start} disabled={busy || data.exam.question_count === 0}>
+              {busy ? 'جارٍ التحضير…' : 'ابدأ الامتحان'}
+            </button>
+          )
+        }
+        footer={
+          <HeroStats
+            items={[
+              { label: 'أسئلة', value: String(data.exam.question_count) },
+              { label: 'المدة', value: minutesLabel(data.exam.duration_minutes) },
+              { label: 'درجة النجاح', value: `${data.exam.pass_score}%` },
+              { label: 'محاولاتك', value: String(usedAttempts) },
+            ]}
+          />
+        }
+      />
+
+      {(() => {
+        const counts = data.typeCounts || {}
+        const opts = [
+          { key: 'mix' as const, label: 'ميكس', hint: 'كل الأنواع', n: Object.values(counts).reduce((a, b) => a + b, 0) },
+          { key: 'mcq' as const, label: 'اختياري', hint: 'اختر إجابة', n: counts.mcq || 0 },
+          { key: 'true_false' as const, label: 'صح وغلط', hint: 'حكم', n: counts.true_false || 0 },
+          { key: 'short_answer' as const, label: 'مقالي', hint: 'إجابة مكتوبة', n: counts.short_answer || 0 },
+        ].filter((o) => o.n > 0)
+        if (opts.length < 2) return null
+        const chosen = opts.find((o) => o.key === examType) || opts[0]
+        return (
+          <div className="panel" style={{ marginBottom: 14 }}>
+            <div className="row" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
+              <div className="eyebrow">نوع الأسئلة</div>
+              <span className="tiny muted num">{chosen.n} سؤال في المحاولة</span>
+            </div>
+            <div className="type-picker">
+              {opts.map((o) => (
+                <button
+                  key={o.key}
+                  type="button"
+                  className={o.key === chosen.key ? 'type-opt type-opt-on' : 'type-opt'}
+                  onClick={() => setExamType(o.key)}
+                >
+                  <b>{o.label}</b>
+                  <span className="num">{o.n}</span>
+                </button>
+              ))}
+            </div>
+            {data.exam.mode === 'exam' && chosen.key !== 'mix' && (
+              <p className="panel-note" style={{ marginTop: 8 }}>المدة هتفضل زي ما هي ({minutesLabel(data.exam.duration_minutes)}) مهما كان عدد الأسئلة.</p>
+            )}
+          </div>
+        )
+      })()}
+
       <div className="split">
         <div>
-          {data.exam.description && <p style={{ lineHeight: 1.8, marginBottom: 18 }}>{data.exam.description}</p>}
-          <div className="panel" style={{ marginBottom: 18 }}>
-            <dl className="kv">
-              <dt>النمط</dt>
-              <dd>{EXAM_MODES[data.exam.mode] || 'امتحان'}</dd>
-              <dt>عدد الأسئلة</dt>
-              <dd className="num">{data.exam.question_count}</dd>
-              <dt>المدة</dt>
-              <dd>{minutesLabel(data.exam.duration_minutes)}</dd>
-              <dt>درجة النجاح</dt>
-              <dd className="num">{data.exam.pass_score}٪</dd>
-              <dt>المحاولات المسموحة</dt>
-              <dd className="num">
-                {data.exam.max_attempts
-                  ? usedAttempts >= data.exam.max_attempts
-                    ? `${data.exam.max_attempts} (استهلكتها)`
-                    : `${data.exam.max_attempts} — باقي ${data.exam.max_attempts - usedAttempts}`
-                  : 'غير محدودة'}
-              </dd>
-            </dl>
-            <div className="divider" />
-            {data.openAttemptId ? (
-              <Link className="btn btn-block btn-lg" to={`/attempts/${data.openAttemptId}`}>
-                <Icon name="play" />
-                استكمال المحاولة المفتوحة
-              </Link>
-            ) : attemptsLeft !== null && attemptsLeft <= 0 ? (
-              <>
-                <button className="btn btn-block btn-lg" disabled>
-                  استهلكت المحاولات المسموح بها
-                </button>
-                <p className="error-text" style={{ marginTop: 10, lineHeight: 1.8 }}>
-                  الامتحان ده ليه {data.exam.max_attempts} محاولات، وانت استخدمتهم كلهم. المحاولات القديمة ودرجاتها
-                  موجودة في «أدائي» زي ما هي، بس مش هينفع تبدأ محاولة جديدة.
-                </p>
-              </>
-            ) : (
-              <button className="btn btn-block btn-lg" onClick={start} disabled={busy || data.exam.question_count === 0}>
-                {busy ? 'جارٍ التحضير…' : attemptsLeft === null ? 'ابدأ الامتحان' : `ابدأ الامتحان (باقي ${attemptsLeft} من ${data.exam.max_attempts})`}
-              </button>
-            )}
-            {data.exam.mode === 'practice' && <p className="panel-note" style={{ marginTop: 10 }}>وضع التدريب: الإجابة الصحيحة والتفسير بيظهروا في المراجعة بعد التسليم.</p>}
-            {data.exam.mode === 'exam' && <p className="panel-note" style={{ marginTop: 10 }}>وضع الامتحان: لا تظهر الإجابات قبل التسليم، والمؤقت بيبدأ فورًا.</p>}
+          <div className="panel">
+            <div className="eyebrow" style={{ marginBottom: 8 }}>قبل ما تبدأ</div>
+            <p className="panel-note">
+              {data.exam.mode === 'exam'
+                ? 'وضع الامتحان: الأسئلة بتظهر مرة واحدة، الإجابات مش بتظهر قبل التسليم، والمؤقت بيبدأ فورًا.'
+                : 'وضع التدريب: تقدر تتنقل بين الأسئلة، والإجابة الصحيحة والتفسير بيظهروا في المراجعة بعد التسليم.'}
+            </p>
           </div>
         </div>
         <aside>

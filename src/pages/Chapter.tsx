@@ -5,6 +5,7 @@ import { EXAM_MODES, RESOURCE_KINDS, minutesLabel } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, Progress, useToast } from '../components/ui'
 import { openResource } from './Subjects'
 import { FloatingList } from '../components/FloatingList'
+import { LectureAssistant } from '../components/LectureAssistant'
 import { decorateSayable, speakEnglish } from '../lib/say'
 import { clearLecture, downloadLecture, isSaved, readChapterPayload, useOnline } from '../lib/offline'
 
@@ -667,6 +668,8 @@ export function ChapterPage() {
           )}
         </aside>
       </div>
+
+      <LectureAssistant chapterId={data.chapter.id} content={data.chapter.content || ''} />
 
       {term && (
         <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && setTerm(null)}>
