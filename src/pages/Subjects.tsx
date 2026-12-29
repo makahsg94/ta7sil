@@ -4,7 +4,8 @@ import { api, qs } from '../lib/api'
 import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { hasLectures } from '../lib/study'
 import { PUBLISHED_SUMMARY_IDS } from './Summaries'
-import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
+import { compareSubjects } from '../components/SubjectGlyph'
+import { SubjectCard } from '../components/SubjectCard'
 import { EXAM_MODES, RESOURCE_KINDS, formatPercent, minutesLabel, relativeTime } from '../lib/format'
 import { isStaff, useAuth } from '../lib/session'
 import { Badge, EmptyState, Icon, Loading, PageHead, Progress, SectionHead, useToast } from '../components/ui'
@@ -65,10 +66,7 @@ export function SubjectsPage() {
     /* نفس قاعدة صفحة الامتحانات: المواد اللي عندها امتحانات أكتر الأول،
        واللي لسه قيد الإعداد (صفر) آخر القايمة. التساوي بترتيب ثابت بالاسم. */
     for (const list of map.values()) {
-      list.sort((a, b) => {
-        if ((b.exams || 0) !== (a.exams || 0)) return (b.exams || 0) - (a.exams || 0)
-        return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
-      })
+      list.sort(compareSubjects)
     }
     return [...map.entries()]
   }, [data])
@@ -104,53 +102,9 @@ export function SubjectsPage() {
         <div className="section" key={groupName}>
           <SectionHead title={groupName} meta={`${subjects.length} مادة`} />
           <div className="subject-grid">
-            {subjects.map((subject) => {
-              const tone = subjectTone(subject.name)
-              return (
-              <Link
-                key={subject.id}
-                to={`/subjects/${subject.id}`}
-                className="subject-card subject-card-id"
-                style={{ background: tone.wash, borderColor: tone.soft }}
-              >
-                <span className="subject-ghost" aria-hidden="true" style={{ color: tone.ink }}>
-                  <SubjectGlyph name={subject.name} size={120} />
-                </span>
-                <div className="subject-card-top">
-                  <span className="subject-glyph" style={{ background: tone.soft, color: tone.ink }}>
-                    <SubjectGlyph name={subject.name} />
-                  </span>
-                  <span className="subject-name">{subject.name}</span>
-                  {subject.code && <span className="subject-code">{subject.code}</span>}
-                </div>
-                {cleanDescription(subject.description, subject.chapters) && (
-                  <p className="subject-desc">{cleanDescription(subject.description, subject.chapters)}</p>
-                )}
-                <div className="subject-stats">
-                  {subject.chapters > 0 && (
-                    <span className="sstat">
-                      <b className="num">{subject.chapters}</b> محاضرة
-                    </span>
-                  )}
-                  {subject.exams > 0 && (
-                    <span className="sstat">
-                      <b className="num">{subject.exams}</b> امتحان
-                    </span>
-                  )}
-                  {subject.resources > 0 && (
-                    <span className="sstat">
-                      <b className="num">{subject.resources}</b> ملف
-                    </span>
-                  )}
-                  {!subject.chapters && <span className="sstat muted">المحتوى بيتجهّز</span>}
-                </div>
-                <span className="subject-go" style={{ background: tone.ink, borderColor: tone.ink }}>
-                  افتح المادة
-                  <Icon name="chevron" />
-                </span>
-              </Link>
-              )
-            })}
+            {subjects.map((subject) => (
+              <SubjectCard key={subject.id} subject={subject} />
+            ))}
           </div>
         </div>
       ))}

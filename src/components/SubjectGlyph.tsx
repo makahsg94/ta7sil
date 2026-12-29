@@ -2,13 +2,15 @@
 
 export type SubjectTone = { key: string; soft: string; ink: string; wash: string }
 
-const TONES: { match: string[]; tone: SubjectTone }[] = [
-  { match: ['قانون'], tone: { key: 'law', soft: '#e7e1ff', ink: '#4b32a6', wash: '#f3efff' } },
-  { match: ['حاسب', 'كمبيوتر', 'برمجة'], tone: { key: 'cs', soft: '#d8ebfb', ink: '#16628f', wash: '#edf6fd' } },
-  { match: ['محاسب'], tone: { key: 'acc', soft: '#d9f2e1', ink: '#1c6b3c', wash: '#eef9f1' } },
-  { match: ['إنجليز', 'انجليز', 'english'], tone: { key: 'en', soft: '#fde3ee', ink: '#98274f', wash: '#fdf0f5' } },
-  { match: ['إدارة', 'ادارة'], tone: { key: 'biz', soft: '#fde9ca', ink: '#8a5410', wash: '#fdf4e6' } },
-  { match: ['قوائم', 'تقارير'], tone: { key: 'rep', soft: '#e8e5df', ink: '#5b574d', wash: '#f4f2ee' } },
+const TONES: { match: string[]; tone: SubjectTone; rank: number }[] = [
+  /* الترتيب هنا هو الترتيب الثابت للمواد: بيستخدم كفاصل تعادل في كل الصفحات.
+     «محاسبة» لازم تتفحص قبل «حاسب» لأن كلمة محاسبة جواها حاسب. */
+  { match: ['محاسب'], tone: { key: 'acc', soft: '#cdefd8', ink: '#166b33', wash: '#eaf8ee' }, rank: 0 },
+  { match: ['قانون'], tone: { key: 'law', soft: '#e7e1ff', ink: '#4b32a6', wash: '#f3efff' }, rank: 1 },
+  { match: ['حاسب', 'كمبيوتر', 'برمجة'], tone: { key: 'cs', soft: '#d8ebfb', ink: '#16628f', wash: '#edf6fd' }, rank: 2 },
+  { match: ['إنجليز', 'انجليز', 'english'], tone: { key: 'en', soft: '#fde3ee', ink: '#98274f', wash: '#fdf0f5' }, rank: 3 },
+  { match: ['إدارة', 'ادارة'], tone: { key: 'biz', soft: '#fde9ca', ink: '#8a5410', wash: '#fdf4e6' }, rank: 4 },
+  { match: ['قوائم', 'تقارير'], tone: { key: 'rep', soft: '#e8e5df', ink: '#5b574d', wash: '#f4f2ee' }, rank: 5 },
 ]
 
 const FALLBACK: SubjectTone = { key: 'any', soft: '#e3ece8', ink: '#27564c', wash: '#f0f6f3' }
@@ -17,6 +19,27 @@ export function subjectTone(name: string): SubjectTone {
   const n = String(name || '')
   for (const row of TONES) if (row.match.some((m) => n.includes(m))) return row.tone
   return FALLBACK
+}
+
+/** ترتيب المادة الثابت (مش أبجدي، عشان ميتغيرش مع اللغة). */
+export function subjectRank(name: string): number {
+  const n = String(name || '')
+  for (const row of TONES) if (row.match.some((m) => n.includes(m))) return row.rank
+  return 50
+}
+
+/** مقارن واحد لكل الصفحات: عدد الامتحانات الأكتر الأول، وبعده الترتيب الثابت. */
+export function compareSubjects(
+  a: { name: string; exams?: number | null },
+  b: { name: string; exams?: number | null },
+): number {
+  const ea = a.exams || 0
+  const eb = b.exams || 0
+  if (ea !== eb) return eb - ea
+  const ra = subjectRank(a.name)
+  const rb = subjectRank(b.name)
+  if (ra !== rb) return ra - rb
+  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
 }
 
 /** الأيقونة نفسها: مسارات مرسومة، stroke بلون المادة. */

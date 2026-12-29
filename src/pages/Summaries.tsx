@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead } from '../components/ui'
 import raw from '../data/summaries.json'
-import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
+import { SubjectGlyph, subjectTone, compareSubjects } from '../components/SubjectGlyph'
 
 type Idea = { title: string; gist: string }
 type Lecture = { id: string; title: string; source: string; sections: Idea[] }
@@ -25,10 +25,10 @@ const PUBLISHED = PUBLISHED_SUMMARY_IDS
 const ideasOf = (book: Book) => book.lectures.reduce((sum, lecture) => sum + lecture.sections.length, 0)
 
 function useSubjectNames() {
-  const [names, setNames] = useState<{ id: string; name: string; chapters: number }[]>([])
+  const [names, setNames] = useState<{ id: string; name: string; chapters: number; exams?: number }[]>([])
   useEffect(() => {
     api
-      .get<{ subjects: { id: string; name: string; chapters: number }[] }>('/subjects')
+      .get<{ subjects: { id: string; name: string; chapters: number; exams?: number }[] }>('/subjects')
       .then((res) => setNames(res.subjects))
       .catch(() => setNames([]))
   }, [])
@@ -37,7 +37,11 @@ function useSubjectNames() {
 
 export function SummariesPage() {
   const subjects = useSubjectNames()
-  const published = BOOKS.filter((book) => PUBLISHED.includes(book.id))
+  const examCount = (name: string) => subjects.find((row) => row.name === name)?.exams || 0
+  /* نفس المقارن المستخدم في /subjects وصفحة الامتحانات والداشبورد */
+  const published = BOOKS.filter((book) => PUBLISHED.includes(book.id)).sort((a, b) =>
+    compareSubjects({ name: a.name, exams: examCount(a.name) }, { name: b.name, exams: examCount(b.name) }),
+  )
   const pending = useMemo(() => {
     const known = BOOKS.filter((book) => !PUBLISHED.includes(book.id)).map((book) => book.id)
     const rest = subjects.filter((subject) => !PUBLISHED.includes(subject.id) && !known.includes(subject.id))

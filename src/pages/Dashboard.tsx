@@ -7,7 +7,8 @@ import { openResource } from './Subjects'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
 import { MasteryRadar, TrendLine } from '../components/MasteryMap'
 import { DashHero } from '../components/DashHero'
-import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
+import { SubjectGlyph, subjectTone, compareSubjects } from '../components/SubjectGlyph'
+import { SubjectCard } from '../components/SubjectCard'
 
 type Dashboard = {
   user: { name: string; role: string }
@@ -333,45 +334,9 @@ export function DashboardPage() {
         <div>
           <SectionHead title="موادك" meta={data.subjects.length ? `${data.subjects.length} مادة` : undefined} link={<Link to="/subjects">كل المواد</Link>} />
           {hasContent ? (
-            <div className="rows">
-              {[...data.subjects]
-                .sort((a, b) => {
-                  if ((b.exams || 0) !== (a.exams || 0)) return (b.exams || 0) - (a.exams || 0)
-                  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
-                })
-                .slice(0, 6)
-                .map((subject) => (
-                <Link
-                  key={subject.id}
-                  to={`/subjects/${subject.id}`}
-                  className="row-item row-subject-id"
-                  style={{ background: subjectTone(subject.name).wash, borderColor: subjectTone(subject.name).soft }}
-                >
-                  <span
-                    className="row-glyph"
-                    style={{ background: subjectTone(subject.name).soft, color: subjectTone(subject.name).ink }}
-                    aria-hidden="true"
-                  >
-                    <SubjectGlyph name={subject.name} size={20} />
-                  </span>
-                  <span className="row-main">
-                    <span className="row-title">
-                      {subject.name}
-                      {subject.code && <span className="badge">{subject.code}</span>}
-                    </span>
-                    <span className="row-meta">
-                      <span>{subject.chapters} محاضرة</span>
-                      <span>{subject.resources} ملف</span>
-                      {subject.exams > 0 && <span>{subject.exams} امتحان</span>}
-                    </span>
-                  </span>
-                  <span className="row-side">
-                    {subject.attempts > 0 && <span>{subject.attempts} محاولة</span>}
-                    <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                      <path d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </Link>
+            <div className="subject-snap">
+              {[...data.subjects].sort(compareSubjects).map((subject) => (
+                <SubjectCard key={subject.id} subject={subject} />
               ))}
             </div>
           ) : (

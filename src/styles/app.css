@@ -4749,18 +4749,10 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
   transition: opacity .2s ease;
 }
 .splash-out { opacity: 0; pointer-events: none; }
-.splash-mark { width: 84px; height: 84px; }
-.splash-mark svg { width: 100%; height: 100%; overflow: visible; }
-.splash-frame {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: splashDraw .55s ease-out forwards;
-}
-.splash-book, .splash-spine {
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  animation: splashDraw .5s ease-out .18s forwards;
-}
+.splash-mark { width: 88px; height: 88px; transform: scale(.94); animation: splashMark .5s ease-out forwards; }
+.splash-mark img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+@keyframes splashMark { to { transform: none; } }
+
 .splash-word {
   font-family: 'Tajawal', var(--font);
   font-weight: 800;
@@ -4780,7 +4772,7 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
 @keyframes splashDraw { to { stroke-dashoffset: 0; } }
 @keyframes splashUp { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .splash-frame, .splash-book, .splash-spine, .splash-word, .splash-sub { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+  .splash-mark, .splash-word, .splash-sub { animation: none; opacity: 1; transform: none; }
 }
 
 /* ---- صفوف «موادك» في الداشبورد بهوية كل مادة ---- */
@@ -4798,3 +4790,20 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
   display: inline-flex; align-items: center; justify-content: center; flex: none;
 }
 .sum-card-id .sum-card-top { align-items: center; gap: 8px; }
+
+/* ---- كروت المواد في الداشبورد: نفس الكارت، بس في شريط أفقي بيسحب ---- */
+.subject-snap {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+}
+.subject-snap::-webkit-scrollbar { display: none; }
+.subject-snap > .subject-card { flex: 0 0 84%; max-width: 340px; scroll-snap-align: start; }
+@media (min-width: 900px) {
+  .subject-snap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .subject-snap > .subject-card { flex: none; max-width: none; }
+}

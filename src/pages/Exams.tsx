@@ -5,7 +5,7 @@ import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { useAuth } from '../lib/session'
 import { EXAM_MODES, formatDateTime, formatPercent, minutesLabel, STATUS_LABELS } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
-import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
+import { SubjectGlyph, subjectTone, compareSubjects } from '../components/SubjectGlyph'
 
 type ExamRow = {
   id: string
@@ -84,12 +84,9 @@ export function ExamsPage() {
         for (const group of groups.values()) group.rows.sort(byChapter)
         /* المواد بترتيب عدد امتحاناتها، الأكتر الأول. التساوي بيرجع لترتيب المواد
            نفسه (الترم والعام) عشان الصفحة متتقلبش بين كل تحميل والتاني. */
-        const list = [...groups.values()].sort((a, b) => {
-          if (b.rows.length !== a.rows.length) return b.rows.length - a.rows.length
-          const ia = order.indexOf(a.name)
-          const ib = order.indexOf(b.name)
-          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
-        })
+        const list = [...groups.values()].sort((a, b) =>
+          compareSubjects({ name: a.name, exams: a.rows.length }, { name: b.name, exams: b.rows.length }),
+        )
         return list.map((group) => (
           <section key={group.name} className="section exam-group">
             <SectionHead
