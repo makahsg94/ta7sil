@@ -4515,7 +4515,7 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
 .dhero-doodles { display: none; }
 @media (min-width: 760px) {
   /* الدودل في الفراغ بين النص والرسم، بصندوق ثابت فمش بيلمس أي كلام */
-  .dhero-doodles { display: block; position: absolute; inset-block-start: 54px; inset-inline-start: 34%; width: 190px; height: auto; pointer-events: none; z-index: 1; }
+  .dhero-doodles { display: block; position: absolute; inset-block-start: 14px; inset-inline-end: 182px; inset-inline-start: auto; width: 152px; height: auto; pointer-events: none; z-index: 1; }
 }
 .dhero-body { position: relative; z-index: 2; max-width: 62%; }
 .dhero-hello { margin: 0; font-size: 13px; color: #7a6a58; }

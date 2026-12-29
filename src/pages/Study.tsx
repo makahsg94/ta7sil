@@ -5,6 +5,7 @@ import { Icon, Loading, PageHead } from '../components/ui'
 import law from '../data/law-study.json'
 
 import { STUDY_SUBJECT_IDS, hasLectures } from '../lib/study'
+import { AnnotatedProse } from '../components/AnnotatedProse'
 
 export { STUDY_SUBJECT_IDS }
 
@@ -280,7 +281,7 @@ export function StudyReviewPage() {
       <article className="panel study-card" id={`section-${at + 1}`}>
         <h2 className="study-section-title">{section.title}</h2>
         <p className="study-summary">{section.summary}</p>
-        <div className="study-html" dangerouslySetInnerHTML={{ __html: section.html }} />
+        <AnnotatedProse className="study-html" html={section.html} />
         <div className="study-actions">
           <button type="button" className="btn btn-ghost" onClick={() => go(at - 1)} disabled={at === 0}>
             <Icon name="arrow" />
