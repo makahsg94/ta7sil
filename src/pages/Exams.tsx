@@ -16,6 +16,7 @@ type ExamRow = {
   subject_name: string
   subject_id: string
   chapter_title?: string
+  chapter_position?: number | null
   question_count: number
   attempts: number
   record_percent?: number
@@ -68,7 +69,22 @@ export function ExamsPage() {
           if (!groups.has(key)) groups.set(key, { name: key, rows: [] })
           groups.get(key)!.rows.push(exam)
         }
+        /* ترتيب جوه كل مادة: ترتيب المحاضرة (position) وبعده العنوان، والامتحان
+           اللي مش مربوط بمحاضرة بيتحط آخر القائمة بترتيب ثابت. */
+        const byChapter = (a: ExamRow, b: ExamRow) => {
+          const pa = typeof a.chapter_position === 'number' ? a.chapter_position : 999999
+          const pb = typeof b.chapter_position === 'number' ? b.chapter_position : 999999
+          if (pa !== pb) return pa - pb
+          const ta = a.chapter_title || ''
+          const tb = b.chapter_title || ''
+          if (ta !== tb) return ta < tb ? -1 : 1
+          return a.title < b.title ? -1 : a.title > b.title ? 1 : 0
+        }
+        for (const group of groups.values()) group.rows.sort(byChapter)
+        /* المواد بترتيب عدد امتحاناتها، الأكتر الأول. التساوي بيرجع لترتيب المواد
+           نفسه (الترم والعام) عشان الصفحة متتقلبش بين كل تحميل والتاني. */
         const list = [...groups.values()].sort((a, b) => {
+          if (b.rows.length !== a.rows.length) return b.rows.length - a.rows.length
           const ia = order.indexOf(a.name)
           const ib = order.indexOf(b.name)
           return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)

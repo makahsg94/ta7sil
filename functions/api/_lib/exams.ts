@@ -34,7 +34,7 @@ export function handleExamRoutes(add: Add) {
     const user = requireUser(ctx)
     const rows: any = await ctx.env.DB.prepare(
       `SELECT e.id, e.title, e.mode, e.duration_minutes, e.pass_score, e.chapter_id, e.description,
-              sub.name AS subject_name, sub.id AS subject_id, c.title AS chapter_title,
+              sub.name AS subject_name, sub.id AS subject_id, c.title AS chapter_title, c.position AS chapter_position,
               (SELECT COUNT(*) FROM exam_questions eq WHERE eq.exam_id = e.id) AS question_count,
               (SELECT COUNT(*) FROM attempts a WHERE a.exam_id = e.id AND a.user_id = ? AND a.status != 'in_progress') AS attempts,
               (SELECT a.percent FROM attempts a WHERE a.exam_id = e.id AND a.user_id = ? AND a.status != 'in_progress'
@@ -42,7 +42,7 @@ export function handleExamRoutes(add: Add) {
          FROM exams e JOIN subjects sub ON sub.id = e.subject_id
          LEFT JOIN chapters c ON c.id = e.chapter_id
         WHERE e.status='published' AND sub.status='published'
-        ORDER BY sub.position, e.created_at DESC`,
+        ORDER BY sub.position, COALESCE(c.position, 999999), c.title, e.created_at DESC`,
     )
       .bind(user.id, user.id)
       .all()

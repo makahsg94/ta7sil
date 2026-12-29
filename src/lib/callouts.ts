@@ -64,7 +64,7 @@ export function calloutFor(block: Block): Callout {
   if (body.length > 170) body = body.slice(0, 170).replace(/[\s،,.-]+$/, '') + '…'
   const clean = (x: string) => x.replace(/[\s.،,؛:()«»"'\-]+/g, '')
   if (body.length < 30) return null
-  if (clean(body).length >= clean(t).length * 0.8) return null
+  if (clean(body).length >= clean(t).length) return null
   return { head, body, tone: '' }
 }
 
