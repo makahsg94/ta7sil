@@ -85,7 +85,7 @@ function NarratedBoard({ chapters }: { chapters: ChapterRef[] }) {
           const playing = active?.id === c.id
           const doneClips = heard[c.id] || 0
           return (
-            <div key={c.id} className="row-item">
+            <div key={c.id} className="row-item board-row">
               <span className="row-index num">{String(c.position).padStart(2, '0')}</span>
               <span className="row-main">
                 <span className="row-title">{c.title}</span>

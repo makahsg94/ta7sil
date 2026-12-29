@@ -85,24 +85,35 @@ export function SubjectsPage() {
       {grouped.map(([groupName, subjects]) => (
         <div className="section" key={groupName}>
           <SectionHead title={groupName} meta={`${subjects.length} مادة`} />
-          <div className="rows">
-            {subjects.map((subject, index) => (
-              <Link key={subject.id} to={`/subjects/${subject.id}`} className="row-item">
-                <span className="row-index num">{String(index + 1).padStart(2, '0')}</span>
-                <span className="row-main">
-                  <span className="row-title">
-                    {subject.name}
-                    {subject.code && <span className="badge">{subject.code}</span>}
-                  </span>
-                  <span className="row-meta">
-                    {subject.description && <span style={{ maxWidth: 520, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{subject.description}</span>}
-                  </span>
-                </span>
-                <span className="row-side">
-                  {subject.chapters > 0 && <span>{subject.chapters} محاضرة</span>}
-                  {subject.resources > 0 && <span>{subject.resources} ملف</span>}
-                  {subject.exams > 0 && <span>{subject.exams} امتحان</span>}
-                  {!subject.chapters && <span className="muted">المحتوى بيتجهّز</span>}
+          <div className="subject-grid">
+            {subjects.map((subject) => (
+              <Link key={subject.id} to={`/subjects/${subject.id}`} className="subject-card">
+                <div className="subject-card-top">
+                  <span className="subject-name">{subject.name}</span>
+                  {subject.code && <span className="subject-code">{subject.code}</span>}
+                </div>
+                {subject.description && <p className="subject-desc">{subject.description}</p>}
+                <div className="subject-stats">
+                  {subject.chapters > 0 && (
+                    <span className="sstat">
+                      <b className="num">{subject.chapters}</b> محاضرة
+                    </span>
+                  )}
+                  {subject.exams > 0 && (
+                    <span className="sstat">
+                      <b className="num">{subject.exams}</b> امتحان
+                    </span>
+                  )}
+                  {subject.resources > 0 && (
+                    <span className="sstat">
+                      <b className="num">{subject.resources}</b> ملف
+                    </span>
+                  )}
+                  {!subject.chapters && <span className="sstat muted">المحتوى بيتجهّز</span>}
+                </div>
+                <span className="subject-go">
+                  افتح المادة
+                  <Icon name="chevron" />
                 </span>
               </Link>
             ))}

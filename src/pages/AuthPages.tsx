@@ -38,6 +38,20 @@ function AuthFrame({ title, sub, children }: { title: string; sub: string; child
         <div />
       </div>
       <div className="auth-main">
+        <div className="auth-mobile-hero">
+          <img className="auth-hero-mark" src="/icons/logo-mark.png" alt="تحصيل" />
+          <div>
+            <div className="auth-hero-name">تحصيل</div>
+            <div className="auth-hero-sub">TAHSIL</div>
+          </div>
+          <p className="auth-hero-line">موادك في مكان واحد: محاضرات، ملخصات، سبورة بالصوت، مساعد للمحاضرة، وامتحانات تدريبية.</p>
+          <div className="auth-hero-chips">
+            <span>ملخصات كل مادة</span>
+            <span>السبورة بالصوت</span>
+            <span>مساعد المحاضرة</span>
+            <span>امتحانات تدريبية</span>
+          </div>
+        </div>
         <div className="auth-card">
           <div className="auth-theme-row"><ThemeToggle /></div>
           <img className="auth-card-logo" src="/icons/logo-full.png" alt="تحصيل" />

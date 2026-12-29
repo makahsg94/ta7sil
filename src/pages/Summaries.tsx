@@ -129,7 +129,7 @@ export function SubjectSummaryPage() {
         }
       />
 
-      <div className="anchor-nav">
+      <div className="anchor-nav anchor-nav-scroll">
         {book.lectures.map((lecture, index) => (
           <a key={lecture.id} href={`#lecture-${index + 1}`} className="chip">
             محاضرة{' '}
