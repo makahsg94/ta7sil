@@ -4663,3 +4663,64 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
 
 /* خط العرض للهيرو */
 .dhero-title { font-family: 'Tajawal', var(--font); font-weight: 800; letter-spacing: 0; line-height: 1.18; }
+
+/* ---- أهداف لمس مريحة على الموبايل: 44px على الأقل ---- */
+.topbar .icon-btn,
+.auth-theme-row .theme-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar .notif-badge { top: 6px; }
+@media (max-width: 700px) {
+  a.tiny { display: inline-block; min-height: 40px; padding: 9px 2px; }
+}
+
+/* ---- هوية بصرية لكل مادة على /subjects ---- */
+.subject-card-id { position: relative; overflow: hidden; }
+.subject-ghost {
+  position: absolute;
+  inset-block-end: -26px;
+  inset-inline-end: -18px;
+  opacity: .07;
+  pointer-events: none;
+  line-height: 0;
+}
+.subject-glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.subject-card-id .subject-card-top { justify-content: flex-start; gap: 10px; }
+.subject-card-id .subject-name { flex: 1 1 auto; min-width: 0; }
+.subject-card-id .subject-go {
+  align-self: flex-start;
+  color: #fff;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 40px;
+}
+.subject-card-id .subject-go svg { color: #fff; }
+.subject-card-id .sstat {
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+.subject-card-id .subject-desc { color: #4a4a44; }
+/* أشرطة المواد في الداشبورد */
+.mbar-glyph {
+  width: 22px; height: 22px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; margin-inline-end: 8px;
+}
+.mbar { display: flex; align-items: center; }

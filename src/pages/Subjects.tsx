@@ -4,6 +4,7 @@ import { api, qs } from '../lib/api'
 import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { hasLectures } from '../lib/study'
 import { PUBLISHED_SUMMARY_IDS } from './Summaries'
+import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
 import { EXAM_MODES, RESOURCE_KINDS, formatPercent, minutesLabel, relativeTime } from '../lib/format'
 import { isStaff, useAuth } from '../lib/session'
 import { Badge, EmptyState, Icon, Loading, PageHead, Progress, SectionHead, useToast } from '../components/ui'
@@ -95,9 +96,22 @@ export function SubjectsPage() {
         <div className="section" key={groupName}>
           <SectionHead title={groupName} meta={`${subjects.length} مادة`} />
           <div className="subject-grid">
-            {subjects.map((subject) => (
-              <Link key={subject.id} to={`/subjects/${subject.id}`} className="subject-card">
+            {subjects.map((subject) => {
+              const tone = subjectTone(subject.name)
+              return (
+              <Link
+                key={subject.id}
+                to={`/subjects/${subject.id}`}
+                className="subject-card subject-card-id"
+                style={{ background: tone.wash, borderColor: tone.soft }}
+              >
+                <span className="subject-ghost" aria-hidden="true" style={{ color: tone.ink }}>
+                  <SubjectGlyph name={subject.name} size={120} />
+                </span>
                 <div className="subject-card-top">
+                  <span className="subject-glyph" style={{ background: tone.soft, color: tone.ink }}>
+                    <SubjectGlyph name={subject.name} />
+                  </span>
                   <span className="subject-name">{subject.name}</span>
                   {subject.code && <span className="subject-code">{subject.code}</span>}
                 </div>
@@ -122,12 +136,13 @@ export function SubjectsPage() {
                   )}
                   {!subject.chapters && <span className="sstat muted">المحتوى بيتجهّز</span>}
                 </div>
-                <span className="subject-go">
+                <span className="subject-go" style={{ background: tone.ink, borderColor: tone.ink }}>
                   افتح المادة
                   <Icon name="chevron" />
                 </span>
               </Link>
-            ))}
+              )
+            })}
           </div>
         </div>
       ))}

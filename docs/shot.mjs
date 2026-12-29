@@ -19,8 +19,20 @@ const arg = (n, d) => {
   const i = args.indexOf('--' + n)
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d
 }
-const base = arg('url', 'http://localhost:8788')
-const path = arg('path', '/dashboard')
+const rawUrl = arg('url', 'http://localhost:8788')
+/* لو المستخدم مرّر المسار جوّه الـ--url، بنفصله. قبل كده كان --url .../exams
+   مع الافتراضي /dashboard بيتحول لـ/exams/dashboard وبيصوّر صفحة خطأ. */
+let base = rawUrl
+let path = arg('path', '')
+if (!path) {
+  try {
+    const u = new URL(rawUrl)
+    base = u.origin
+    path = (u.pathname || '/') + (u.search || '')
+  } catch {
+    path = '/dashboard'
+  }
+}
 const out = arg('out', '/tmp/shot.png')
 const user = arg('user')
 const pass = arg('pass')
@@ -117,6 +129,21 @@ try {
   const full = Math.min(7000, Math.max(600, Number(h?.result?.value || height)))
   await send('Emulation.setDeviceMetricsOverride', { width, height: full, deviceScaleFactor: 2, mobile: width < 700 })
   await sleep(600)
+
+  /* تأكيد إن الصفحة اللي اتفتحت هي المطلوبة، مش صفحة "غير موجود" */
+  const guard = await send('Runtime.evaluate', {
+    expression: `JSON.stringify({p:location.pathname,t:document.title.slice(0,80),body:(document.body.innerText||'').replace(/\\s+/g,' ').trim().slice(0,300)})`,
+    returnByValue: true,
+  })
+  const seen = JSON.parse(guard?.result?.value || '{}')
+  const want = path.split('?')[0]
+  const notFound = /غير موجود/.test(seen.body || '')
+  if (notFound || (want !== '/' && seen.p && seen.p.replace(/\/$/, '') !== want.replace(/\/$/, ''))) {
+    console.log(JSON.stringify({ error: 'wrong page', wanted: want, got: seen.p, title: seen.t, body: seen.body }))
+    process.exitCode = 4
+    chrome.kill('SIGKILL')
+    process.exit(4)
+  }
 
   const expr = arg('expr', '')
   const pre = arg('pre', '')

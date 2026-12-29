@@ -7,6 +7,7 @@ import { openResource } from './Subjects'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
 import { MasteryRadar, TrendLine } from '../components/MasteryMap'
 import { DashHero } from '../components/DashHero'
+import { SubjectGlyph, subjectTone } from '../components/SubjectGlyph'
 
 type Dashboard = {
   user: { name: string; role: string }
@@ -199,9 +200,22 @@ export function DashboardPage() {
                     className={row.id === selected?.id ? 'mbar mbar-on' : 'mbar'}
                     onClick={() => setSelSubject(row.id)}
                   >
+                    <span
+                      className="mbar-glyph"
+                      style={{ background: subjectTone(row.name).soft, color: subjectTone(row.name).ink }}
+                      aria-hidden="true"
+                    >
+                      <SubjectGlyph name={row.name} size={15} />
+                    </span>
                     <span className="mbar-name">{row.name}</span>
                     <span className="mbar-track">
-                      <span className="mbar-fill" style={{ width: `${Math.max(3, Math.min(100, row.percent))}%` }} />
+                      <span
+                        className="mbar-fill"
+                        style={{
+                          width: `${Math.max(3, Math.min(100, row.percent))}%`,
+                          background: subjectTone(row.name).ink,
+                        }}
+                      />
                     </span>
                     <span className="mbar-value num">{row.percent}%</span>
                   </button>
