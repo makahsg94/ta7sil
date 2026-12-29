@@ -95,7 +95,7 @@ export function DashboardPage() {
         const minutes = mastery?.minutes ?? 0
         const points = board?.entries.find((entry) => entry.isMe)?.points ?? 0
         const accuracy = mastery?.accuracy ?? 0
-        const show = (n: number) => (n > 0 ? formatNumber(n) : '—')
+        const show = (n: number) => formatNumber(n || 0)
         const firstName = data.user.name.split(' ')[0]
         return (
           <DashHero
@@ -103,7 +103,7 @@ export function DashboardPage() {
             subline="محاضرات وملخصات وامتحانات في مكان واحد، مع سبورة بالصوت ومساعد يجاوبك من المحاضرة نفسها."
             ctaLabel={attempts > 0 ? 'كمّل من حيث وقفت' : 'ابدأ أول امتحان'}
             ctaTo={attempts > 0 ? '/subjects' : '/exams'}
-            float={{ value: attempts > 0 ? `${accuracy}%` : '—', label: 'دقة إجاباتك' }}
+            float={attempts > 0 ? { value: `${accuracy}%`, label: 'دقة إجاباتك' } : undefined}
             tiles={[
               { key: 'attempts', value: show(attempts), label: 'امتحان محلول', tone: 'lilac', icon: 'exam' },
               { key: 'minutes', value: show(minutes), label: 'دقيقة مذاكرة', tone: 'sky', icon: 'clock' },

@@ -36,19 +36,32 @@ function calloutFor(block: Block): Callout {
     [['مزايا', 'عيوب'], 'مزايا وعيوب'],
   ]
   let head = ''
+  let at = -1
   for (const [words, label] of cues) {
-    if (words.some((w) => t.includes(w))) {
-      head = label
-      break
+    for (const w of words) {
+      const i = t.indexOf(w)
+      if (i >= 0) {
+        head = label
+        at = i
+        break
+      }
     }
+    if (head) break
   }
   // فقرة بتبدأ بمصطلح بالخط العريض = نقطة أساسية حتى لو مفيهاش كلمة دالة
   if (!head && /^\s*(<strong>|\*\*)/.test(block.html)) head = 'أهم النقط'
   if (!head) return null
-  const sentences = t.split(/(?<=[.!؟?])\s+/).filter(Boolean)
-  let body = sentences[0] || t
-  if (body.length < 70 && sentences[1]) body += ' ' + sentences[1]
-  if (body.length > 190) body = body.slice(0, 190).replace(/[\s،,.-]+$/, '') + '…'
+  /* الكارت بيقتبس الجزء اللي فيه الكلمة الدالة بس — مش الفقرة كلها.
+     لو الجزء ده هو الفقرة نفسها، الكارت مالوش لازمة وبيتشال. */
+  const from = at >= 0 ? at : 0
+  const rest = t.slice(from)
+  const stop = rest.slice(40).search(/[.؟?!]/)
+  let body = stop >= 0 ? rest.slice(0, 40 + stop + 1) : rest
+  body = body.trim()
+  if (body.length > 170) body = body.slice(0, 170).replace(/[\s،,.-]+$/, '') + '…'
+  const clean = (x: string) => x.replace(/[\s.،,؛:()«»"'\-]+/g, '')
+  if (body.length < 30) return null
+  if (clean(body).length >= clean(t).length * 0.8) return null
   return { head, body, tone: '' }
 }
 

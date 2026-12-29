@@ -16,23 +16,19 @@ export function DashHero({
   subline: string
   ctaLabel: string
   ctaTo: string
-  float: { value: string; label: string }
+  float?: { value: string; label: string }
   tiles: Tile[]
 }) {
   return (
     <section className="dhero">
       <span className="dhero-blob" aria-hidden="true" />
-      <svg className="dhero-doodles" viewBox="0 0 360 220" aria-hidden="true" preserveAspectRatio="none">
+      <svg className="dhero-doodles" viewBox="0 0 200 130" aria-hidden="true">
         {/* شرارة */}
-        <path d="M28 26l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#b9a6f0" opacity=".85" />
-        {/* خط متعرّج */}
-        <path d="M300 34c8-6 16 6 24 0s16 6 24 0" stroke="#7fc8b6" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M30 18l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#b9a6f0" opacity=".9" />
         {/* قوس منقّط */}
-        <path d="M250 96a34 34 0 0 1 68 0" stroke="#f0b775" strokeWidth="3" fill="none" strokeDasharray="2 7" strokeLinecap="round" />
-        {/* شرارة تانية */}
-        <path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f4a7a0" opacity=".9" />
-        {/* خط صغير */}
-        <path d="M40 120c10 0 10 12 20 12" stroke="#e9a0c0" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M96 74a30 30 0 0 1 60 0" stroke="#7fc8b6" strokeWidth="3" fill="none" strokeDasharray="2 8" strokeLinecap="round" />
+        {/* بقعة صغيرة */}
+        <circle cx="168" cy="34" r="7" fill="#f4a7a0" opacity=".75" />
       </svg>
 
       <div className="dhero-body">
@@ -64,12 +60,14 @@ export function DashHero({
         </svg>
       </div>
 
+      {float && (
       <div className="dhero-float">
         <b className="num" dir="ltr">
           {float.value}
         </b>
         <span>{float.label}</span>
       </div>
+      )}
 
       <div className="dhero-tiles">
         {tiles.map((tile) => (
