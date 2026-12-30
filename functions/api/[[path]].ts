@@ -193,7 +193,15 @@ add('POST', 'auth/login', async ({ env, req }) => {
     await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(nowIso(), user.id).run()
   }
 
-  await trimSessions(env, user.id)
+  // trimSessions كتابة إضافية على كل دخول؛ تُنفّذ على عيّنة ~5% بدل كل طلب لتقليل
+  // الكتابات على المسار الحرج تحت الحمل، مع بقاء انتهاء صلاحية الجلسات كضمان.
+  if (Math.random() < 0.05) {
+    try {
+      await trimSessions(env, user.id)
+    } catch {
+      /* تنظيف منزلي best-effort لا يُفشل الدخول */
+    }
+  }
   return json({ ok: true, user: publicUser(user) }, 200, { 'set-cookie': sessionCookie(token, 7 * 86400) })
 })
 
