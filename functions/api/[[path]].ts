@@ -153,14 +153,25 @@ add('POST', 'auth/login', async ({ env, req }) => {
   if (await overLimit(env, accountKey, 10, 5)) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
   const user: any = await env.DB.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE LIMIT 1').bind(username).first()
   const ok = user ? await verifyPassword(password, user.password_hash, user.password_salt) : false
-  if (!ok) await noteHit(env, accountKey)
-  await recordLoginAttempt(env, username, ip, ok)
-  if (!ok || !user) return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+  if (!ok) {
+    /* المحاولات الفاشلة بس هي اللي بتتسجل: عدّاد الحماية بيقرا الفشل،
+       وصف لكل دخول ناجح كان بياكل كتابة كاملة من ميزانية الدخول. */
+    await noteHit(env, accountKey)
+    await recordLoginAttempt(env, username, ip, false)
+    return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+  }
+  if (!user) return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
   if (user.status !== 'active') return fail('هذا الحساب موقوف. تواصل مع إدارة المنصة.', 403)
-  const ts = nowIso()
-  await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(ts, user.id).run()
+  /* آخر دخول بيتحدّث كل ٥ دقايق على الأكثر بدل كل دخول — الرقم بيبقى مفيد
+     وبنوفّر كتابة كاملة في المسار الحرج. */
+  const lastSeen = user.last_login_at ? new Date(user.last_login_at).getTime() : 0
+  if (!lastSeen || Date.now() - lastSeen > 5 * 60_000) {
+    await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(nowIso(), user.id).run()
+  }
+  /* إنشاء الجلسة هو الكتابة الوحيدة اللي الطلب بيستناها. */
   const token = await createSession(env, user.id, req)
-  await trimSessions(env, user.id)
+  /* تنضيف الجلسات القديمة مش لازم يحصل مع كل دخول. */
+  if (Math.random() < 0.1) await trimSessions(env, user.id)
   return json({ ok: true, user: publicUser(user) }, 200, { 'set-cookie': sessionCookie(token, 7 * 86400) })
 })
 
