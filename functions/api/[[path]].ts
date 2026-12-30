@@ -142,25 +142,64 @@ add('POST', 'setup', async ({ env, req }) => {
 
 /* ------------------------------------------------------------------- auth */
 
-add('POST', 'auth/login', async ({ env, req }) => {
+add('POST', 'auth/login', async ({ env, req, waitUntil }) => {
   const ip = clientIp(req)
-  if (await tooManyFailures(env, ip)) return fail('محاولات دخول كثيرة. جرّب بعد 10 دقائق.', 429)
   const body = await readJson(req)
   const username = str(body.username, 'اسم المستخدم', { min: 3, max: 20 })
   const password = typeof body.password === 'string' ? body.password : ''
   if (!password) throw new HttpError('كلمة المرور مطلوبة', 422)
   const accountKey = `login:${username.toLowerCase()}`
-  if (await overLimit(env, accountKey, 10, 5)) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
+
+  // عدّادا المحاولات المستقلان يُقرآن بالتوازي (قراءات فقط) لتقليل رحلات قاعدة البيانات.
+  const [ipBlocked, accountBlocked] = await Promise.all([
+    tooManyFailures(env, ip),
+    overLimit(env, accountKey, 10, 5),
+  ])
+  if (ipBlocked) return fail('محاولات دخول كثيرة. جرّب بعد 10 دقائق.', 429)
+  if (accountBlocked) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
+
   const user: any = await env.DB.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE LIMIT 1').bind(username).first()
   const ok = user ? await verifyPassword(password, user.password_hash, user.password_salt) : false
-  if (!ok) await noteHit(env, accountKey)
-  await recordLoginAttempt(env, username, ip, ok)
-  if (!ok || !user) return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+
+  if (!ok) {
+    // الفشل فقط هو ما يُكتب في عدّاد المحاولات: عدّاد الحساب (noteHit) وسجل الـIP.
+    // الكتابات هنا متسلسلة عمدًا حسب مراجعة الأمان حتى لا يزيد تزاحم الكتابة.
+    await noteHit(env, accountKey)
+    await recordLoginAttempt(env, username, ip, false)
+    return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+  }
   if (user.status !== 'active') return fail('هذا الحساب موقوف. تواصل مع إدارة المنصة.', 403)
-  const ts = nowIso()
-  await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(ts, user.id).run()
+
+  // الكتابة الحرجة الوحيدة قبل الرد: إنشاء جلسة الدخول.
   const token = await createSession(env, user.id, req)
-  await trimSessions(env, user.id)
+
+  // باقي التحديثات الجانبية تُؤجَّل لما بعد الرد (best-effort) حتى لا تضيف كتابات
+  // متسلسلة لزمن الدخول تحت الحمل. نجاح الدخول يصفّر عدّادي الفشل الأخيرين للحساب
+  // والـIP (نافذة العدّاد 10 دقائق) فلا يُقفل مستخدم شرعي بعد نجاحه ثم خطأ إملائي.
+  const userId = user.id as string
+  const ts = nowIso()
+  const lastLoginMs = user.last_login_at ? Date.parse(user.last_login_at) : NaN
+  const refreshLastLogin = !Number.isFinite(lastLoginMs) || Date.now() - lastLoginMs > 60 * 60_000
+  const afterLogin = async () => {
+    try {
+      const since = new Date(Date.now() - 10 * 60_000).toISOString()
+      const writes: any[] = [
+        env.DB.prepare('DELETE FROM login_attempts WHERE email = ? AND created_at > ?').bind(accountKey, since),
+        env.DB.prepare('DELETE FROM login_attempts WHERE ip = ? AND ok = 0 AND created_at > ?').bind(ip, since),
+      ]
+      // تحديث آخر دخول مرة واحدة في الساعة كحد أقصى بدل كل دخول.
+      if (refreshLastLogin) {
+        writes.push(env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(ts, userId))
+      }
+      await env.DB.batch(writes)
+      await trimSessions(env, userId)
+    } catch (err) {
+      console.error('post-login tasks failed', err)
+    }
+  }
+  if (typeof waitUntil === 'function') waitUntil(afterLogin())
+  else afterLogin().catch(() => {})
+
   return json({ ok: true, user: publicUser(user) }, 200, { 'set-cookie': sessionCookie(token, 7 * 86400) })
 })
 

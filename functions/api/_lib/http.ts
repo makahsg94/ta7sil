@@ -10,6 +10,7 @@ export type Ctx = {
   params: string[]
   user: any | null
   query: URLSearchParams
+  waitUntil?: (p: Promise<any>) => void
 }
 
 export const SESSION_COOKIE = 'abqir_sess'
