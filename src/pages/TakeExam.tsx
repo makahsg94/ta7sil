@@ -40,6 +40,9 @@ export function TakeExamPage() {
      تقريبًا كل ثانية بدل ٤١ رحلة على قاعدة البيانات. */
   const pendingRef = useRef<Record<string, any>>({})
   const flushTimer = useRef<any>(null)
+  /* رقم الدفعة بيبدأ من وقت البدء وبيزيد: إعادة المحاولة بعد فشل شبكة بتبعت
+     نفس الرقم، فالسيرفر بيعرف إنها نفس الدفعة وما بيكتبهاش مرتين. */
+  const seqRef = useRef<number>(Date.now())
 
   const timers = useRef<Record<string, any>>({})
   const [flagged, setFlagged] = useState<Record<string, boolean>>({})
@@ -128,15 +131,18 @@ export function TakeExamPage() {
     pendingRef.current = {}
     const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
     if (!answers.length) return
+    const seq = ++seqRef.current
     try {
-      const res = await api.post<{ expired?: boolean }>(`/attempts/${id}/answers`, { answers })
+      const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq })
       if (res?.expired) {
         push('انتهى وقت المحاولة وتم تسليمها.', 'error')
         navigate(`/attempts/${id}/review`, { replace: true })
       }
     } catch (e: any) {
-      /* فشل الحفظ: بنرجّع الإجابات للطابور عشان ما تضيعش */
+      /* فشل الحفظ: بنرجّع الإجابات للطابور وبنرجّع رقم الدفعة، فأي إعادة
+         بتبعت نفس الرقم والسيرفر ما بيكتبهاش مرتين */
       pendingRef.current = { ...batch, ...pendingRef.current }
+      seqRef.current = Math.max(0, seq - 1)
       push(e?.message || 'تعذر حفظ الإجابة', 'error')
     }
   }, [id, navigate, push])

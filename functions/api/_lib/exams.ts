@@ -445,6 +445,12 @@ export function handleExamRoutes(add: Add) {
     const body = await readJson(ctx.req)
     const list = Array.isArray(body.answers) ? body.answers : []
     if (!list.length) return json({ ok: true, saved: 0 })
+    /* ترقيم الدفعات: أي دفعة أقدم أو متكررة بتتجاهل، فإعادة المحاولة بعد فشل
+       شبكة ما بتكتبش مرتين وما بتلخبطش الترتيب. */
+    const seq = Number(body.seq)
+    if (!Number.isFinite(seq) || seq <= 0) return fail('رقم الدفعة مطلوب', 422)
+    const applied = Number(attempt.answers_seq || 0)
+    if (seq <= applied) return json({ ok: true, saved: 0, skipped: true, seq })
     if (list.length > 200) return fail('عدد الإجابات كبير جدًا', 413)
     const rows: any = await ctx.env.DB.prepare('SELECT question_id FROM attempt_questions WHERE attempt_id = ?').bind(attempt.id).all()
     const allowed = new Set((rows.results || []).map((r: any) => r.question_id))
@@ -462,8 +468,10 @@ export function handleExamRoutes(add: Add) {
         ).bind(uid(), attempt.id, questionId, answerJson, ts),
       )
     }
-    if (statements.length) await ctx.env.DB.batch(statements)
-    return json({ ok: true, saved: statements.length })
+    /* تحديث رقم الدفعة في نفس المعاملة: يا الإجابات ورقمها بيتكتبوا مع بعض، يا ولا حاجة */
+    statements.push(ctx.env.DB.prepare('UPDATE attempts SET answers_seq = ? WHERE id = ?').bind(seq, attempt.id))
+    await ctx.env.DB.batch(statements)
+    return json({ ok: true, saved: statements.length - 1, seq })
   })
 
   add('POST', 'attempts/:id/submit', async (ctx) => {
