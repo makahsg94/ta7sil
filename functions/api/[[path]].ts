@@ -142,64 +142,58 @@ add('POST', 'setup', async ({ env, req }) => {
 
 /* ------------------------------------------------------------------- auth */
 
-add('POST', 'auth/login', async ({ env, req, waitUntil }) => {
+add('POST', 'auth/login', async ({ env, req }) => {
   const ip = clientIp(req)
   const body = await readJson(req)
   const username = str(body.username, 'اسم المستخدم', { min: 3, max: 20 })
   const password = typeof body.password === 'string' ? body.password : ''
   if (!password) throw new HttpError('كلمة المرور مطلوبة', 422)
   const accountKey = `login:${username.toLowerCase()}`
+  const windowStart = new Date(Date.now() - 10 * 60_000).toISOString()
 
-  // عدّادا المحاولات المستقلان يُقرآن بالتوازي (قراءات فقط) لتقليل رحلات قاعدة البيانات.
-  const [ipBlocked, accountBlocked] = await Promise.all([
-    tooManyFailures(env, ip),
-    overLimit(env, accountKey, 10, 5),
-  ])
-  if (ipBlocked) return fail('محاولات دخول كثيرة. جرّب بعد 10 دقائق.', 429)
-  if (accountBlocked) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
+  // عدّادا الـIP والحساب في استعلام واحد (رحلة قاعدة بيانات واحدة) بمجموعين فرعيين
+  // مفهرسين، بدل قراءتين متوازيتين كانتا تفتحان جلستين متزامنتين على Turso تحت الحمل.
+  const counts: any = await env.DB.prepare(
+    `SELECT
+       (SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND ok = 0 AND created_at > ?) AS ip_fails,
+       (SELECT COUNT(*) FROM login_attempts WHERE email = ? AND created_at > ?) AS acct_fails`,
+  ).bind(ip, windowStart, accountKey, windowStart).first()
+  const ipFails = Number(counts?.ip_fails || 0)
+  if (ipFails >= 8) return fail('محاولات دخول كثيرة. جرّب بعد 10 دقائق.', 429)
+  const acctFails = Number(counts?.acct_fails || 0)
+  if (acctFails >= 5) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
 
   const user: any = await env.DB.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE LIMIT 1').bind(username).first()
   const ok = user ? await verifyPassword(password, user.password_hash, user.password_salt) : false
 
   if (!ok) {
-    // الفشل فقط هو ما يُكتب في عدّاد المحاولات: عدّاد الحساب (noteHit) وسجل الـIP.
-    // الكتابات هنا متسلسلة عمدًا حسب مراجعة الأمان حتى لا يزيد تزاحم الكتابة.
+    // الفشل فقط هو ما يُكتب في عدّاد المحاولات: عدّاد الحساب (noteHit) وسجل الـIP، متسلسلان.
     await noteHit(env, accountKey)
     await recordLoginAttempt(env, username, ip, false)
     return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
   }
   if (user.status !== 'active') return fail('هذا الحساب موقوف. تواصل مع إدارة المنصة.', 403)
 
-  // الكتابة الحرجة الوحيدة قبل الرد: إنشاء جلسة الدخول.
+  // كل الكتابات تُنجز قبل الرد حتى يُغلق اتصال قاعدة البيانات مع نهاية الطلب؛
+  // ممنوع العمل الخلفي (waitUntil) هنا لأنه يُبقي جلسات Turso مفتوحة وتتراكم تحت الحمل.
   const token = await createSession(env, user.id, req)
 
-  // باقي التحديثات الجانبية تُؤجَّل لما بعد الرد (best-effort) حتى لا تضيف كتابات
-  // متسلسلة لزمن الدخول تحت الحمل. نجاح الدخول يصفّر عدّادي الفشل الأخيرين للحساب
-  // والـIP (نافذة العدّاد 10 دقائق) فلا يُقفل مستخدم شرعي بعد نجاحه ثم خطأ إملائي.
-  const userId = user.id as string
-  const ts = nowIso()
-  const lastLoginMs = user.last_login_at ? Date.parse(user.last_login_at) : NaN
-  const refreshLastLogin = !Number.isFinite(lastLoginMs) || Date.now() - lastLoginMs > 60 * 60_000
-  const afterLogin = async () => {
-    try {
-      const since = new Date(Date.now() - 10 * 60_000).toISOString()
-      const writes: any[] = [
-        env.DB.prepare('DELETE FROM login_attempts WHERE email = ? AND created_at > ?').bind(accountKey, since),
-        env.DB.prepare('DELETE FROM login_attempts WHERE ip = ? AND ok = 0 AND created_at > ?').bind(ip, since),
-      ]
-      // تحديث آخر دخول مرة واحدة في الساعة كحد أقصى بدل كل دخول.
-      if (refreshLastLogin) {
-        writes.push(env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(ts, userId))
-      }
-      await env.DB.batch(writes)
-      await trimSessions(env, userId)
-    } catch (err) {
-      console.error('post-login tasks failed', err)
-    }
+  // تصفير عدّادي الفشل بعد نجاح المستخدم، فقط إذا كان عليه فشل فعلي (مسار نادر)،
+  // حتى لا تُضاف كتابات DELETE على مسار الدخول الناجح الطبيعي.
+  if (ipFails > 0 || acctFails > 0) {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM login_attempts WHERE email = ? AND created_at > ?').bind(accountKey, windowStart),
+      env.DB.prepare('DELETE FROM login_attempts WHERE ip = ? AND ok = 0 AND created_at > ?').bind(ip, windowStart),
+    ])
   }
-  if (typeof waitUntil === 'function') waitUntil(afterLogin())
-  else afterLogin().catch(() => {})
 
+  // آخر دخول: تحديث مرة واحدة في الساعة كحد أقصى بدل كل دخول.
+  const lastLoginMs = user.last_login_at ? Date.parse(user.last_login_at) : NaN
+  if (!Number.isFinite(lastLoginMs) || Date.now() - lastLoginMs > 60 * 60_000) {
+    await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(nowIso(), user.id).run()
+  }
+
+  await trimSessions(env, user.id)
   return json({ ok: true, user: publicUser(user) }, 200, { 'set-cookie': sessionCookie(token, 7 * 86400) })
 })
 
