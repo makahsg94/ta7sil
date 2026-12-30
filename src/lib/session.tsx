@@ -29,10 +29,41 @@ type AuthValue = {
 
 const AuthContext = createContext<AuthValue | null>(null)
 
+/* آخر مستخدم معروف بيتحفظ على الجهاز. القرار «الطالب داخل ولا لأ» بيتاخد من
+   الحفظ ده الأول، من غير أي نداء شبكة — عشان الأوفلاين ما يطردهوش لشاشة الدخول. */
+const USER_KEY = 'tahsil:user'
+
+function readCachedUser(): User | null {
+  try {
+    const raw = localStorage.getItem(USER_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed && parsed.id ? (parsed as User) : null
+  } catch {
+    return null
+  }
+}
+
+function writeCachedUser(user: User | null) {
+  try {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user))
+    else localStorage.removeItem(USER_KEY)
+  } catch {
+    /* التخزين مقفول: الجلسة بتفضل شغالة للطلب الحالي بس */
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
+  const cached = readCachedUser()
+  const [user, setUserState] = useState<User | null>(cached)
+  /* لو فيه مستخدم محفوظ، أول رسم بيحصل فورًا من غير ما نستنى الشبكة */
+  const [loading, setLoading] = useState(!cached)
   const [needsSetup, setNeedsSetup] = useState(false)
+
+  const setUser = useCallback((next: User | null) => {
+    setUserState(next)
+    writeCachedUser(next)
+  }, [])
 
   const refresh = useCallback(async () => {
     /* النداءين مابيعتمدوش على بعض، فبيمشوا مع بعض: أول رسم بيستنى رحلة واحدة مش اتنين */
@@ -41,38 +72,54 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       api.get<{ user: User }>('/auth/me'),
     ])
     const needs = status.status === 'fulfilled' && status.value.needsSetup
-    let current = me.status === 'fulfilled' ? me.value.user : null
-    /* مفيش نت؟ بنكمّل بآخر مستخدم محفوظ على الجهاز بدل ما نطرده لشاشة الدخول */
-    if (!current && !needs) {
-      const cached = await offlineContent.get<{ user: User }>('/auth/me')
-      current = cached?.data?.user || null
+    if (me.status === 'fulfilled') {
+      setNeedsSetup(needs)
+      setUser(needs ? null : me.value.user)
+      setLoading(false)
+      return
     }
+    /* النداء فشل (أوفلاين أو السيرفر وقع): بنكمّل بالمستخدم المحفوظ.
+       الفشل هنا معناه «مش عارفين»، مش «مش داخل» — فما ينفعش يطرده. */
+    const kept = readCachedUser()
     setNeedsSetup(needs)
-    setUser(needs ? null : current)
+    if (kept) {
+      setUserState(kept)
+      setLoading(false)
+      return
+    }
+    const offline = await offlineContent.get<{ user: User }>('/auth/me').catch(() => null)
+    const fromCache = offline?.data?.user || null
+    if (fromCache) setUser(fromCache)
     setLoading(false)
-  }, [])
+  }, [setUser])
 
   useEffect(() => {
-    setUnauthorizedHandler(() => setUser(null))
+    /* 401 حقيقي من السيرفر بس هو اللي بيسجّل الخروج. أوفلاين أو 5xx ما بيمسحوش الجلسة. */
+    setUnauthorizedHandler(() => {
+      if (typeof navigator !== 'undefined' && navigator.onLine) setUser(null)
+    })
     void refresh()
-  }, [refresh])
+  }, [refresh, setUser])
 
   const login = useCallback(async (username: string, password: string) => {
     const res = await api.post<{ user: User }>('/auth/login', { username, password })
     setUser(res.user)
     return res.user
-  }, [])
+  }, [setUser])
 
   const register = useCallback(async (name: string, username: string, password: string, phone?: string) => {
     const res = await api.post<{ user: User }>('/auth/register', { name, username, password, phone })
     setUser(res.user)
     return res.user
-  }, [])
+  }, [setUser])
 
   const logout = useCallback(async () => {
-    await api.post('/auth/logout')
-    setUser(null)
-  }, [])
+    try {
+      await api.post('/auth/logout')
+    } finally {
+      setUser(null)
+    }
+  }, [setUser])
 
   const value = useMemo<AuthValue>(
     () => ({ user, loading, needsSetup, refresh, login, register, logout, setUser }),
