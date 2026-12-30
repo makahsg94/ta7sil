@@ -113,8 +113,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <main className="main">
         <header className="topbar">
-          <button type="button" className="icon-btn menu-btn" onClick={() => setOpen((v) => !v)} aria-label="القائمة">
-            <Icon name="menu" />
+          <button type="button" className="icon-btn menu-btn" onClick={() => setOpen((v) => !v)} aria-label="القائمة" title="القائمة">
+            <img className="menu-mark" src="/icons/logo-mark.png" alt="" />
           </button>
           <div className="topbar-title">{current?.label || 'لوحة التحكم'}</div>
           <button

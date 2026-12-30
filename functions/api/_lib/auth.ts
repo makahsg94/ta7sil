@@ -88,7 +88,7 @@ export async function sessionUser(env: Env, req: Request): Promise<SessionUser |
   if (!token) return null
   const tokenHash = await sha256Hex(token)
   const row: any = await env.DB.prepare(
-    `SELECT u.id, u.username, u.name, u.role, u.status, u.phone, u.student_code, u.hide_from_leaderboard, u.permissions, s.expires_at,
+    `SELECT u.id, u.username, u.name, u.role, u.status, u.phone, u.student_code, u.hide_from_leaderboard, u.permissions, u.attempts_unlimited, s.expires_at,
             (SELECT ph.updated_at FROM user_photos ph WHERE ph.user_id = u.id) AS photo_updated_at
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? LIMIT 1`,
@@ -101,7 +101,7 @@ export async function sessionUser(env: Env, req: Request): Promise<SessionUser |
     return null
   }
   if (row.status !== 'active') return null
-  return { id: row.id, username: row.username, name: row.name, role: row.role, status: row.status, phone: row.phone, student_code: row.student_code, hide_from_leaderboard: row.hide_from_leaderboard, permissions: row.permissions, photo_updated_at: row.photo_updated_at || null }
+  return { id: row.id, username: row.username, name: row.name, role: row.role, status: row.status, phone: row.phone, student_code: row.student_code, hide_from_leaderboard: row.hide_from_leaderboard, permissions: row.permissions, attempts_unlimited: Number(row.attempts_unlimited || 0), photo_updated_at: row.photo_updated_at || null }
 }
 
 export async function destroySession(env: Env, req: Request): Promise<void> {

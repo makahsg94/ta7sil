@@ -1,6 +1,8 @@
+import { StemText } from '../components/StemText'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
+import { offlineAttempts, offlineContent, isOnline } from '../lib/offline'
 import { QUESTION_TYPES } from '../lib/format'
 import { Badge, Icon, Loading, Modal, useToast } from '../components/ui'
 
@@ -37,6 +39,7 @@ export function TakeExamPage() {
   const timers = useRef<Record<string, any>>({})
   const [flagged, setFlagged] = useState<Record<string, boolean>>({})
   const [active, setActive] = useState(0)
+  const [queued, setQueued] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -55,7 +58,29 @@ export function TakeExamPage() {
         setData(res)
         setAnswers(res.answers || {})
       })
-      .catch((e) => setError(e.message))
+      .catch(async (e) => {
+        /* مفيش نت؟ لو المحاولة دي متسابة على الجهاز بنكملها من نسختها المحفوظة */
+        const local = await offlineAttempts.get(id)
+        if (local) {
+          const cached = await offlineContent.get<{ exam: any; questions: any[] }>(`/exams/${local.examId}/questions`)
+          const questions = (cached?.data?.questions || []).map((q: any) => ({ ...q, options: q.options || [] }))
+          setData({
+            attempt: {
+              id: local.id,
+              title: local.examTitle,
+              subjectName: cached?.data?.exam?.subject_name || '',
+              durationMinutes: cached?.data?.exam?.duration_minutes || 0,
+              passScore: cached?.data?.exam?.pass_score || 60,
+              remainingSeconds: Math.max(0, (cached?.data?.exam?.duration_minutes || 60) * 60 - Math.floor((Date.now() - new Date(local.startedAt).getTime()) / 1000)),
+            },
+            questions,
+            answers: local.answers || {},
+          } as any)
+          setAnswers(local.answers || {})
+          return
+        }
+        setError(e.message)
+      })
   }, [id, navigate, push])
 
   useEffect(() => {
@@ -97,11 +122,23 @@ export function TakeExamPage() {
     submittedRef.current = true
     setBusy(true)
     try {
+      if (!isOnline() || id.startsWith('local-')) throw { offline: true }
       await api.post(`/attempts/${id}/submit`)
       navigate(`/attempts/${id}/review`)
     } catch (e: any) {
+      if (e?.offline || !isOnline()) {
+        const row = await offlineAttempts.get(id)
+        if (row) {
+          await offlineAttempts.save({ ...row, state: 'queued' })
+          push('محاولتك محفوظة على الجهاز، وهتترفع وتتصحح أول ما النت يرجع.', 'ok')
+          setQueued(true)
+          return
+        }
+        push('تعذر حفظ المحاولة على الجهاز.', 'error')
+      } else {
+        push(e.message, 'error')
+      }
       submittedRef.current = false
-      push(e.message, 'error')
     } finally {
       setBusy(false)
     }
@@ -129,6 +166,12 @@ export function TakeExamPage() {
   const persist = useCallback(
     async (questionId: string, answer: any) => {
       if (!id) return
+      /* كل إجابة بتتحفظ على الجهاز كمان، عشان تقفل التطبيق وترجع تلاقيها */
+      const localRow = await offlineAttempts.get(id)
+      if (localRow) {
+        await offlineAttempts.save({ ...localRow, answers: { ...localRow.answers, [questionId]: answer } })
+      }
+      if (!isOnline() || id.startsWith('local-')) return
       try {
         const res = await api.put<{ expired?: boolean }>(`/attempts/${id}/answers/${questionId}`, { answer })
         if (res.expired) {
@@ -216,6 +259,18 @@ export function TakeExamPage() {
   }, [answers, data])
 
   if (error) return <div className="error-text">{error}</div>
+  if (queued) {
+    return (
+      <div className="v2-card" style={{ textAlign: 'center', padding: '28px 18px' }}>
+        <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>محاولتك اتحفظت على الجهاز</h2>
+        <p className="v2-empty" style={{ margin: '0 auto 14px', maxWidth: '36ch' }}>
+          الإجابات كلها متسجلة، والمحاولة هتترفع وتتصحح على السيرفر أول ما النت يرجع. مش هتتحسب لك درجة قبل كده،
+          ومش هتضيع لو قفلت التطبيق.
+        </p>
+        <Link className="btn" to="/dashboard">رجوع للرئيسية</Link>
+      </div>
+    )
+  }
   if (!data) return <Loading label="جارٍ تحضير الأسئلة…" />
 
   const unanswered = data.questions.length - answeredCount
@@ -264,9 +319,32 @@ export function TakeExamPage() {
                     {question.points} درجة
                   </span>
                 </div>
-                <p className="q-text">{question.text}</p>
+                <StemText text={question.text} />
                 <div style={{ marginTop: 12 }}>
-                  {(question.type === 'mcq' || question.type === 'true_false') &&
+                  {/* صح/غلط ليه شكل مختلف عن الاختيار من متعدد: زرارين واضحين،
+                      ونفس الـoptionId ونفس التصحيح. الراديو جوه label فالكيبورد
+                      وقارئ الشاشة بيفضلوا شغالين زي أي مجموعة راديو. */}
+                  {question.type === 'true_false' && (
+                    <div className="tf-row" role="radiogroup" aria-label="الإجابة">
+                      {question.options.map((option) => {
+                        const selected = answer.optionId === option.id
+                        return (
+                          <label key={option.id} className={`tf-btn${selected ? ' tf-on' : ''}`}>
+                            <input
+                              type="radio"
+                              className="sr-only"
+                              name={question.id}
+                              checked={selected}
+                              onChange={() => setAnswer(question.id, { optionId: option.id })}
+                            />
+                            <span>{option.text}</span>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {question.type === 'mcq' &&
                     question.options.map((option) => {
                       const selected = answer.optionId === option.id
                       const cls = selected ? 'opt selected' : 'opt'
@@ -340,7 +418,19 @@ export function TakeExamPage() {
 
         <aside>
           <div className="panel" style={{ position: 'sticky', top: 120 }}>
-            <div className="eyebrow" style={{ marginBottom: 10 }}>الأسئلة</div>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>الأسئلة</div>
+            {/* مفتاح صغير: الحالة الحالية والمعلَّم كانوا بيتشابهوا */}
+            <div className="nav-legend">
+              <span className="nav-legend-item">
+                <i className="nav-dot nav-dot-done" aria-hidden="true" /> مُجاب
+              </span>
+              <span className="nav-legend-item">
+                <i className="nav-dot nav-dot-current" aria-hidden="true" /> الحالي
+              </span>
+              <span className="nav-legend-item">
+                <i className="nav-dot nav-dot-flagged" aria-hidden="true" /> معلَّم
+              </span>
+            </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
               {data.questions.map((question, index) => {
                 const answered = answers[question.id] && (answers[question.id].optionId || answers[question.id].text || (answers[question.id].optionIds || []).length || (answers[question.id].mapping && Object.values(answers[question.id].mapping).some(Boolean)))

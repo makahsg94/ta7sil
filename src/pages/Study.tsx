@@ -1,3 +1,4 @@
+import { EssayBoard } from '../components/EssayBoard'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
@@ -166,6 +167,20 @@ export function StudyPage() {
                 {doneCount} / {BOOK.review.length}
               </span>{' '}
               أجزاء خلصتها
+            </span>
+          </span>
+          <span className="study-item-side">
+            <span className="btn btn-ghost btn-sm">افتح</span>
+          </span>
+        </Link>
+
+        <Link className="study-item" to={`/subjects/${subject.id}/study/essays`}>
+          <span className="study-item-num">✍️</span>
+          <span className="study-item-main">
+            <span className="study-item-title">مراجعة الأسئلة المقالية</span>
+            <span className="study-item-meta">
+              <span>السؤال ونموذج الإجابة</span>
+              <span>شرح بالصوت لما يكون متاح</span>
             </span>
           </span>
           <span className="study-item-side">
@@ -661,6 +676,67 @@ export function StudyExamPage() {
           </div>
         </div>
       )}
+    </>
+  )
+}
+
+
+/* ------------------------------------------- مراجعة الأسئلة المقالية */
+
+type EssayItem = { id: string; text: string; answer: string | null; audio: string | null; image?: string | null; source: string | null }
+
+export function StudyEssaysPage() {
+  const { id } = useParams()
+  const { subject, chapters, error } = useSubject(id)
+  const [items, setItems] = useState<EssayItem[] | null>(null)
+  const [loadError, setLoadError] = useState('')
+
+  useEffect(() => {
+    if (!id) return
+    api
+      .get<{ questions: EssayItem[] }>(`/subjects/${id}/essays`)
+      .then((res) => setItems(res.questions))
+      .catch((e) => setLoadError(e.message))
+  }, [id])
+
+  if (error) return <div className="error-text">{error}</div>
+  if (loadError) return <div className="error-text">{loadError}</div>
+  if (!subject) return <Loading />
+
+  return (
+    <>
+      <PageHead
+        title="مراجعة الأسئلة المقالية"
+        sub={subject.name}
+        actions={
+          <Link className="btn btn-ghost" to={`/subjects/${id}/study`}>
+            <Icon name="arrow" />
+            رجوع
+          </Link>
+        }
+      />
+
+      {!items && <Loading />}
+      {items && !items.length && (
+        <div className="v2-card">
+          <p className="v2-empty">مفيش أسئلة مقالية منشورة في المادة دي لسه.</p>
+        </div>
+      )}
+
+      <div className="essay-list">
+        {(items || []).map((item, index) => (
+          <article className="v2-card essay-card" key={item.id}>
+            <div className="essay-head">
+              <span className="eyebrow">سؤال مقالي</span>
+              <span className="tiny muted num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+                {index + 1} / {(items || []).length}
+              </span>
+            </div>
+            <p className="essay-q">{item.text}</p>
+            <EssayBoard image={item.image} audioUrl={item.audio} text={item.answer} />
+          </article>
+        ))}
+      </div>
     </>
   )
 }

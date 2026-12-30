@@ -32,6 +32,7 @@ function QuestionEditor({ open, onClose, onSaved, subjects, chapters, initial }:
     text: '',
     difficulty: 'medium',
     explanation: '',
+    imageUrl: '',
     source: '',
     objective: '',
     topic: '',
@@ -60,6 +61,7 @@ function QuestionEditor({ open, onClose, onSaved, subjects, chapters, initial }:
         text: initial.text,
         difficulty: initial.difficulty,
         explanation: initial.explanation || '',
+        imageUrl: initial.image_url || '',
         source: initial.source || '',
         objective: initial.objective || '',
         topic: initial.topic || '',
@@ -277,6 +279,35 @@ function QuestionEditor({ open, onClose, onSaved, subjects, chapters, initial }:
           </button>
         </div>
       )}
+
+      <div className="field">
+        <label className="label">صورة السؤال (سلايد الشرح)</label>
+        {form.imageUrl ? (
+          <div className="q-image-edit">
+            <img src={form.imageUrl} alt="صورة السؤال" />
+            <button type="button" className="btn btn-quiet btn-sm" onClick={() => setForm({ ...form, imageUrl: '' })}>
+              شيل الصورة
+            </button>
+          </div>
+        ) : (
+          <input
+            className="input"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={async (e) => {
+              const file = e.target.files && e.target.files[0]
+              if (!file) return
+              try {
+                const dataUrl = await fileToDataUrl(file)
+                setForm({ ...form, imageUrl: dataUrl })
+              } catch (err: any) {
+                push(err.message || 'مش قادر أقرا الصورة', 'error')
+              }
+            }}
+          />
+        )}
+        <span className="tiny muted">بتظهر مع السؤال في المراجعة، والصورة بتتصغّر تلقائيًا قبل الحفظ.</span>
+      </div>
 
       <div className="field">
         <label className="label">التفسير / الإجابة النموذجية (للأسئلة المقالية)</label>
@@ -749,4 +780,43 @@ export function AdminExamEditorPage() {
       </div>
     </>
   )
+}
+
+
+/* صورة السؤال: بنصغّرها في المتصفح قبل الحفظ عشان الصف يفضل خفيف —
+   من غير أي خدمة تخزين أو رفع خارجي. */
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
+      reject(new Error('اختار صورة PNG أو JPG أو WebP'))
+      return
+    }
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('مش قادر أقرا الصورة'))
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = () => reject(new Error('الصورة مش صالحة'))
+      img.onload = () => {
+        const max = 1400
+        const scale = Math.min(1, max / Math.max(img.width, img.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        const ctx = canvas.getContext('2d')
+        if (!ctx) {
+          reject(new Error('مش قادر أجهّز الصورة'))
+          return
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82)
+        if (dataUrl.length > 850_000) {
+          reject(new Error('الصورة لسه كبيرة بعد التصغير — جرّب صورة أصغر'))
+          return
+        }
+        resolve(dataUrl)
+      }
+      img.src = String(reader.result || '')
+    }
+    reader.readAsDataURL(file)
+  })
 }

@@ -219,6 +219,7 @@ type UserRow = {
   last_login_at?: string
   leaderboard_reset_at?: string | null
   hide_from_leaderboard?: number
+  attempts_unlimited?: number
   bonus_points?: number
   photo?: string | null
 }
@@ -277,7 +278,8 @@ export function AdminUsersPage() {
                 <th>الاسم</th>
                 <th>اسم المستخدم</th>
                 <th>الدور</th>
-                <th>الحالة</th>
+                <th>الصلاحية</th>
+                <th>المحاولات</th>
                 <th>آخر دخول</th>
                 <th />
               </tr>
@@ -325,7 +327,27 @@ export function AdminUsersPage() {
                     )}
                   </td>
                   <td>
-                    <Badge tone={row.status === 'active' ? 'ok' : 'danger'}>{STATUS_LABELS[row.status] || 'حالة'}</Badge>
+                    <Badge tone={row.status === 'active' ? 'ok' : 'danger'}>
+                      {row.status === 'active' ? 'مسموح له' : 'ممنوع'}
+                    </Badge>
+                  </td>
+                  <td>
+                    <label className="row" style={{ gap: 6, alignItems: 'center', cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={!!row.attempts_unlimited}
+                        onChange={async (e) => {
+                          try {
+                            await api.patch(`/admin/users/${row.id}`, { attemptsUnlimited: e.target.checked })
+                            push(e.target.checked ? 'المحاولات مفتوحة للحساب ده' : 'رجعت المحاولات للحد الطبيعي')
+                            load()
+                          } catch (err: any) {
+                            push(err.message, 'error')
+                          }
+                        }}
+                      />
+                      <span className="small">غير محدودة</span>
+                    </label>
                   </td>
                   <td className="small muted">{row.last_login_at ? formatDateTime(row.last_login_at) : '—'}</td>
                   <td>
@@ -351,14 +373,14 @@ export function AdminUsersPage() {
                         onClick={async () => {
                           try {
                             await api.patch(`/admin/users/${row.id}`, { status: row.status === 'active' ? 'suspended' : 'active' })
-                            push(row.status === 'active' ? 'تم إيقاف الحساب' : 'تم تنشيط الحساب')
+                            push(row.status === 'active' ? 'الحساب بقى ممنوع من الدخول' : 'الحساب مسموح له تاني')
                             load()
                           } catch (err: any) {
                             push(err.message, 'error')
                           }
                         }}
                       >
-                        {row.status === 'active' ? 'إيقاف' : 'تنشيط'}
+                        {row.status === 'active' ? 'امنع الدخول' : 'اسمح بالدخول'}
                       </button>
                       <span className="row" style={{ gap: 4, alignItems: 'center' }}>
                         <input

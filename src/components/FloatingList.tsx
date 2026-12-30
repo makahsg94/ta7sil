@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useScrollTuck } from '../lib/useScrollTuck'
 
 export type RailItem = { id: string; label: string }
 
@@ -19,6 +21,7 @@ export function FloatingList({
   storageKey: string
 }) {
   const [open, setOpen] = useState(false)
+  const tucked = useScrollTuck()
 
   useEffect(() => {
     try {
@@ -41,10 +44,20 @@ export function FloatingList({
 
   if (!open) {
     return (
-      <button type="button" className="rail-tab" onClick={() => remember(true)} aria-expanded={false}>
+      createPortal(
+      <button
+        type="button"
+        className={`rail-tab ${tucked ? 'is-tucked' : ''}`}
+        onClick={() => remember(true)}
+        aria-expanded={false}
+        aria-label={title}
+        title={title}
+      >
         <span className="rail-tab-icon" aria-hidden="true">≡</span>
-        {title}
-      </button>
+        <span className="sr-only">{title}</span>
+      </button>,
+      document.body,
+      )
     )
   }
 

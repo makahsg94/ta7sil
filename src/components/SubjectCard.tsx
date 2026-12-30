@@ -8,7 +8,7 @@ export type SubjectCardData = {
   code?: string
   description?: string
   chapters: number
-  resources: number
+  resources?: number
   exams: number
 }
 
@@ -20,7 +20,45 @@ export function cleanDescription(description: string | undefined, chapters: numb
   return chapters > 0 ? text.replace(PENDING_NOTE, '').trim() : text
 }
 
-/** كارت المادة الوحيد في المنصة: /subjects والداشبورد بيستخدموا نفس المكوّن. */
+/* الجمع العربي: 1 و2 و3-10 و11+ ليهم صيغ مختلفة، والعدّاد لازم يقرا صح. */
+function arabicCount(n: number, one: string, two: string, few: string, many: string) {
+  if (n === 1) return one
+  if (n === 2) return two
+  const mod = n % 100
+  return mod >= 3 && mod <= 10 ? few : many
+}
+
+/* صف المادة الوحيد في المنصة: /subjects والداشبورد بيستخدموا نفس الصف،
+   فالمادة شكلها واحد في أي مكان بتظهر فيه. */
+export function SubjectRow({ subject, compact = false }: { subject: SubjectCardData; compact?: boolean }) {
+  const tone = subjectTone(subject.name)
+  const meta = [
+    subject.chapters > 0 ? `${subject.chapters} ${arabicCount(subject.chapters, 'محاضرة', 'محاضرتين', 'محاضرات', 'محاضرة')}` : '',
+    subject.exams > 0 ? `${subject.exams} ${arabicCount(subject.exams, 'امتحان', 'امتحانين', 'امتحانات', 'امتحان')}` : '',
+    (subject.resources || 0) > 0
+      ? `${subject.resources} ${arabicCount(subject.resources || 0, 'ملف', 'ملفين', 'ملفات', 'ملف')}`
+      : '',
+  ].filter(Boolean)
+  return (
+    <Link className={`v2-subj-row subject-row${compact ? ' compact' : ''}`} to={`/subjects/${subject.id}`}>
+      <span className="ic" style={{ background: tone.soft, color: tone.ink }} aria-hidden="true">
+        <SubjectGlyph name={subject.name} size={compact ? 19 : 21} />
+      </span>
+      <span className="body">
+        <span className="nm">
+          {subject.name}
+          {subject.code ? <span className="cd">{subject.code}</span> : null}
+        </span>
+        <span className="mt">{meta.length ? meta.join(' · ') : 'المحتوى بيتجهّز'}</span>
+      </span>
+      <span className="go" aria-hidden="true">
+        <Icon name="chevron" />
+      </span>
+    </Link>
+  )
+}
+
+/* كارت المادة الكامل (الشكل القديم) — مستخدم في الداشبورد. */
 export function SubjectCard({ subject }: { subject: SubjectCardData }) {
   const tone = subjectTone(subject.name)
   const desc = cleanDescription(subject.description, subject.chapters)
@@ -52,9 +90,9 @@ export function SubjectCard({ subject }: { subject: SubjectCardData }) {
             <b className="num">{subject.exams}</b> امتحان
           </span>
         )}
-        {subject.resources > 0 && (
+        {(subject.resources ?? 0) > 0 && (
           <span className="sstat">
-            <b className="num">{subject.resources}</b> ملف
+            <b className="num">{subject.resources ?? 0}</b> ملف
           </span>
         )}
         {!subject.chapters && <span className="sstat muted">المحتوى بيتجهّز</span>}

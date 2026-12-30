@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { AuthProvider, isStaff, useAuth } from './lib/session'
 import { ToastProvider, Loading, MaintenanceBar } from './components/ui'
@@ -6,29 +6,53 @@ import { Splash } from './components/Splash'
 import { AppShell } from './components/AppShell'
 import { AdminShell } from './components/AdminShell'
 import { ForgotPage, LoginPage, RegisterPage, SetupPage } from './pages/AuthPages'
-import { DashboardPage } from './pages/Dashboard'
-import { SubjectDetailPage, SubjectsPage } from './pages/Subjects'
-import { SubjectRevisionPage } from './pages/SubjectRevision'
-import { StudyExamPage, StudyPage, StudyReviewPage } from './pages/Study'
-import { WhiteboardPage } from './pages/Whiteboard'
-import { SummariesPage, SubjectSummaryPage } from './pages/Summaries'
-import { RoomPage, RoomsPage } from './pages/Rooms'
-import { AssistantPage } from './pages/Assistant'
-import { ProfilePage, ResourcesPage, SearchPage } from './pages/MiscPages'
-import { NotificationsPage } from './pages/Notifications'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { ExamIntroPage, ExamsPage } from './pages/Exams'
-import { TakeExamPage } from './pages/TakeExam'
-import { AttemptReviewPage } from './pages/AttemptReview'
-import { AnalyticsPage } from './pages/Analytics'
-import { LeaderboardPage } from './pages/Leaderboard'
-import { ChapterPage } from './pages/Chapter'
-import { AdminOverviewPage, AdminSubjectsPage, AdminSubjectWorkspacePage } from './pages/admin/AdminCore'
-import { AdminExamEditorPage, AdminExamsPage, AdminQuestionsPage } from './pages/admin/AdminContent'
-import { AdminAnnouncementsPage, AdminResultDetailPage, AdminResultsPage, AdminUsersPage } from './pages/admin/AdminOps'
-import { AdminAuditPage, AdminSupervisorsPage } from './pages/admin/AdminSecurity'
-import { AdminSupportPage } from './pages/admin/AdminSupport'
-import { HelpPage } from './pages/Help'
+
+/* كل صفحة بتتحمّل أول ما تفتح بس. قبل كده كان كل كود المنصة (كل الصفحات
+   ولوحة الإدارة) بينزل على الموبايل قبل ما الطالب يشوف أي حاجة. */
+const lazyPage = <T extends Record<string, any>>(loader: () => Promise<T>, name: keyof T) =>
+  lazy(() => loader().then((m) => ({ default: m[name] as any })))
+
+const DashboardPage = lazyPage(() => import('./pages/Dashboard'), 'DashboardPage')
+const SubjectsPage = lazyPage(() => import('./pages/Subjects'), 'SubjectsPage')
+const SubjectDetailPage = lazyPage(() => import('./pages/Subjects'), 'SubjectDetailPage')
+const SubjectRevisionPage = lazyPage(() => import('./pages/SubjectRevision'), 'SubjectRevisionPage')
+const StudyPage = lazyPage(() => import('./pages/Study'), 'StudyPage')
+const StudyReviewPage = lazyPage(() => import('./pages/Study'), 'StudyReviewPage')
+const StudyEssaysPage = lazyPage(() => import('./pages/Study'), 'StudyEssaysPage')
+const StudyExamPage = lazyPage(() => import('./pages/Study'), 'StudyExamPage')
+const WhiteboardPage = lazyPage(() => import('./pages/Whiteboard'), 'WhiteboardPage')
+const StudioPage = lazyPage(() => import('./pages/Studio'), 'StudioPage')
+const SummariesPage = lazyPage(() => import('./pages/Summaries'), 'SummariesPage')
+const SubjectSummaryPage = lazyPage(() => import('./pages/Summaries'), 'SubjectSummaryPage')
+const RoomsPage = lazyPage(() => import('./pages/Rooms'), 'RoomsPage')
+const RoomPage = lazyPage(() => import('./pages/Rooms'), 'RoomPage')
+const AssistantPage = lazyPage(() => import('./pages/Assistant'), 'AssistantPage')
+const ProfilePage = lazyPage(() => import('./pages/MiscPages'), 'ProfilePage')
+const ResourcesPage = lazyPage(() => import('./pages/MiscPages'), 'ResourcesPage')
+const SearchPage = lazyPage(() => import('./pages/MiscPages'), 'SearchPage')
+const NotificationsPage = lazyPage(() => import('./pages/Notifications'), 'NotificationsPage')
+const ExamsPage = lazyPage(() => import('./pages/Exams'), 'ExamsPage')
+const ExamIntroPage = lazyPage(() => import('./pages/Exams'), 'ExamIntroPage')
+const TakeExamPage = lazyPage(() => import('./pages/TakeExam'), 'TakeExamPage')
+const AttemptReviewPage = lazyPage(() => import('./pages/AttemptReview'), 'AttemptReviewPage')
+const AnalyticsPage = lazyPage(() => import('./pages/Analytics'), 'AnalyticsPage')
+const LeaderboardPage = lazyPage(() => import('./pages/Leaderboard'), 'LeaderboardPage')
+const ChapterPage = lazyPage(() => import('./pages/Chapter'), 'ChapterPage')
+const AdminOverviewPage = lazyPage(() => import('./pages/admin/AdminCore'), 'AdminOverviewPage')
+const AdminSubjectsPage = lazyPage(() => import('./pages/admin/AdminCore'), 'AdminSubjectsPage')
+const AdminSubjectWorkspacePage = lazyPage(() => import('./pages/admin/AdminCore'), 'AdminSubjectWorkspacePage')
+const AdminQuestionsPage = lazyPage(() => import('./pages/admin/AdminContent'), 'AdminQuestionsPage')
+const AdminExamsPage = lazyPage(() => import('./pages/admin/AdminContent'), 'AdminExamsPage')
+const AdminExamEditorPage = lazyPage(() => import('./pages/admin/AdminContent'), 'AdminExamEditorPage')
+const AdminResultsPage = lazyPage(() => import('./pages/admin/AdminOps'), 'AdminResultsPage')
+const AdminResultDetailPage = lazyPage(() => import('./pages/admin/AdminOps'), 'AdminResultDetailPage')
+const AdminUsersPage = lazyPage(() => import('./pages/admin/AdminOps'), 'AdminUsersPage')
+const AdminAnnouncementsPage = lazyPage(() => import('./pages/admin/AdminOps'), 'AdminAnnouncementsPage')
+const AdminSupervisorsPage = lazyPage(() => import('./pages/admin/AdminSecurity'), 'AdminSupervisorsPage')
+const AdminAuditPage = lazyPage(() => import('./pages/admin/AdminSecurity'), 'AdminAuditPage')
+const AdminSupportPage = lazyPage(() => import('./pages/admin/AdminSupport'), 'AdminSupportPage')
+const HelpPage = lazyPage(() => import('./pages/Help'), 'HelpPage')
 
 function ScrollTop() {
   const location = useLocation()
@@ -132,6 +156,7 @@ function Shell() {
 
   return (
     <ErrorBoundary>
+    <Suspense fallback={<Loading />}>
     <Routes>
       <Route path="/login" element={<LoginRedirect />} />
       <Route path="/register" element={<Navigate to="/dashboard" replace />} />
@@ -143,6 +168,7 @@ function Shell() {
       <Route path="/subjects/:id/revision" element={<Protected><SubjectRevisionPage /></Protected>} />
       <Route path="/subjects/:id/study" element={<Protected><StudyPage /></Protected>} />
       <Route path="/subjects/:id/study/review" element={<Protected><StudyReviewPage /></Protected>} />
+      <Route path="/subjects/:id/study/essays" element={<Protected><StudyEssaysPage /></Protected>} />
       <Route path="/subjects/:id/study/exam/:model" element={<Protected><StudyExamPage /></Protected>} />
       <Route path="/chapters/:id/board" element={<Protected><WhiteboardPage /></Protected>} />
       <Route path="/subjects/:subjectId/chapters/:chapterId" element={<Protected><ChapterPage /></Protected>} />
@@ -152,6 +178,7 @@ function Shell() {
       <Route path="/rooms/:id" element={<Protected><RoomPage /></Protected>} />
       <Route path="/summaries" element={<Protected><SummariesPage /></Protected>} />
       <Route path="/summaries/:id" element={<Protected><SubjectSummaryPage /></Protected>} />
+      <Route path="/studio/:subjectId" element={<Protected><StudioPage /></Protected>} />
       <Route path="/exams" element={<Protected><ExamsPage /></Protected>} />
       <Route path="/exams/:id" element={<Protected><ExamIntroPage /></Protected>} />
       <Route path="/attempts/:id" element={<Protected><TakeExamPage /></Protected>} />
@@ -177,6 +204,7 @@ function Shell() {
       <Route path="/admin/support" element={<AdminOnly><AdminSupportPage /></AdminOnly>} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
+    </Suspense>
     </ErrorBoundary>
   )
 }

@@ -4807,3 +4807,19 @@ html[data-theme='dark'] .point.marked { background: #2b2a17; }
   .subject-snap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
   .subject-snap > .subject-card { flex: none; max-width: none; }
 }
+
+/* ---- زر القائمة الجانبية: شعار المنصة جوه المربع، مع مساحة لمس 44px ---- */
+.topbar .menu-btn,
+.admin-shell .topbar .menu-btn {
+  background: #fff;
+  border-color: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar .menu-btn:hover,
+.admin-shell .topbar .menu-btn:hover { background: #fff; opacity: .92; }
+.menu-mark { width: 26px; height: 26px; display: block; object-fit: contain; }

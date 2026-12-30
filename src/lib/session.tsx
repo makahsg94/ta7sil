@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api, setUnauthorizedHandler } from './api'
+import { offlineContent } from './offline'
 
 export type Role = 'super_admin' | 'content_manager' | 'student'
 export type User = {
@@ -12,6 +13,7 @@ export type User = {
   hideFromLeaderboard?: boolean
   permissions?: string[]
   photo?: string | null
+  attempts_unlimited?: number
 }
 
 type AuthValue = {
@@ -33,20 +35,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [needsSetup, setNeedsSetup] = useState(false)
 
   const refresh = useCallback(async () => {
-    try {
-      const status = await api.get<{ needsSetup: boolean }>('/setup/status')
-      setNeedsSetup(status.needsSetup)
-      if (status.needsSetup) {
-        setUser(null)
-        return
-      }
-      const me = await api.get<{ user: User }>('/auth/me')
-      setUser(me.user)
-    } catch {
-      setUser(null)
-    } finally {
-      setLoading(false)
+    /* النداءين مابيعتمدوش على بعض، فبيمشوا مع بعض: أول رسم بيستنى رحلة واحدة مش اتنين */
+    const [status, me] = await Promise.allSettled([
+      api.get<{ needsSetup: boolean }>('/setup/status'),
+      api.get<{ user: User }>('/auth/me'),
+    ])
+    const needs = status.status === 'fulfilled' && status.value.needsSetup
+    let current = me.status === 'fulfilled' ? me.value.user : null
+    /* مفيش نت؟ بنكمّل بآخر مستخدم محفوظ على الجهاز بدل ما نطرده لشاشة الدخول */
+    if (!current && !needs) {
+      const cached = await offlineContent.get<{ user: User }>('/auth/me')
+      current = cached?.data?.user || null
     }
+    setNeedsSetup(needs)
+    setUser(needs ? null : current)
+    setLoading(false)
   }, [])
 
   useEffect(() => {

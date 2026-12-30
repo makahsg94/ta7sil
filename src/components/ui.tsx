@@ -27,6 +27,7 @@ const PATHS: Record<string, string> = {
   play: 'M8 5l11 7-11 7z',
   download: 'M12 4v10M8 11l4 4 4-4M5 20h14',
   flag: 'M5 21V4h9l-1 3h6l-1.5 4L18 15h-6l-1-3H5',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
   bookmark: 'M7 4h10a1 1 0 0 1 1 1v16l-6-4-6 4V5a1 1 0 0 1 1-1z',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   inbox: 'M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M4 13h4l1.5 3h5L16 13h4M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',

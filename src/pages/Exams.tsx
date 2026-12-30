@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, qs } from '../lib/api'
-import { HeroCard, HeroStats, Ring } from '../components/ProHero'
+import { offlineContent, offlineAttempts, isOnline } from '../lib/offline'
 import { useAuth } from '../lib/session'
 import { EXAM_MODES, formatDateTime, formatPercent, minutesLabel, STATUS_LABELS } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, SectionHead, useToast } from '../components/ui'
@@ -55,7 +55,15 @@ export function ExamsPage() {
       {!exams && !error && <Loading />}
       {exams && !exams.length && (
         <div className="panel">
-          <EmptyState title="لا توجد امتحانات منشورة" text="الامتحانات تُبنى من بنك الأسئلة وتُنشر من لوحة الإدارة." icon="exam" />
+          {subject ? (
+            <EmptyState
+              title="مفيش امتحانات للمادة دي لسه"
+              text="الامتحانات بتتضاف من لوحة الإدارة، وأول ما تنشر بتظهر هنا للطلبة."
+              icon="exam"
+            />
+          ) : (
+            <EmptyState title="لا توجد امتحانات منشورة" text="الامتحانات تُبنى من بنك الأسئلة وتُنشر من لوحة الإدارة." icon="exam" />
+          )}
         </div>
       )}
 
@@ -200,6 +208,7 @@ type ExamDetail = {
   history: { id: string; status: string; score: number; max_score: number; percent: number; passed: number; started_at: string; submitted_at?: string }[]
   openAttemptId: string | null
   typeCounts?: Record<string, number>
+  bankCounts?: Record<string, number>
 }
 
 export function ExamIntroPage() {
@@ -210,31 +219,65 @@ export function ExamIntroPage() {
   const [data, setData] = useState<ExamDetail | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [examType, setExamType] = useState<'mix' | 'mcq' | 'true_false' | 'short_answer'>('mix')
+  /* عدد الأسئلة اللي الطالب عايزه من كل نوع — بيبدأ بالمتاح كله (يعني «كل الأنواع») */
+  const [counts, setCounts] = useState<Record<string, number> | null>(null)
 
   useEffect(() => {
     if (!id) return
     api
       .get<ExamDetail>(`/exams/${id}`)
-      .then(setData)
+      .then((res) => {
+        setData(res)
+        const avail = res.typeCounts || {}
+        setCounts({ mcq: avail.mcq || 0, true_false: avail.true_false || 0, short_answer: avail.short_answer || 0 })
+      })
       .catch((e) => setError(e.message))
+    /* بنحفظ نسخة من الأسئلة عشان الطالب يقدر يبدأ أوفلاين لو حب */
+    api.get(`/exams/${id}/questions`).catch(() => null)
   }, [id])
 
   if (error) return <div className="error-text">{error}</div>
   if (!data) return <Loading />
 
   const usedAttempts = data.history.filter((row) => row.status !== 'in_progress').length
-  const attemptsLeft = data.exam.max_attempts ? Math.max(0, data.exam.max_attempts - usedAttempts) : null
+  /* الفريق مش محدود بمحاولات، فمفيش عدّاد ولا قفل للزرار */
+  const staff = user?.role === 'super_admin' || user?.role === 'content_manager' || !!user?.attempts_unlimited
+  const attemptsLeft = data.exam.max_attempts && !staff ? Math.max(0, data.exam.max_attempts - usedAttempts) : null
 
   const start = async () => {
     setBusy(true)
     try {
-      const res = await api.post<{ attemptId: string }>(
-        `/exams/${id}/attempts`,
-        examType === 'mix' ? {} : { types: [examType] },
-      )
+      const picked = Object.entries(counts || {}).filter(([, n]) => n > 0)
+      if (!picked.length) {
+        push('اختار سؤال واحد على الأقل قبل ما تبدأ.', 'error')
+        return
+      }
+      const res = await api.post<{ attemptId: string }>(`/exams/${id}/attempts`, {
+        types: picked.map(([k]) => k),
+        counts: Object.fromEntries(picked),
+      })
       navigate(`/attempts/${res.attemptId}`)
     } catch (e: any) {
+      /* مفيش نت؟ بنبدأ محاولة على الجهاز من نسخة الأسئلة المحفوظة،
+         وبترفع نفسها للسيرفر أول ما النت يرجع. الدرجة مش بتتحسب هنا. */
+      if (!isOnline() || e?.offline) {
+        const cached = await offlineContent.get<{ exam: any; questions: any[] }>(`/exams/${id}/questions`)
+        if (!cached) {
+          push('الامتحان ده مش محفوظ على الجهاز — افتحه مرة وأنت متصل الأول.', 'error')
+          return
+        }
+        const localId = 'local-' + (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()))
+        await offlineAttempts.save({
+          id: localId,
+          examId: String(id),
+          examTitle: data.exam.title,
+          startedAt: new Date().toISOString(),
+          answers: {},
+          state: 'draft',
+        })
+        navigate(`/attempts/${localId}`)
+        return
+      }
       push(e.message, 'error')
     } finally {
       setBusy(false)
@@ -253,80 +296,143 @@ export function ExamIntroPage() {
         }
       />
 
-      <HeroCard
-        eyebrow={EXAM_MODES[data.exam.mode] || 'امتحان'}
-        title={data.exam.title}
-        sub={data.exam.description || `${data.exam.subject_name}${data.exam.chapter_title ? ' · ' + data.exam.chapter_title : ''}`}
-        chips={[
-          `${data.exam.question_count} سؤال`,
-          minutesLabel(data.exam.duration_minutes),
-          `درجة النجاح ${data.exam.pass_score}٪`,
-          attemptsLeft === null ? 'محاولات غير محدودة' : attemptsLeft > 0 ? `باقي ${attemptsLeft} محاولة` : 'استهلكت المحاولات',
-        ]}
-        right={
-          <Ring
-            percent={data.history.filter((h) => h.status !== 'in_progress').reduce((best, h) => Math.max(best, h.percent || 0), 0)}
-            caption="أفضل نتيجة"
-          />
-        }
-        actions={
-          data.openAttemptId ? (
-            <Link className="btn" to={`/attempts/${data.openAttemptId}`}>
-              <Icon name="play" />
-              استكمال المحاولة
-            </Link>
-          ) : attemptsLeft !== null && attemptsLeft <= 0 ? (
-            <button className="btn" disabled>
-              استهلكت المحاولات المسموح بها
-            </button>
-          ) : (
-            <button className="btn" onClick={start} disabled={busy || data.exam.question_count === 0}>
-              {busy ? 'جارٍ التحضير…' : 'ابدأ الامتحان'}
-            </button>
-          )
-        }
-        footer={
-          <HeroStats
-            items={[
-              { label: 'أسئلة', value: String(data.exam.question_count) },
-              { label: 'المدة', value: minutesLabel(data.exam.duration_minutes) },
-              { label: 'درجة النجاح', value: `${data.exam.pass_score}%` },
-              { label: 'محاولاتك', value: String(usedAttempts) },
-            ]}
-          />
-        }
-      />
+      {/* العنوان فوق في PageHead، فالكارت القديم كان بيكرر نفس العنوان.
+          الأرقام والإجراءات بس هما اللي بيتعرضوا هنا. */}
+      {(() => {
+        const best = data.history.filter((h) => h.status !== 'in_progress').reduce((top, h) => Math.max(top, h.percent || 0), 0)
+        return (
+          <section className="v2-card v2-exam-head">
+            <div className="v2-exam-stats">
+              <span>
+                <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{data.exam.question_count}</b> سؤال
+              </span>
+              <span>
+                <b>{minutesLabel(data.exam.duration_minutes)}</b>
+              </span>
+              <span>
+                <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{data.exam.pass_score}%</b> للنجاح
+              </span>
+              <span>
+                <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{usedAttempts}</b> محاولاتك
+              </span>
+              {best > 0 && (
+                <span>
+                  <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{best}%</b> أفضل نتيجة
+                </span>
+              )}
+            </div>
+            {data.exam.description && <p className="v2-exam-note">{data.exam.description}</p>}
+            <div className="v2-exam-actions">
+              {data.openAttemptId ? (
+                <Link className="btn" to={`/attempts/${data.openAttemptId}`}>
+                  <Icon name="play" />
+                  استكمال المحاولة
+                </Link>
+              ) : attemptsLeft !== null && attemptsLeft <= 0 ? (
+                <button className="btn" disabled>
+                  استهلكت المحاولات المسموح بها
+                </button>
+              ) : (
+                <button className="btn" onClick={start} disabled={busy || data.exam.question_count === 0}>
+                  {busy ? 'جارٍ التحضير…' : 'ابدأ الامتحان'}
+                </button>
+              )}
+              <span className="v2-exam-hint">
+                {staff ? 'محاولات غير محدودة لحسابك' : attemptsLeft === null ? 'محاولات غير محدودة' : attemptsLeft > 0 ? `باقي ${attemptsLeft} ${attemptsLeft >= 3 && attemptsLeft <= 10 ? 'محاولات' : 'محاولة'}` : 'استهلكت المحاولات'}
+              </span>
+            </div>
+          </section>
+        )
+      })()}
 
       {(() => {
-        const counts = data.typeCounts || {}
-        const opts = [
-          { key: 'mix' as const, label: 'ميكس', hint: 'كل الأنواع', n: Object.values(counts).reduce((a, b) => a + b, 0) },
-          { key: 'mcq' as const, label: 'اختياري', hint: 'اختر إجابة', n: counts.mcq || 0 },
-          { key: 'true_false' as const, label: 'صح وغلط', hint: 'حكم', n: counts.true_false || 0 },
-          { key: 'short_answer' as const, label: 'مقالي', hint: 'إجابة مكتوبة', n: counts.short_answer || 0 },
+        const avail = data.typeCounts || {}
+        const bank = data.bankCounts || {}
+        /* المقالي سقفه بنك المادة، مش الامتحان: الزيادة بتتجيب من البنك */
+        const essayMax = Math.max(avail.short_answer || 0, bank.short_answer || 0)
+        const parts = [
+          { key: 'mcq', label: 'اختياري', n: avail.mcq || 0, max: avail.mcq || 0 },
+          { key: 'true_false', label: 'صح وغلط', n: avail.true_false || 0, max: avail.true_false || 0 },
+          { key: 'short_answer', label: 'مقالي', n: essayMax, max: essayMax, inExam: avail.short_answer || 0 },
         ].filter((o) => o.n > 0)
-        if (opts.length < 2) return null
-        const chosen = opts.find((o) => o.key === examType) || opts[0]
+        if (!parts.length || !counts) return null
+        const total = parts.reduce((sum, o) => sum + (counts[o.key] || 0), 0)
+        const allFull = parts.every((o) => (counts[o.key] || 0) === o.n)
+        const step = (key: string, delta: number, max: number) =>
+          setCounts((prev) => {
+            const now = (prev?.[key] || 0) + delta
+            return { ...(prev || {}), [key]: Math.max(0, Math.min(max, now)) }
+          })
         return (
-          <div className="panel" style={{ marginBottom: 14 }}>
-            <div className="row" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
-              <div className="eyebrow">نوع الأسئلة</div>
-              <span className="tiny muted num">{chosen.n} سؤال في المحاولة</span>
+          <div className="v2-card v2-type-card">
+            <div className="v2-type-head">
+              <span className="eyebrow">نوع الأسئلة</span>
+              <span className="tiny muted">
+                المحاولة فيها <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{total}</b>{' '}
+                {total === 1 ? 'سؤال واحد' : total >= 3 && total <= 10 ? 'أسئلة' : 'سؤال'}
+              </span>
             </div>
-            <div className="type-picker">
-              {opts.map((o) => (
-                <button
-                  key={o.key}
-                  type="button"
-                  className={o.key === chosen.key ? 'type-opt type-opt-on' : 'type-opt'}
-                  onClick={() => setExamType(o.key)}
-                >
-                  <b>{o.label}</b>
-                  <span className="num">{o.n}</span>
-                </button>
+
+            <button
+              type="button"
+              className={allFull ? 'v2-type-mix on' : 'v2-type-mix'}
+              onClick={() => setCounts(Object.fromEntries(parts.map((o) => [o.key, o.n])))}
+            >
+              <b>امتحن كل الأنواع</b>
+              <span className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{parts.reduce((a, o) => a + o.n, 0)}</span>
+            </button>
+
+            <div className="v2-type-rows">
+              {parts.map((o) => (
+                <div className={counts[o.key] > 0 ? 'v2-type-row on' : 'v2-type-row'} key={o.key}>
+                  <span className="v2-type-name">
+                    <b>{o.label}</b>
+                    <span className="tiny muted">
+                      متاح <span className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{o.n}</span>
+                    </span>
+                  </span>
+                  <span className="v2-type-step">
+                    <button
+                      type="button"
+                      aria-label={`أقل ${o.label}`}
+                      onClick={() => step(o.key, -1, o.n)}
+                      disabled={(counts[o.key] || 0) <= 0}
+                    >
+                      −
+                    </button>
+                    <b className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{counts[o.key] || 0}</b>
+                    <button
+                      type="button"
+                      aria-label={`أكتر ${o.label}`}
+                      onClick={() => step(o.key, 1, o.n)}
+                      disabled={(counts[o.key] || 0) >= o.n}
+                    >
+                      +
+                    </button>
+                  </span>
+                </div>
               ))}
             </div>
-            {data.exam.mode === 'exam' && chosen.key !== 'mix' && (
+
+            {(() => {
+              const essay = parts.find((o) => o.key === 'short_answer')
+              const chosen = counts.short_answer || 0
+              if (!essay || !essay.inExam || chosen <= essay.inExam) return null
+              return (
+                <p className="panel-note" style={{ marginTop: 8 }}>
+                  الامتحان فيه {essay.inExam} سؤال مقالي، وفيه {essay.n - essay.inExam} كمان في بنك أسئلة المادة —
+                  المحاولة هتضم {chosen} مقالي، والزيادة من البنك.
+                </p>
+              )
+            })()}
+            <p className="v2-type-note">
+              {total === 0
+                ? 'اختار عدد الأسئلة اللي عايزها من كل نوع — لازم سؤال واحد على الأقل.'
+                : allFull
+                  ? 'المحاولة بتضم الأنواع كلها مع بعض.'
+                  : 'المحاولة هتضم الأنواع اللي عددها أكتر من صفر بس.'}
+            </p>
+            {data.exam.mode === 'exam' && (
               <p className="panel-note" style={{ marginTop: 8 }}>المدة هتفضل زي ما هي ({minutesLabel(data.exam.duration_minutes)}) مهما كان عدد الأسئلة.</p>
             )}
           </div>

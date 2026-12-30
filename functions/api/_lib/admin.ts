@@ -57,7 +57,7 @@ export function handleAdminRoutes(add: Add) {
     const q = (ctx.query.get('q') || '').trim()
     const role = ctx.query.get('role') || ''
     const params: any[] = []
-    let sql = `SELECT id, name, username, role, status, phone, student_code, created_at, last_login_at, leaderboard_reset_at, hide_from_leaderboard, bonus_points,
+    let sql = `SELECT id, name, username, role, status, phone, student_code, created_at, last_login_at, leaderboard_reset_at, hide_from_leaderboard, bonus_points, attempts_unlimited,
                       (SELECT ph.updated_at FROM user_photos ph WHERE ph.user_id = users.id) AS photo_updated_at
                  FROM users WHERE 1=1`
     if (role) {
@@ -124,9 +124,13 @@ export function handleAdminRoutes(add: Add) {
     }
     const hidden = body.hideFromLeaderboard === undefined ? !!user.hide_from_leaderboard : bool(body.hideFromLeaderboard)
     const bonus = body.bonusPoints === undefined ? Number(user.bonus_points || 0) : int(body.bonusPoints, 'نقاط البونص', { min: 0, max: 100000 })
-    await ctx.env.DB.prepare('UPDATE users SET name = ?, username = ?, role = ?, status = ?, hide_from_leaderboard = ?, bonus_points = ?, updated_at = ? WHERE id = ?')
-      .bind(name, username, role, status, hidden ? 1 : 0, bonus, nowIso(), user.id)
+    const unlimited = body.attemptsUnlimited === undefined ? Number(user.attempts_unlimited || 0) : (bool(body.attemptsUnlimited) ? 1 : 0)
+    await ctx.env.DB.prepare('UPDATE users SET name = ?, username = ?, role = ?, status = ?, hide_from_leaderboard = ?, bonus_points = ?, attempts_unlimited = ?, updated_at = ? WHERE id = ?')
+      .bind(name, username, role, status, hidden ? 1 : 0, bonus, unlimited, nowIso(), user.id)
       .run()
+    if (body.attemptsUnlimited !== undefined && Number(user.attempts_unlimited || 0) !== unlimited) {
+      await audit(ctx.env, admin.id, 'attempts_unlimited', `${unlimited ? 'فتح' : 'قفل'} عدد المحاولات: ${username}`)
+    }
     if (body.bonusPoints !== undefined && Number(user.bonus_points || 0) !== bonus) {
       await audit(ctx.env, admin.id, 'bonus_points', `تعديل نقاط بونص: ${username} من ${Number(user.bonus_points || 0)} إلى ${bonus}`)
     }

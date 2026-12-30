@@ -151,9 +151,9 @@ try {
   await visit(`/subjects/${law.id}`, ['قانون'], student)
   await visit(`/exams/${exam.id}`, ['امتحان'], student)
   await visit(`/subjects/${law.id}/revision`, ['السبورة بالصوت', 'بنك الأسئلة'], student)
-  await visit(`/subjects/${chapter.subject_id}/chapters/${chapter.id}`, ['مساعد المحاضرة', 'نقاط المحاضرة'], student)
+  await visit(`/subjects/${chapter.subject_id}/chapters/${chapter.id}`, ['محتويات الفصل', 'الأقسام المكتملة'], student)
   await visit('/exams', ['قيد الإعداد', 'امتحان'], student)
-  await visit('/summaries', ['راجع'], student)
+  await visit('/summaries', ['الملخصات'], student)
   await visit('/admin', ['الإدارة'], admin)
 
   const failed = results.filter((r) => !r.ok || r.errors.length)

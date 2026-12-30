@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efec">
+<title>استهلاك منصتك — النهارده والأسبوع والشهر</title>
+<style>
+  :root{
+    --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink2:#585254; --ink3:#8b8486;
+    --hair:#eae9ea; --teal:#2f7f6f; --teal-soft:#e8f1ee; --amber:#8a6a3a; --amber-soft:#f7efe2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--sand); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    font-size:15px; line-height:1.7;
+  }
+  main{max-width:760px; margin:0 auto; padding:20px 14px 56px}
+  .hero{padding:10px 4px 18px}
+  .kicker{margin:0 0 6px; font-size:12px; letter-spacing:.12em; color:var(--ink3)}
+  h1{margin:0; font-size:29px; line-height:1.25; font-weight:700; letter-spacing:-.01em}
+  .lede{margin:10px 0 0; color:var(--ink2); font-size:14.5px}
+  .verdict{
+    margin:16px 0 0; padding:14px 16px; border-radius:14px;
+    background:var(--teal-soft); color:#1f5a4e; font-weight:600; font-size:14.5px;
+  }
+  .stamp{margin:12px 0 0; font-size:12.5px; color:var(--ink3)}
+  .card{
+    background:var(--page); border:1px solid var(--hair); border-radius:18px;
+    padding:18px 16px; margin:14px 0;
+  }
+  .card h2{margin:0; font-size:18px; font-weight:700}
+  .card .sub{margin:6px 0 0; font-size:13px; color:var(--ink2)}
+  .rows{margin:14px 0 0}
+  .row{display:block; padding:12px 0; border-top:1px solid var(--hair)}
+  .row:first-child{border-top:0; padding-top:0}
+  .rowhead{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+  .name{font-weight:600; font-size:14.5px}
+  .name a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--hair)}
+  .name .tag{font-weight:400; font-size:12px; color:var(--ink3); margin-inline-start:6px}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+  .stat{background:#faf9f9; border-radius:10px; padding:8px 6px; text-align:center}
+  .stat .lbl{display:block; font-size:11.5px; color:var(--ink3)}
+  .stat .val{display:block; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums}
+  .total{border-top:1px solid var(--hair); margin-top:4px; padding-top:12px}
+  .total .stat{background:var(--teal-soft)}
+  .total .stat .val{color:#1f5a4e}
+  .bar{margin:14px 0 0; height:10px; border-radius:99px; background:#efedec; overflow:hidden}
+  .bar span{display:block; height:100%; background:var(--teal); border-radius:99px}
+  .barnote{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; font-size:12px; color:var(--ink2); margin-top:6px}
+  .panel{
+    margin:14px 0 0; padding:14px 15px; border-radius:14px; font-size:14px;
+    background:var(--amber-soft); color:#6b5228; border:1px solid #efe2cc;
+  }
+  .panel strong{color:#5a441f}
+  .note{margin:14px 0 0; font-size:13px; color:var(--ink2)}
+  .note b{color:var(--ink)}
+  .metrics{margin:14px 0 0}
+  .metric{padding:12px 0; border-top:1px solid var(--hair)}
+  .metric:first-child{border-top:0; padding-top:0}
+  .metric .top{display:flex; justify-content:space-between; align-items:baseline; gap:4px 10px; flex-wrap:wrap}
+  .metric .k{font-weight:600; font-size:14px}
+  .metric .v{font-variant-numeric:tabular-nums; font-weight:700; font-size:14px}
+  .metric .v small{font-weight:400; color:var(--ink2); font-size:12.5px}
+  .metric .pct{font-size:12.5px; color:var(--teal); font-weight:600; margin-top:2px}
+  @media (max-width:359px){
+    .metric .v{font-size:13px}
+    .stat .val{font-size:15px}
+    h1{font-size:26px}
+  }
+  footer{margin:22px 4px 0; font-size:12.5px; color:var(--ink3); line-height:1.8}
+  footer b{color:var(--ink2); font-weight:600}
+  @media (min-width:720px){
+    main{padding:34px 24px 70px}
+    h1{font-size:36px}
+    .lede{font-size:15.5px}
+    .card{padding:24px 24px}
+    .stat .val{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="kicker">لوحة استهلاك</p>
+    <h1>استهلاك منصتك</h1>
+    <p class="lede">الأرقام هنا مقروءة من حساب Cloudflare بتاعك ومن قاعدة Turso مباشرة، مش تقديرات. أي رقم مش موجود مكتوب إنه مش متاح في مكانه، مش مخترع.</p>
+    <p class="verdict">الاستهلاك كله لسه بعيد عن أي حد: البيلدز 46% من حد الشهر، والتخزين والقراءة والكتابة أقل من 1%.</p>
+    <p class="stamp">آخر تحديث: الثلاثاء 29 ديسمبر 2026، 7:11 صباحًا بتوقيت القاهرة · الصفحة ثابتة، الأرقام بتتحدث لما تتنشر من جديد</p>
+  </header>
+
+  <section class="card">
+    <h2>البيلدز — Cloudflare Pages</h2>
+    <p class="sub">عدد مرات النشر (deployments) لكل مشروع، محسوبة بتوقيت القاهرة.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="rowhead"><span class="name"><a href="https://ta7sil.pages.dev">ta7sil</a><span class="tag">الإنتاج</span></span></div>
+        <div class="stats">
+          <div class="stat"><span class="lbl">النهارده</span><span class="val">55</span></div>
+          <div class="stat"><span class="lbl">آخر 7 أيام</span><span class="val">150</span></div>
+          <div class="stat"><span class="lbl">الشهر</span><span class="val">150</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="rowhead"><span class="name"><a href="https://ta7sil-v2.pages.dev">ta7sil-v2</a><span class="tag">التجربة</span></span></div>
+        <div class="stats">
+          <div class="stat"><span class="lbl">النهارده</span><span class="val">54</span></div>
+          <div class="stat"><span class="lbl">آخر 7 أيام</span><span class="val">54</span></div>
+          <div class="stat"><span class="lbl">الشهر</span><span class="val">54</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="rowhead"><span class="name"><a href="https://ta7sil-bank.pages.dev">ta7sil-bank</a><span class="tag">بنك الأسئلة</span></span></div>
+        <div class="stats">
+          <div class="stat"><span class="lbl">النهارده</span><span class="val">0</span></div>
+          <div class="stat"><span class="lbl">آخر 7 أيام</span><span class="val">9</span></div>
+          <div class="stat"><span class="lbl">الشهر</span><span class="val">9</span></div>
+        </div>
+      </div>
+      <div class="row total">
+        <div class="rowhead"><span class="name">التلاتة مع بعض</span></div>
+        <div class="stats">
+          <div class="stat"><span class="lbl">النهارده</span><span class="val">109</span></div>
+          <div class="stat"><span class="lbl">آخر 7 أيام</span><span class="val">213</span></div>
+          <div class="stat"><span class="lbl">الشهر</span><span class="val">213</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bar"><span style="width:46%"></span></div>
+    <div class="barnote"><span>الحساب كله: 229 من 500 بيلد في الشهر</span><span>46% · باقي 271</span></div>
+    <p class="note">حد الخطة المجانية 500 بيلد في الشهر للحساب كله، مش لكل مشروع. الحساب فيه 10 مشاريع Pages، والمشاريع التانية خدت 16 بيلد الشهر ده.</p>
+  </section>
+
+  <section class="card">
+    <h2>الطلبات والباندويث</h2>
+    <div class="panel">
+      <strong>مش متاح.</strong> Cloudflare مش بتطلع أرقام طلبات أو باندويث لكل مشروع على pages.dev. تبويب Metrics في التلات مشاريع بيرجع «No data»، وWeb Analytics مقفول في كل واحد فيهم.
+      اللي Cloudflare بتقوله في الدوكس بتاعتها إن طلبات الملفات الثابتة مجانية وغير محدودة على الخطة المجانية والمدفوعة، يعني مش بتتحسب في الاستهلاك أصلًا.
+    </div>
+    <p class="note">لو عايز أرقام زيارات حقيقية: تفعيل Web Analytics مجاني، وهتبدأ تجمع من وقت التفعيل — مش بأثر رجعي، يعني مش هيطلع لك أرقام النهارده والأسبوع اللي فاتوا.</p>
+  </section>
+
+  <section class="card">
+    <h2>طلبات Pages Functions (الـAPI)</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="stats">
+          <div class="stat"><span class="lbl">النهارده</span><span class="val">10,506</span></div>
+          <div class="stat"><span class="lbl">آخر 7 أيام</span><span class="val">21,067</span></div>
+          <div class="stat"><span class="lbl">الشهر</span><span class="val">26,870</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>دي أرقام الحساب كله، مش التلات مشاريع.</b> المشاريع التلاتة نفسها مفيهاش Functions — تبويب Metrics فيهم بيرجع صفر — فالأرقام دي جاية من مشاريع تانية على نفس الحساب. حد Workers المجاني 100,000 طلب في اليوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>قاعدة البيانات — Turso</h2>
+    <p class="sub">قاعدة ta7sil، خطة Turso المجانية.</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="top"><span class="k">التخزين المستخدم</span><span class="v">2.38 ميجابايت <small>من 5 جيجا</small></span></div>
+        <div class="pct">0.05% من الحد</div>
+      </div>
+      <div class="metric">
+        <div class="top"><span class="k">صفوف مقروءة (الشهر)</span><span class="v">1,020,009 <small>من 500 مليون</small></span></div>
+        <div class="pct">0.2% من الحد</div>
+      </div>
+      <div class="metric">
+        <div class="top"><span class="k">صفوف مكتوبة (الشهر)</span><span class="v">36,502 <small>من 10 مليون</small></span></div>
+        <div class="pct">0.4% من الحد</div>
+      </div>
+    </div>
+    <div class="panel">
+      <strong>أرقام Turso من بداية الشهر لحد دلوقتي، ومفيش تفصيل يومي.</strong> الـAPI بتاع Turso بيرجع إجمالي الفترة بس؛ لما طلبتها بفترة زمنية محددة رجّعت نفس الإجمالي، فمفيش رقم للنهارده ولا للأسبوع.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ميزانية Instinct اليومية</h2>
+    <div class="bar"><span style="width:99.7%"></span></div>
+    <div class="barnote"><span>باقي 99.7% من ميزانية اليوم</span><span>مستخدم 0.3%</span></div>
+    <p class="note">نافذة اليوم باقي فيها 16 ساعة و54 دقيقة، والرقم من 07:05 النهارده. دي ميزانية المساعد نفسه (Instinct)، منفصلة تمامًا عن الاستضافة وقاعدة البيانات.</p>
+  </section>
+
+  <footer>
+    <b>المصادر:</b> Cloudflare API (deployments لكل مشروع + Pages Functions analytics)، ودوكس Cloudflare لحدود خطة Pages، وTurso Platform API، وتقرير ميزانية Instinct.
+    <br>
+    <b>الصفحة ثابتة:</b> الأرقام دي مش لايف، وبتتحدث لما الصفحة تتنشر من جديد.
+  </footer>
+</main>
+</body>
+</html>

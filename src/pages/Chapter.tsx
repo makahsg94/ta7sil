@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { offlineContent } from '../lib/offline'
 import { api } from '../lib/api'
 import { EXAM_MODES, RESOURCE_KINDS, minutesLabel } from '../lib/format'
 import { Badge, EmptyState, Icon, Loading, PageHead, Progress, useToast } from '../components/ui'
+import { SubjectNav, subjectNavItems } from '../components/SubjectNav'
 import { openResource } from './Subjects'
 import { FloatingList } from '../components/FloatingList'
-import { LectureAssistant } from '../components/LectureAssistant'
+import { FloatingAssistant } from '../components/FloatingAssistant'
 import { AnnotatedProse } from '../components/AnnotatedProse'
 import { decorateSayable, speakEnglish } from '../lib/say'
 import { clearLecture, downloadLecture, isSaved, readChapterPayload, useOnline } from '../lib/offline'
@@ -366,6 +368,16 @@ export function ChapterPage() {
         <span className="small muted">الفصول</span>
       </div>
 
+      <SubjectNav
+        items={subjectNavItems({
+          subjectId: subjectId || data.subject.id,
+          chapters: 0,
+          resources: 0,
+          exams: (data.exams || []).length,
+          active: 'chapters',
+        }).map((item) => ({ ...item, count: undefined }))}
+      />
+
       {offlineCopy && (
         <div className="offline-note">
           بتقرا النسخة المحفوظة على الجهاز — آخر تحديث للمحتوى وقت التنزيل. الأسئلة والامتحانات محتاجة إنترنت.
@@ -383,6 +395,11 @@ export function ChapterPage() {
                 السبورة
               </Link>
             )}
+            <span className="offline-chip" title="الصفحة دي محفوظة على الجهاز وتفتح بدون نت">محفوظ على الجهاز</span>
+            <Link className="btn btn-quiet" to={`/studio/${subjectId || data.subject.id}?chapter=${data.chapter.id}`}>
+              <Icon name="file" />
+              ملف المحاضرة
+            </Link>
             {chapterId && (
               <button
                 type="button"
@@ -666,7 +683,24 @@ export function ChapterPage() {
         </aside>
       </div>
 
-      <LectureAssistant chapterId={data.chapter.id} content={data.chapter.content || ''} />
+      {sections.length > 0 && (
+        <div className="chapter-foot">
+          <div className="cf-row">
+            <span className="cf-title">{data.chapter.title}</span>
+            <span className="cf-meta num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+              {done.filter((key) => sections.some((section) => section.key === key)).length} / {sections.length}
+            </span>
+          </div>
+          <div className="cf-bar" aria-hidden="true">
+            <i style={{ width: `${percent}%` }} />
+          </div>
+          <div className="cf-note">
+            {percent >= 100 ? 'خلصت أقسام المحاضرة كلها.' : `فاضل ${sections.length - done.filter((key) => sections.some((section) => section.key === key)).length} أقسام على ما تخلص المحاضرة.`}
+          </div>
+        </div>
+      )}
+
+      <FloatingAssistant chapterId={data.chapter.id} content={data.chapter.content || ''} />
 
       {term && (
         <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && setTerm(null)}>

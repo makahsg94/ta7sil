@@ -1,0 +1,980 @@
+{
+ "at": "2026-12-29T20:24:05.167Z",
+ "law_questions": [
+  {
+   "id": "law-e-01",
+   "type": "short_answer"
+  },
+  {
+   "id": "law-e-02",
+   "type": "short_answer"
+  },
+  {
+   "id": "law-e-03",
+   "type": "short_answer"
+  },
+  {
+   "id": "law-e-04",
+   "type": "short_answer"
+  },
+  {
+   "id": "law-m-01",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-02",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-03",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-04",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-05",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-06",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-07",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-08",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-09",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-10",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-11",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-12",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-13",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-14",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-15",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-16",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-17",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-18",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-19",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-20",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-21",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-22",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-23",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-24",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-25",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-26",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-27",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-28",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-29",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-30",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-31",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-32",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-33",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-35",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-36",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-37",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-38",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-39",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-40",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-41",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-42",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-43",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-44",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-45",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-46",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-47",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-48",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-49",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-50",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-51",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-52",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-53",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-54",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-55",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-56",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-57",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-58",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-59",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-60",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-61",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-62",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-63",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-64",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-65",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-66",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-67",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-68",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-69",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-70",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-71",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-72",
+   "type": "mcq"
+  },
+  {
+   "id": "law-m-73",
+   "type": "mcq"
+  },
+  {
+   "id": "part1-01",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-02",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-03",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-04",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-05",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-06",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-07",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-08",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-09",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-10",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-11",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-12",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-13",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-14",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-15",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-16",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-17",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-18",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-19",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-20",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-21",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-22",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-23",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-24",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-25",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-26",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-27",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-28",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-29",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-30",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-31",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-32",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-33",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-34",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-35",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-36",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-37",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-38",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-39",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-40",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-41",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-42",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-43",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-44",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-45",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-46",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-47",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-48",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-49",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-50",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-51",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-52",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-53",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-54",
+   "type": "true_false"
+  },
+  {
+   "id": "part1-55",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-01",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-03",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-04",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-05",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-06",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-07",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-08",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-09",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-10",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-11",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-12",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-13",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-14",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-15",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-16",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-17",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-18",
+   "type": "true_false"
+  },
+  {
+   "id": "part2-19",
+   "type": "true_false"
+  },
+  {
+   "id": "q-00-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-00-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-00-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-00-4",
+   "type": "true_false"
+  },
+  {
+   "id": "q-00-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-00-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-5",
+   "type": "true_false"
+  },
+  {
+   "id": "q-01-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-01-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-03-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-04-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-05-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-06-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-08-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-09-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-10-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-11-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-12-8",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-1",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-2",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-3",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-4",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-5",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-6",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-7",
+   "type": "mcq"
+  },
+  {
+   "id": "q-13-8",
+   "type": "mcq"
+  }
+ ],
+ "law_options": 714,
+ "questions_total": 675,
+ "options_total": 2147
+}

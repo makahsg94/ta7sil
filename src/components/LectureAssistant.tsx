@@ -62,8 +62,8 @@ export function LectureAssistant({ chapterId, content }: { chapterId: string; co
       <div className="assistant-grid">
         <div className="assistant-card">
           <div className="assistant-card-head">
-            <span>نقاط المحاضرة</span>
-            <span className="small muted">{points.length} نقطة</span>
+            <span>أهم نقاط المحاضرة</span>
+            <span className="small muted">{points.length}</span>
           </div>
           <ul className="assistant-points">
             {points.map((p) => (
@@ -93,7 +93,7 @@ export function LectureAssistant({ chapterId, content }: { chapterId: string; co
           </div>
           <div className="assistant-thread">
             {!answer && !error && !busy && (
-              <p className="small muted">مثال: «إيه الفرق بين البيانات والمعلومات؟» — المساعد بيجاوب من نص المحاضرة، ولو الحتة مش موجودة بيقول كده.</p>
+              <p className="small muted">مثال: إيه الفرق بين البيانات والمعلومات؟</p>
             )}
             {busy && <p className="small muted">بيدوّر في المحاضرة…</p>}
             {error && <p className="error-text">{error}</p>}

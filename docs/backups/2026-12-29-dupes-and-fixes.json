@@ -1,0 +1,11 @@
+{
+  "taken_at": "2026-12-29T04:52:58.590Z",
+  "purpose": "rollback copy before duplicate-option cleanup, mg-q-76 text fix, duplicate-question removal, practice-03 timing",
+  "counts_before": {},
+  "duplicate_option_rows_removed": [],
+  "questions_removed": [],
+  "their_options": [],
+  "their_exam_links": [],
+  "mg_q_76_option_before": [],
+  "exam_practice_03_before": []
+}

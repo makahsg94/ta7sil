@@ -1,0 +1,3223 @@
+{
+  "taken_at": "2026-12-29T04:59:01.094Z",
+  "total_mixed": 126,
+  "clean": 125,
+  "unclear": 1,
+  "changes": [
+    {
+      "id": "enrev1-03",
+      "from": "Banknote means ورقة نقدية.",
+      "to": "Banknote means\nورقة نقدية.",
+      "en": "Banknote means",
+      "ar": "ورقة نقدية."
+    },
+    {
+      "id": "enrev1-04",
+      "from": "Currency in circulation means العملة المتداولة.",
+      "to": "Currency in circulation means\nالعملة المتداولة.",
+      "en": "Currency in circulation means",
+      "ar": "العملة المتداولة."
+    },
+    {
+      "id": "enrev1-07",
+      "from": "Economic bubble means فقاعة اقتصادية.",
+      "to": "Economic bubble means\nفقاعة اقتصادية.",
+      "en": "Economic bubble means",
+      "ar": "فقاعة اقتصادية."
+    },
+    {
+      "id": "enrev1-09",
+      "from": "Price fluctuation means سعر البيع.",
+      "to": "Price fluctuation means\nسعر البيع.",
+      "en": "Price fluctuation means",
+      "ar": "سعر البيع."
+    },
+    {
+      "id": "enrev1-11",
+      "from": "Farmer's market: سوق الاستعمال الثاني.",
+      "to": "Farmer's market:\nسوق الاستعمال الثاني.",
+      "en": "Farmer's market:",
+      "ar": "سوق الاستعمال الثاني."
+    },
+    {
+      "id": "enrev1-12",
+      "from": "Mobile commerce: التجارة الهواتف المحمولة.",
+      "to": "Mobile commerce:\nالتجارة الهواتف المحمولة.",
+      "en": "Mobile commerce:",
+      "ar": "التجارة الهواتف المحمولة."
+    },
+    {
+      "id": "enrev1-13",
+      "from": "Target Audience: العميل المستهدف.",
+      "to": "Target Audience:\nالعميل المستهدف.",
+      "en": "Target Audience:",
+      "ar": "العميل المستهدف."
+    },
+    {
+      "id": "enq-03-1",
+      "from": "ماذا يعني مصطلح bank note؟",
+      "to": "bank note\nماذا يعني مصطلح ؟",
+      "en": "bank note",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-2",
+      "from": "ماذا يعني مصطلح bankruptcy؟",
+      "to": "bankruptcy\nماذا يعني مصطلح ؟",
+      "en": "bankruptcy",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-3",
+      "from": "ماذا يعني مصطلح economic bubble؟",
+      "to": "economic bubble\nماذا يعني مصطلح ؟",
+      "en": "economic bubble",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-4",
+      "from": "ماذا يعني مصطلح win-win situation؟",
+      "to": "win-win situation\nماذا يعني مصطلح ؟",
+      "en": "win-win situation",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-5",
+      "from": "اختصار CFO يشير إلى:",
+      "to": "CFO\nاختصار يشير إلى:",
+      "en": "CFO",
+      "ar": "اختصار يشير إلى:"
+    },
+    {
+      "id": "enq-03-6",
+      "from": "ماذا يعني مصطلح target audience؟",
+      "to": "target audience\nماذا يعني مصطلح ؟",
+      "en": "target audience",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-7",
+      "from": "ماذا يعني مصطلح price fluctuation؟",
+      "to": "price fluctuation\nماذا يعني مصطلح ؟",
+      "en": "price fluctuation",
+      "ar": "ماذا يعني مصطلح ؟"
+    },
+    {
+      "id": "enq-03-8",
+      "from": "ماذا يعني مصطلح loan collateral في المحاضرة؟",
+      "to": "loan collateral\nماذا يعني مصطلح في المحاضرة؟",
+      "en": "loan collateral",
+      "ar": "ماذا يعني مصطلح في المحاضرة؟"
+    },
+    {
+      "id": "enq-05-2",
+      "from": "من يشغل مناصب الـ c-suite ويعمل كرأس للشركة؟",
+      "to": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟",
+      "en": "c-suite",
+      "ar": "من يشغل مناصب الـ ويعمل كرأس للشركة؟"
+    },
+    {
+      "id": "enq-05-8",
+      "from": "من مسؤوليات COO المذكورة في المحاضرة:",
+      "to": "COO\nمن مسؤوليات المذكورة في المحاضرة:",
+      "en": "COO",
+      "ar": "من مسؤوليات المذكورة في المحاضرة:"
+    },
+    {
+      "id": "enq-10-3",
+      "from": "كلمة Reliable تعني:",
+      "to": "Reliable\nكلمة تعني:",
+      "en": "Reliable",
+      "ar": "كلمة تعني:"
+    },
+    {
+      "id": "enq-10-4",
+      "from": "كلمة Detail-oriented تعني:",
+      "to": "Detail-oriented\nكلمة تعني:",
+      "en": "Detail-oriented",
+      "ar": "كلمة تعني:"
+    },
+    {
+      "id": "enq-10-8",
+      "from": "عبارة I look forward to hear from you soon تُستخدم في:",
+      "to": "I look forward to hear from you soon\nعبارة تُستخدم في:",
+      "en": "I look forward to hear from you soon",
+      "ar": "عبارة تُستخدم في:"
+    },
+    {
+      "id": "enq-11-4",
+      "from": "Guerrilla marketing حسب المحاضرة هو:",
+      "to": "Guerrilla marketing\nحسب المحاضرة هو:",
+      "en": "Guerrilla marketing",
+      "ar": "حسب المحاضرة هو:"
+    },
+    {
+      "id": "enrev5-06",
+      "from": "مجتهد: Team Leader.",
+      "to": "Team Leader.\nمجتهد:",
+      "en": "Team Leader.",
+      "ar": "مجتهد:"
+    },
+    {
+      "id": "enrev5-36",
+      "from": "Reliable means شخص مهمل.",
+      "to": "Reliable means\nشخص مهمل.",
+      "en": "Reliable means",
+      "ar": "شخص مهمل."
+    },
+    {
+      "id": "enrev5-37",
+      "from": "Hardworking person means سريع التعلم.",
+      "to": "Hardworking person means\nسريع التعلم.",
+      "en": "Hardworking person means",
+      "ar": "سريع التعلم."
+    },
+    {
+      "id": "cs-q-01-01",
+      "from": "What is the main func on of a computer? ما الوظيفة الأساسية للحاسب الآلي؟",
+      "to": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟",
+      "en": "What is the main func on of a computer?",
+      "ar": "ما الوظيفة الأساسية للحاسب الآلي؟"
+    },
+    {
+      "id": "cs-q-01-02",
+      "from": "Which of the following represents the basic computer opera on cycle? أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+      "to": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+      "en": "Which of the following represents the basic computer opera on cycle?",
+      "ar": "أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟"
+    },
+    {
+      "id": "cs-q-01-03",
+      "from": "What is Data؟ Dataما المقصود بالبيانات",
+      "to": "What is Data Data\nما المقصود بالبيانات",
+      "en": "What is Data Data",
+      "ar": "ما المقصود بالبيانات"
+    },
+    {
+      "id": "cs-q-01-04",
+      "from": "What is Information؟ Informationما المقصود بالمعلومات",
+      "to": "What is Information Information\nما المقصود بالمعلومات",
+      "en": "What is Information Information",
+      "ar": "ما المقصود بالمعلومات"
+    },
+    {
+      "id": "cs-q-01-05",
+      "from": "Which of the following is Hardware؟ Hardwareأي مما يلي يعتبر من الـ",
+      "to": "Which of the following is Hardware Hardware\nأي مما يلي يعتبر من الـ",
+      "en": "Which of the following is Hardware Hardware",
+      "ar": "أي مما يلي يعتبر من الـ"
+    },
+    {
+      "id": "cs-q-01-06",
+      "from": "Which of the following is Software؟ Softwareأي مما يلي يعتبر من الـ",
+      "to": "Which of the following is Software Software\nأي مما يلي يعتبر من الـ",
+      "en": "Which of the following is Software Software",
+      "ar": "أي مما يلي يعتبر من الـ"
+    },
+    {
+      "id": "cs-q-01-07",
+      "from": "Which device is an Input Device? أي جهاز مما يلي يعتبر جهاز إدخال؟",
+      "to": "Which device is an Input Device?\nأي جهاز مما يلي يعتبر جهاز إدخال؟",
+      "en": "Which device is an Input Device?",
+      "ar": "أي جهاز مما يلي يعتبر جهاز إدخال؟"
+    },
+    {
+      "id": "cs-q-01-08",
+      "from": "Which device is an Output Device? أي جهاز مما يلي يعتبر جهاز إخراج؟",
+      "to": "Which device is an Output Device?\nأي جهاز مما يلي يعتبر جهاز إخراج؟",
+      "en": "Which device is an Output Device?",
+      "ar": "أي جهاز مما يلي يعتبر جهاز إخراج؟"
+    },
+    {
+      "id": "cs-q-01-09",
+      "from": "Why does a computer use the Binary System? لماذا يستخدم الكمبيوتر النظام الثنائي؟",
+      "to": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟",
+      "en": "Why does a computer use the Binary System?",
+      "ar": "لماذا يستخدم الكمبيوتر النظام الثنائي؟"
+    },
+    {
+      "id": "cs-q-01-10",
+      "from": "Which two values are used in the Binary System? ما القيمتان المستخدمتان في النظام الثنائي؟",
+      "to": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟",
+      "en": "Which two values are used in the Binary System?",
+      "ar": "ما القيمتان المستخدمتان في النظام الثنائي؟"
+    },
+    {
+      "id": "cs-q-01-11",
+      "from": "What does the term Bit mean؟ Bitماذا يعني المصطلح",
+      "to": "What does the term Bit mean Bit\nماذا يعني المصطلح",
+      "en": "What does the term Bit mean Bit",
+      "ar": "ماذا يعني المصطلح"
+    },
+    {
+      "id": "cs-q-01-12",
+      "from": "How many bits are contained in one Byte? واحد؟Byte الموجودة فيBits كم عدد الـ",
+      "to": "How many bits are contained in one Byte? Byte Bits\nواحد؟ الموجودة في كم عدد الـ",
+      "en": "How many bits are contained in one Byte? Byte Bits",
+      "ar": "واحد؟ الموجودة في كم عدد الـ"
+    },
+    {
+      "id": "cs-q-01-13",
+      "from": "What is a transistor? ما هو الترانزستور؟",
+      "to": "What is a transistor?\nما هو الترانزستور؟",
+      "en": "What is a transistor?",
+      "ar": "ما هو الترانزستور؟"
+    },
+    {
+      "id": "cs-q-01-14",
+      "from": "A transistor can be simplified as an electronic: يمكن تبسيط فكرة الترانزستور باعتباره",
+      "to": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره",
+      "en": "A transistor can be simplified as an electronic:",
+      "ar": "يمكن تبسيط فكرة الترانزستور باعتباره"
+    },
+    {
+      "id": "cs-q-01-15",
+      "from": "In a simplified digital representa on, ON can be represented by:  بـON يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+      "to": "In a simplified digital representa on, ON can be represented by: ON\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+      "en": "In a simplified digital representa on, ON can be represented by: ON",
+      "ar": "بـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط"
+    },
+    {
+      "id": "cs-q-01-16",
+      "from": "Which component performs arithme c and logical opera ons? أي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+      "to": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+      "en": "Which component performs arithme c and logical opera ons?",
+      "ar": "أي مكون يقوم بالعمليات الحسابية والمنطقية؟"
+    },
+    {
+      "id": "cs-q-01-17",
+      "from": "What does CPU stand for؟ CPUماذا يعني الاختصار",
+      "to": "What does CPU stand for CPU\nماذا يعني الاختصار",
+      "en": "What does CPU stand for CPU",
+      "ar": "ماذا يعني الاختصار"
+    },
+    {
+      "id": "cs-q-01-18",
+      "from": "Which sequence correctly shows the rela onship between transistors and CPU؟ CPUأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+      "to": "Which sequence correctly shows the rela onship between transistors and CPU CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+      "en": "Which sequence correctly shows the rela onship between transistors and CPU CPU",
+      "ar": "أي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ"
+    },
+    {
+      "id": "cs-q-01-19",
+      "from": "How can a computer represent a character such as \"A\"? \"؟ A\"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+      "to": "How can a computer represent a character such as \"A\"? \" A\"\nكيف يمكن للكمبيوتر تمثيل حرف مثل",
+      "en": "How can a computer represent a character such as \"A\"? \" A\"",
+      "ar": "كيف يمكن للكمبيوتر تمثيل حرف مثل"
+    },
+    {
+      "id": "cs-q-01-20",
+      "from": "Which statement best describes the main idea of this lecture? أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+      "to": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+      "en": "Which statement best describes the main idea of this lecture?",
+      "ar": "أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟"
+    },
+    {
+      "id": "cs-q-02-01",
+      "from": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟ Which component is mainly responsible for execu ng instruc ons in a computer?",
+      "to": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟",
+      "en": "Which component is mainly responsible for execu ng instruc ons in a computer?",
+      "ar": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟"
+    },
+    {
+      "id": "cs-q-02-02",
+      "from": "؟ALUما الوظيفة الأساسية للـ What is the main func on of the ALU?",
+      "to": "ALU What is the main func on of the ALU?\nما الوظيفة الأساسية للـ",
+      "en": "ALU What is the main func on of the ALU?",
+      "ar": "ما الوظيفة الأساسية للـ"
+    },
+    {
+      "id": "cs-q-02-03",
+      "from": "؟Control Unitما الوظيفة الأساسية لوحدة التحكم What is the main func on of the Control Unit?",
+      "to": "Control Unit What is the main func on of the Control Unit?\nما الوظيفة الأساسية لوحدة التحكم",
+      "en": "Control Unit What is the main func on of the Control Unit?",
+      "ar": "ما الوظيفة الأساسية لوحدة التحكم"
+    },
+    {
+      "id": "cs-q-02-04",
+      "from": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟ What is the correct order of the instruc on cycle?",
+      "to": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟",
+      "en": "What is the correct order of the instruc on cycle?",
+      "ar": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟"
+    },
+    {
+      "id": "cs-q-02-05",
+      "from": "في المعالج؟Core ماذا تعني كلمة What does the term Core mean in a CPU?",
+      "to": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة",
+      "en": "Core What does the term Core mean in a CPU?",
+      "ar": "في المعالج؟ ماذا تعني كلمة"
+    },
+    {
+      "id": "cs-q-02-06",
+      "from": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟ Which type of memory loses its contents when the computer is turned off?",
+      "to": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟",
+      "en": "Which type of memory loses its contents when the computer is turned off?",
+      "ar": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟"
+    },
+    {
+      "id": "cs-q-02-07",
+      "from": "؟RAMما الوظيفة الأساسية للـ What is the main func on of RAM?",
+      "to": "RAM What is the main func on of RAM?\nما الوظيفة الأساسية للـ",
+      "en": "RAM What is the main func on of RAM?",
+      "ar": "ما الوظيفة الأساسية للـ"
+    },
+    {
+      "id": "cs-q-02-08",
+      "from": "أيهما أسرع عادةً؟ Which is generally faster?",
+      "to": "Which is generally faster?\nأيهما أسرع عادةً؟",
+      "en": "Which is generally faster?",
+      "ar": "أيهما أسرع عادةً؟"
+    },
+    {
+      "id": "cs-q-02-09",
+      "from": "؟Cache Memoryما وظيفة What is the purpose of Cache Memory?",
+      "to": "Cache Memory What is the purpose of Cache Memory?\nما وظيفة",
+      "en": "Cache Memory What is the purpose of Cache Memory?",
+      "ar": "ما وظيفة"
+    },
+    {
+      "id": "cs-q-02-10",
+      "from": "؟CPU يكون عادةً الأقرب إلىCache أي مستوى من مستويات Which cache level is generally closest to the CPU?",
+      "to": "CPU Cache Which cache level is generally closest to the CPU?\nيكون عادةً الأقرب إلى أي مستوى من مستويات",
+      "en": "CPU Cache Which cache level is generally closest to the CPU?",
+      "ar": "يكون عادةً الأقرب إلى أي مستوى من مستويات"
+    },
+    {
+      "id": "cs-q-02-11",
+      "from": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟ Which storage device uses mechanical moving parts?",
+      "to": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟",
+      "en": "Which storage device uses mechanical moving parts?",
+      "ar": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟"
+    },
+    {
+      "id": "cs-q-02-12",
+      "from": "؟SSDما المقصود بـ What does SSD stand for?",
+      "to": "SSD What does SSD stand for?\nما المقصود بـ",
+      "en": "SSD What does SSD stand for?",
+      "ar": "ما المقصود بـ"
+    },
+    {
+      "id": "cs-q-02-13",
+      "from": "؟Motherboardما وظيفة الـ What is the main func on of the motherboard?",
+      "to": "Motherboard What is the main func on of the motherboard?\nما وظيفة الـ",
+      "en": "Motherboard What is the main func on of the motherboard?",
+      "ar": "ما وظيفة الـ"
+    },
+    {
+      "id": "cs-q-02-14",
+      "from": "؟Power Supply Unit (PSU)ما وظيفة What is the func on of the Power Supply Unit (PSU)?",
+      "to": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit (PSU)?\nما وظيفة",
+      "en": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit (PSU)?",
+      "ar": "ما وظيفة"
+    },
+    {
+      "id": "cs-q-02-15",
+      "from": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟ Which component is especially important for graphics processing and gaming?",
+      "to": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟",
+      "en": "Which component is especially important for graphics processing and gaming?",
+      "ar": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟"
+    },
+    {
+      "id": "cs-q-02-16",
+      "from": "في مواصفات جهاز؟GB DDR5 5600 ١٦ ماذا يعني What does 16GB DDR5 5600 mean in a computer specifica on?",
+      "to": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني",
+      "en": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?",
+      "ar": "في مواصفات جهاز؟ ١٦ ماذا يعني"
+    },
+    {
+      "id": "cs-q-02-17",
+      "from": "؟TB NVMe SSD١ ماذا يعني What does 1TB NVMe SSD mean?",
+      "to": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني",
+      "en": "TB NVMe SSD What does 1TB NVMe SSD mean?",
+      "ar": "١ ماذا يعني"
+    },
+    {
+      "id": "cs-q-02-18",
+      "from": "؟F ماذا يعني الحرف، Intel Core i5-14400Fفي المواصفات In Intel Core i5-14400F, what does the le er F generally indicate?",
+      "to": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات",
+      "en": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?",
+      "ar": "ماذا يعني الحرف، في المواصفات"
+    },
+    {
+      "id": "cs-q-02-19",
+      "from": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟ Which factor should be considered when comparing two CPUs?",
+      "to": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟",
+      "en": "Which factor should be considered when comparing two CPUs?",
+      "ar": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟"
+    },
+    {
+      "id": "cs-q-02-20",
+      "from": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟ What is the most important rule when buying computer components?",
+      "to": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟",
+      "en": "What is the most important rule when buying computer components?",
+      "ar": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟"
+    },
+    {
+      "id": "cs-q-03-01",
+      "from": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟ Which number system is mainly used in everyday life?",
+      "to": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟",
+      "en": "Which number system is mainly used in everyday life?",
+      "ar": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟"
+    },
+    {
+      "id": "cs-q-03-02",
+      "from": "كم عدد الرموز التي يستخدمها النظام الثنائي؟ How many digits does the Binary Number System use?",
+      "to": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟",
+      "en": "How many digits does the Binary Number System use?",
+      "ar": "كم عدد الرموز التي يستخدمها النظام الثنائي؟"
+    },
+    {
+      "id": "cs-q-03-03",
+      "from": "ما الرقمان المستخدمان في النظام الثنائي؟ Which two digits are used in the Binary Number System?",
+      "to": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟",
+      "en": "Which two digits are used in the Binary Number System?",
+      "ar": "ما الرقمان المستخدمان في النظام الثنائي؟"
+    },
+    {
+      "id": "cs-q-03-04",
+      "from": "ما أصغر وحدة للبيانات الرقمية؟ What is the smallest unit of digital data?",
+      "to": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟",
+      "en": "What is the smallest unit of digital data?",
+      "ar": "ما أصغر وحدة للبيانات الرقمية؟"
+    },
+    {
+      "id": "cs-q-03-05",
+      "from": "كمBit يوجد فيByte واحد؟ How many bits are there in one byte?",
+      "to": "Bit Byte How many bits are there in one byte?\nكم يوجد في واحد؟",
+      "en": "Bit Byte How many bits are there in one byte?",
+      "ar": "كم يوجد في واحد؟"
+    },
+    {
+      "id": "cs-q-03-06",
+      "from": "أي من الأرقام التالية يمثلBinary Number صحي ًحا؟ Which of the following is a valid binary number?",
+      "to": "Binary Number Which of the following is a valid binary number?\nأي من الأرقام التالية يمثل صحي ًحا؟",
+      "en": "Binary Number Which of the following is a valid binary number?",
+      "ar": "أي من الأرقام التالية يمثل صحي ًحا؟"
+    },
+    {
+      "id": "cs-q-03-07",
+      "from": "؟١٠١١2 ما القيمة العشرية للعدد الثنائي What is the decimal value of 10112?",
+      "to": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي",
+      "en": "2 What is the decimal value of 10112?",
+      "ar": "١٠١١ ما القيمة العشرية للعدد الثنائي"
+    },
+    {
+      "id": "cs-q-03-08",
+      "from": "؟١٣ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 13?",
+      "to": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري",
+      "en": "What is the binary representa on of decimal 13?",
+      "ar": "١٣ ما التمثيل الثنائي للعدد العشري"
+    },
+    {
+      "id": "cs-q-03-09",
+      "from": "النظام الثمانيOctal يعتمد على كم رقم؟ How many digits does the Octal system use?",
+      "to": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟",
+      "en": "Octal How many digits does the Octal system use?",
+      "ar": "النظام الثماني يعتمد على كم رقم؟"
+    },
+    {
+      "id": "cs-q-03-10",
+      "from": "ما الأرقام المسموح باستخدامها في النظام الثماني؟ Which digits are used in the Octal system?",
+      "to": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟",
+      "en": "Which digits are used in the Octal system?",
+      "ar": "ما الأرقام المسموح باستخدامها في النظام الثماني؟"
+    },
+    {
+      "id": "cs-q-03-11",
+      "from": "كم رمزً ا يستخدم النظام السداسي عشرHexadecimal؟ How many symbols are used in the Hexadecimal system?",
+      "to": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر ؟",
+      "en": "Hexadecimal How many symbols are used in the Hexadecimal system?",
+      "ar": "كم رمزً ا يستخدم النظام السداسي عشر ؟"
+    },
+    {
+      "id": "cs-q-03-12",
+      "from": "ماذا يمثل الرمزA فيHexadecimal؟ What does A represent in Hexadecimal?",
+      "to": "A Hexadecimal What does A represent in Hexadecimal?\nماذا يمثل الرمز في ؟",
+      "en": "A Hexadecimal What does A represent in Hexadecimal?",
+      "ar": "ماذا يمثل الرمز في ؟"
+    },
+    {
+      "id": "cs-q-03-13",
+      "from": "ماذا يمثل الرمزF فيHexadecimal؟ What does F represent in Hexadecimal?",
+      "to": "F Hexadecimal What does F represent in Hexadecimal?\nماذا يمثل الرمز في ؟",
+      "en": "F Hexadecimal What does F represent in Hexadecimal?",
+      "ar": "ماذا يمثل الرمز في ؟"
+    },
+    {
+      "id": "cs-q-03-14",
+      "from": "لماذا يستخدمHexadecimal كثيرا في علوم الحاسب؟ ً Why is Hexadecimal commonly used in compu ng?",
+      "to": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً",
+      "en": "Hexadecimal Why is Hexadecimal commonly used in compu ng?",
+      "ar": "لماذا يستخدم كثيرا في علوم الحاسب؟ ً"
+    },
+    {
+      "id": "cs-q-03-15",
+      "from": "كمBit يمكن تمثيلها برمزHexadecimal واحد؟ How many bits can be represented by one hexadecimal digit?",
+      "to": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟",
+      "en": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?",
+      "ar": "كم يمكن تمثيلها برمز واحد؟"
+    },
+    {
+      "id": "cs-q-03-16",
+      "from": "ما القيمة العشرية للحرفA فيASCII؟ What is the decimal ASCII value of the character A?",
+      "to": "A ASCII What is the decimal ASCII value of the character A?\nما القيمة العشرية للحرف في ؟",
+      "en": "A ASCII What is the decimal ASCII value of the character A?",
+      "ar": "ما القيمة العشرية للحرف في ؟"
+    },
+    {
+      "id": "cs-q-03-17",
+      "from": "؟٦٥ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 65?",
+      "to": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري",
+      "en": "What is the binary representa on of decimal 65?",
+      "ar": "٦٥ ما التمثيل الثنائي للعدد العشري"
+    },
+    {
+      "id": "cs-q-03-18",
+      "from": "ما المشكلة الأساسية فيASCII؟ What is a major limita on of ASCII?",
+      "to": "ASCII What is a major limita on of ASCII?\nما المشكلة الأساسية في ؟",
+      "en": "ASCII What is a major limita on of ASCII?",
+      "ar": "ما المشكلة الأساسية في ؟"
+    },
+    {
+      "id": "cs-q-03-19",
+      "from": "ما الهدف الأساسي منUnicode؟ What is the main purpose of Unicode?",
+      "to": "Unicode What is the main purpose of Unicode?\nما الهدف الأساسي من ؟",
+      "en": "Unicode What is the main purpose of Unicode?",
+      "ar": "ما الهدف الأساسي من ؟"
+    },
+    {
+      "id": "cs-q-03-20",
+      "from": "ماUTF-8؟ What is UTF-8?",
+      "to": "UTF-8 What is UTF-8?\nما ؟",
+      "en": "UTF-8 What is UTF-8?",
+      "ar": "ما ؟"
+    },
+    {
+      "id": "cs-q-04-01",
+      "from": "؟Logic Gatesما المقصود بالبوابات المنطقية What are Logic Gates?",
+      "to": "Logic Gates What are Logic Gates?\nما المقصود بالبوابات المنطقية",
+      "en": "Logic Gates What are Logic Gates?",
+      "ar": "ما المقصود بالبوابات المنطقية"
+    },
+    {
+      "id": "cs-q-04-02",
+      "from": "المستخدمة في األمثلة؟AND كم عدد المدخالت في بوابة How many inputs does the AND Gate have in our examples?",
+      "to": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة",
+      "en": "AND How many inputs does the AND Gate have in our examples?",
+      "ar": "المستخدمة في األمثلة؟ كم عدد المدخالت في بوابة"
+    },
+    {
+      "id": "cs-q-04-03",
+      "from": "؟1 يساويAND متى يكون خرج When does an AND Gate produce an output of 1?",
+      "to": "1 AND When does an AND Gate produce an output of 1?\nيساوي متى يكون خرج",
+      "en": "1 AND When does an AND Gate produce an output of 1?",
+      "ar": "يساوي متى يكون خرج"
+    },
+    {
+      "id": "cs-q-04-04",
+      "from": "؟1 يساويOR متى يكون خرج When does an OR Gate produce an output of 1?",
+      "to": "1 OR When does an OR Gate produce an output of 1?\nيساوي متى يكون خرج",
+      "en": "1 OR When does an OR Gate produce an output of 1?",
+      "ar": "يساوي متى يكون خرج"
+    },
+    {
+      "id": "cs-q-04-05",
+      "from": "؟NOTما وظيفة بوابة What is the function of a NOT Gate?",
+      "to": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة",
+      "en": "NOT What is the function of a NOT Gate?",
+      "ar": "ما وظيفة بوابة"
+    },
+    {
+      "id": "cs-q-04-06",
+      "from": "؟1 القيمةXOR متى تنتج بوابة When does an XOR Gate produce an output of 1?",
+      "to": "1 XOR When does an XOR Gate produce an output of 1?\nالقيمة متى تنتج بوابة",
+      "en": "1 XOR When does an XOR Gate produce an output of 1?",
+      "ar": "القيمة متى تنتج بوابة"
+    },
+    {
+      "id": "cs-q-04-07",
+      "from": "؟AND 01 ما الناتج الصحيح للعملية What is the result of 1 AND 0?",
+      "to": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية",
+      "en": "AND 01 What is the result of 1 AND 0?",
+      "ar": "ما الناتج الصحيح للعملية"
+    },
+    {
+      "id": "cs-q-04-08",
+      "from": "؟OR 01 ما الناتج الصحيح للعملية What is the result of 1 OR 0?",
+      "to": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية",
+      "en": "OR 01 What is the result of 1 OR 0?",
+      "ar": "ما الناتج الصحيح للعملية"
+    },
+    {
+      "id": "cs-q-04-09",
+      "from": "؟NOT 1 ما الناتج الصحيح للعملية What is the result of NOT 1?",
+      "to": "NOT 1 What is the result of NOT 1?\nما الناتج الصحيح للعملية",
+      "en": "NOT 1 What is the result of NOT 1?",
+      "ar": "ما الناتج الصحيح للعملية"
+    },
+    {
+      "id": "cs-q-04-10",
+      "from": "؟XOR 11 ما الناتج الصحيح للعملية What is the result of 1 XOR 1?",
+      "to": "XOR 11 What is the result of 1 XOR 1?\nما الناتج الصحيح للعملية",
+      "en": "XOR 11 What is the result of 1 XOR 1?",
+      "ar": "ما الناتج الصحيح للعملية"
+    },
+    {
+      "id": "cs-q-04-11",
+      "from": "؟1 + 1 ما ناتج الجمع الثنائي What is the result of binary addition 1 + 1?",
+      "to": "1 + 1 What is the result of binary addition 1 + 1?\nما ناتج الجمع الثنائي",
+      "en": "1 + 1 What is the result of binary addition 1 + 1?",
+      "ar": "ما ناتج الجمع الثنائي"
+    },
+    {
+      "id": "cs-q-04-12",
+      "from": "في عملية الجمع الثنائي؟Carry ما المقصود بـ What does Carry mean in binary addition?",
+      "to": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ",
+      "en": "Carry What does Carry mean in binary addition?",
+      "ar": "في عملية الجمع الثنائي؟ ما المقصود بـ"
+    },
+    {
+      "id": "cs-q-04-13",
+      "from": "؟Half Adderما وظيفة What is the function of a Half Adder?",
+      "to": "Half Adder What is the function of a Half Adder?\nما وظيفة",
+      "en": "Half Adder What is the function of a Half Adder?",
+      "ar": "ما وظيفة"
+    },
+    {
+      "id": "cs-q-04-14",
+      "from": "؟Half Adderما عدد المخرجات في How many outputs does a Half Adder have?",
+      "to": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في",
+      "en": "Half Adder How many outputs does a Half Adder have?",
+      "ar": "ما عدد المخرجات في"
+    },
+    {
+      "id": "cs-q-04-15",
+      "from": "؟Half Adder فيSum أي بوابة تستخدم إلنتاج Which gate is used to produce the Sum in a Half Adder?",
+      "to": "Half Adder Sum Which gate is used to produce the Sum in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+      "en": "Half Adder Sum Which gate is used to produce the Sum in a Half Adder?",
+      "ar": "في أي بوابة تستخدم إلنتاج"
+    },
+    {
+      "id": "cs-q-04-16",
+      "from": "؟Half Adder فيCarry أي بوابة تستخدم إلنتاج Which gate is used to produce the Carry in a Half Adder?",
+      "to": "Half Adder Carry Which gate is used to produce the Carry in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+      "en": "Half Adder Carry Which gate is used to produce the Carry in a Half Adder?",
+      "ar": "في أي بوابة تستخدم إلنتاج"
+    },
+    {
+      "id": "cs-q-04-18",
+      "from": "؟Full Adderكم عدد المدخالت في How many inputs does a Full Adder have?",
+      "to": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في",
+      "en": "Full Adder How many inputs does a Full Adder have?",
+      "ar": "كم عدد المدخالت في"
+    },
+    {
+      "id": "cs-q-04-19",
+      "from": "داخل المعالج؟ALU ما وظيفة What is the function of the ALU inside the CPU?",
+      "to": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة",
+      "en": "ALU What is the function of the ALU inside the CPU?",
+      "ar": "داخل المعالج؟ ما وظيفة"
+    },
+    {
+      "id": "cs-q-04-20",
+      "from": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟ What is the correct sequence of the following components?",
+      "to": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟",
+      "en": "What is the correct sequence of the following components?",
+      "ar": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟"
+    },
+    {
+      "id": "cs-q-05-01",
+      "from": "؟ Soundما المقصود بالصوت ?What is Sound",
+      "to": "Sound What is Sound\nما المقصود بالصوت ?",
+      "en": "Sound What is Sound",
+      "ar": "ما المقصود بالصوت ?"
+    },
+    {
+      "id": "cs-q-05-02",
+      "from": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?What type of signal represents natural sound",
+      "to": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?",
+      "en": "What type of signal represents natural sound",
+      "ar": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?"
+    },
+    {
+      "id": "cs-q-05-03",
+      "from": "؟ Microphoneما وظيفة الميكروفون ?What is the function of a microphone",
+      "to": "Microphone What is the function of a microphone\nما وظيفة الميكروفون ?",
+      "en": "Microphone What is the function of a microphone",
+      "ar": "ما وظيفة الميكروفون ?"
+    },
+    {
+      "id": "cs-q-05-04",
+      "from": "؟ ADCما المقصود بـ ?What does ADC stand for",
+      "to": "ADC What does ADC stand for\nما المقصود بـ ?",
+      "en": "ADC What does ADC stand for",
+      "ar": "ما المقصود بـ ?"
+    },
+    {
+      "id": "cs-q-05-05",
+      "from": "ما وظيفةADC؟ What is the function of an ADC?",
+      "to": "ADC What is the function of an ADC?\nما وظيفة ؟",
+      "en": "ADC What is the function of an ADC?",
+      "ar": "ما وظيفة ؟"
+    },
+    {
+      "id": "cs-q-05-06",
+      "from": "ما المقصود بعمليةSampling؟ What is Sampling?",
+      "to": "Sampling What is Sampling?\nما المقصود بعملية ؟",
+      "en": "Sampling What is Sampling?",
+      "ar": "ما المقصود بعملية ؟"
+    },
+    {
+      "id": "cs-q-05-07",
+      "from": "ماذا يعنيSampling Rate؟ What does Sampling Rate mean?",
+      "to": "Sampling Rate What does Sampling Rate mean?\nماذا يعني ؟",
+      "en": "Sampling Rate What does Sampling Rate mean?",
+      "ar": "ماذا يعني ؟"
+    },
+    {
+      "id": "cs-q-05-08",
+      "from": "ما وحدة قياسSampling Rate؟ What is the unit used to measure Sampling Rate?",
+      "to": "Sampling Rate What is the unit used to measure Sampling Rate?\nما وحدة قياس ؟",
+      "en": "Sampling Rate What is the unit used to measure Sampling Rate?",
+      "ar": "ما وحدة قياس ؟"
+    },
+    {
+      "id": "cs-q-05-09",
+      "from": "ماذا يعنيSampling Rate 44.1 بقيمةkHz؟ What does a Sampling Rate of 44.1 kHz mean?",
+      "to": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة ؟",
+      "en": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?",
+      "ar": "ماذا يعني بقيمة ؟"
+    },
+    {
+      "id": "cs-q-05-10",
+      "from": "ما المقصود بـQuantization؟ What is Quantization?",
+      "to": "Quantization What is Quantization?\nما المقصود بـ ؟",
+      "en": "Quantization What is Quantization?",
+      "ar": "ما المقصود بـ ؟"
+    },
+    {
+      "id": "cs-q-05-11",
+      "from": "ماذا يعنيBit Depth؟ What does Bit Depth mean?",
+      "to": "Bit Depth What does Bit Depth mean?\nماذا يعني ؟",
+      "en": "Bit Depth What does Bit Depth mean?",
+      "ar": "ماذا يعني ؟"
+    },
+    {
+      "id": "cs-q-05-12",
+      "from": "8 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 8-bit?",
+      "to": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام- ؟",
+      "en": "8 bit How many possible levels are available with 8-bit?",
+      "ar": "كم عدد المستويات الممكنة عند استخدام- ؟"
+    },
+    {
+      "id": "cs-q-05-13",
+      "from": "16 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 16-bit?",
+      "to": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام- ؟",
+      "en": "16 bit How many possible levels are available with 16-bit?",
+      "ar": "كم عدد المستويات الممكنة عند استخدام- ؟"
+    },
+    {
+      "id": "cs-q-05-14",
+      "from": "ما الفرق األساسي بينSampling Rate وBit Depth؟ What is the main difference between Sampling Rate and Bit Depth?",
+      "to": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit Depth?\nما الفرق األساسي بين و ؟",
+      "en": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit Depth?",
+      "ar": "ما الفرق األساسي بين و ؟"
+    },
+    {
+      "id": "cs-q-05-15",
+      "from": "ما وظيفةDAC؟ What is the function of a DAC?",
+      "to": "DAC What is the function of a DAC?\nما وظيفة ؟",
+      "en": "DAC What is the function of a DAC?",
+      "ar": "ما وظيفة ؟"
+    },
+    {
+      "id": "cs-q-05-16",
+      "from": "ماذا يعنيMono Audio؟ What does Mono Audio mean?",
+      "to": "Mono Audio What does Mono Audio mean?\nماذا يعني ؟",
+      "en": "Mono Audio What does Mono Audio mean?",
+      "ar": "ماذا يعني ؟"
+    },
+    {
+      "id": "cs-q-05-17",
+      "from": "ماذا يعنيStereo Audio؟ What does Stereo Audio mean?",
+      "to": "Stereo Audio What does Stereo Audio mean?\nماذا يعني ؟",
+      "en": "Stereo Audio What does Stereo Audio mean?",
+      "ar": "ماذا يعني ؟"
+    },
+    {
+      "id": "cs-q-05-18",
+      "from": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟ Which of the following audio formats uses lossy compression?",
+      "to": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟",
+      "en": "Which of the following audio formats uses lossy compression?",
+      "ar": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟"
+    },
+    {
+      "id": "cs-q-05-19",
+      "from": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟ Which of the following formats uses lossless compression?",
+      "to": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟",
+      "en": "Which of the following formats uses lossless compression?",
+      "ar": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟"
+    },
+    {
+      "id": "cs-q-05-20",
+      "from": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟ What is the correct sequence for recording and playing sound?",
+      "to": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟",
+      "en": "What is the correct sequence for recording and playing sound?",
+      "ar": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟"
+    },
+    {
+      "id": "mg-q-39",
+      "from": "أي الأهداف التالية يعد هدفًا ذكيًا ()SMART؟",
+      "to": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا () ؟",
+      "en": "SMART",
+      "ar": "أي الأهداف التالية يعد هدفًا ذكيًا () ؟"
+    },
+    {
+      "id": "mg-q-40",
+      "from": "الحرف Mفي كلمة SMARTيشير إلى هدف:",
+      "to": "M SMART\nالحرف في كلمة يشير إلى هدف:",
+      "en": "M SMART",
+      "ar": "الحرف في كلمة يشير إلى هدف:"
+    }
+  ],
+  "unclear_rows": [
+    {
+      "id": "enq-10-1",
+      "text": "الـ CV كما عرّفته المحاضرة هو:"
+    }
+  ],
+  "second_pass": {
+    "taken_at": "2026-12-29T05:01:22.778Z",
+    "rewritten": 125,
+    "unclear": 0,
+    "changes": [
+      {
+        "id": "enrev1-03",
+        "from": "Banknote means\nورقة نقدية.",
+        "original": "Banknote means ورقة نقدية.",
+        "to": "Banknote means\nورقة نقدية."
+      },
+      {
+        "id": "enrev1-04",
+        "from": "Currency in circulation means\nالعملة المتداولة.",
+        "original": "Currency in circulation means العملة المتداولة.",
+        "to": "Currency in circulation means\nالعملة المتداولة."
+      },
+      {
+        "id": "enrev1-07",
+        "from": "Economic bubble means\nفقاعة اقتصادية.",
+        "original": "Economic bubble means فقاعة اقتصادية.",
+        "to": "Economic bubble means\nفقاعة اقتصادية."
+      },
+      {
+        "id": "enrev1-09",
+        "from": "Price fluctuation means\nسعر البيع.",
+        "original": "Price fluctuation means سعر البيع.",
+        "to": "Price fluctuation means\nسعر البيع."
+      },
+      {
+        "id": "enrev1-11",
+        "from": "Farmer's market:\nسوق الاستعمال الثاني.",
+        "original": "Farmer's market: سوق الاستعمال الثاني.",
+        "to": "Farmer's market:\nسوق الاستعمال الثاني."
+      },
+      {
+        "id": "enrev1-12",
+        "from": "Mobile commerce:\nالتجارة الهواتف المحمولة.",
+        "original": "Mobile commerce: التجارة الهواتف المحمولة.",
+        "to": "Mobile commerce:\nالتجارة الهواتف المحمولة."
+      },
+      {
+        "id": "enrev1-13",
+        "from": "Target Audience:\nالعميل المستهدف.",
+        "original": "Target Audience: العميل المستهدف.",
+        "to": "Target Audience:\nالعميل المستهدف."
+      },
+      {
+        "id": "enq-03-1",
+        "from": "bank note\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح bank note؟",
+        "to": "bank note\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-2",
+        "from": "bankruptcy\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح bankruptcy؟",
+        "to": "bankruptcy\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-3",
+        "from": "economic bubble\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح economic bubble؟",
+        "to": "economic bubble\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-4",
+        "from": "win-win situation\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح win-win situation؟",
+        "to": "win-win situation\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-5",
+        "from": "CFO\nاختصار يشير إلى:",
+        "original": "اختصار CFO يشير إلى:",
+        "to": "CFO\nاختصار يشير إلى:"
+      },
+      {
+        "id": "enq-03-6",
+        "from": "target audience\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح target audience؟",
+        "to": "target audience\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-7",
+        "from": "price fluctuation\nماذا يعني مصطلح ؟",
+        "original": "ماذا يعني مصطلح price fluctuation؟",
+        "to": "price fluctuation\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-8",
+        "from": "loan collateral\nماذا يعني مصطلح في المحاضرة؟",
+        "original": "ماذا يعني مصطلح loan collateral في المحاضرة؟",
+        "to": "loan collateral\nماذا يعني مصطلح في المحاضرة؟"
+      },
+      {
+        "id": "enq-05-2",
+        "from": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟",
+        "original": "من يشغل مناصب الـ c-suite ويعمل كرأس للشركة؟",
+        "to": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟"
+      },
+      {
+        "id": "enq-05-8",
+        "from": "COO\nمن مسؤوليات المذكورة في المحاضرة:",
+        "original": "من مسؤوليات COO المذكورة في المحاضرة:",
+        "to": "COO\nمن مسؤوليات المذكورة في المحاضرة:"
+      },
+      {
+        "id": "enq-10-3",
+        "from": "Reliable\nكلمة تعني:",
+        "original": "كلمة Reliable تعني:",
+        "to": "Reliable\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-4",
+        "from": "Detail-oriented\nكلمة تعني:",
+        "original": "كلمة Detail-oriented تعني:",
+        "to": "Detail-oriented\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-8",
+        "from": "I look forward to hear from you soon\nعبارة تُستخدم في:",
+        "original": "عبارة I look forward to hear from you soon تُستخدم في:",
+        "to": "I look forward to hear from you soon\nعبارة تُستخدم في:"
+      },
+      {
+        "id": "enq-11-4",
+        "from": "Guerrilla marketing\nحسب المحاضرة هو:",
+        "original": "Guerrilla marketing حسب المحاضرة هو:",
+        "to": "Guerrilla marketing\nحسب المحاضرة هو:"
+      },
+      {
+        "id": "enrev5-06",
+        "from": "Team Leader.\nمجتهد:",
+        "original": "مجتهد: Team Leader.",
+        "to": "Team Leader.\nمجتهد:"
+      },
+      {
+        "id": "enrev5-36",
+        "from": "Reliable means\nشخص مهمل.",
+        "original": "Reliable means شخص مهمل.",
+        "to": "Reliable means\nشخص مهمل."
+      },
+      {
+        "id": "enrev5-37",
+        "from": "Hardworking person means\nسريع التعلم.",
+        "original": "Hardworking person means سريع التعلم.",
+        "to": "Hardworking person means\nسريع التعلم."
+      },
+      {
+        "id": "cs-q-01-01",
+        "from": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟",
+        "original": "What is the main func on of a computer? ما الوظيفة الأساسية للحاسب الآلي؟",
+        "to": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟"
+      },
+      {
+        "id": "cs-q-01-02",
+        "from": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "original": "Which of the following represents the basic computer opera on cycle? أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "to": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-01-03",
+        "from": "What is Data Data\nما المقصود بالبيانات",
+        "original": "What is Data؟ Dataما المقصود بالبيانات",
+        "to": "What is Data Data\nما المقصود بالبيانات"
+      },
+      {
+        "id": "cs-q-01-04",
+        "from": "What is Information Information\nما المقصود بالمعلومات",
+        "original": "What is Information؟ Informationما المقصود بالمعلومات",
+        "to": "What is Information Information\nما المقصود بالمعلومات"
+      },
+      {
+        "id": "cs-q-01-05",
+        "from": "Which of the following is Hardware Hardware\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Hardware؟ Hardwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Hardware Hardware\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-06",
+        "from": "Which of the following is Software Software\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Software؟ Softwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Software Software\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-07",
+        "from": "Which device is an Input Device?\nأي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "original": "Which device is an Input Device? أي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "to": "Which device is an Input Device?\nأي جهاز مما يلي يعتبر جهاز إدخال؟"
+      },
+      {
+        "id": "cs-q-01-08",
+        "from": "Which device is an Output Device?\nأي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "original": "Which device is an Output Device? أي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "to": "Which device is an Output Device?\nأي جهاز مما يلي يعتبر جهاز إخراج؟"
+      },
+      {
+        "id": "cs-q-01-09",
+        "from": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "original": "Why does a computer use the Binary System? لماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "to": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-10",
+        "from": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟",
+        "original": "Which two values are used in the Binary System? ما القيمتان المستخدمتان في النظام الثنائي؟",
+        "to": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-11",
+        "from": "What does the term Bit mean Bit\nماذا يعني المصطلح",
+        "original": "What does the term Bit mean؟ Bitماذا يعني المصطلح",
+        "to": "What does the term Bit mean Bit\nماذا يعني المصطلح"
+      },
+      {
+        "id": "cs-q-01-12",
+        "from": "How many bits are contained in one Byte? Byte Bits\nواحد؟ الموجودة في كم عدد الـ",
+        "original": "How many bits are contained in one Byte? واحد؟Byte الموجودة فيBits كم عدد الـ",
+        "to": "How many bits are contained in one Byte? Byte Bits\nواحد؟ الموجودة في كم عدد الـ"
+      },
+      {
+        "id": "cs-q-01-13",
+        "from": "What is a transistor?\nما هو الترانزستور؟",
+        "original": "What is a transistor? ما هو الترانزستور؟",
+        "to": "What is a transistor?\nما هو الترانزستور؟"
+      },
+      {
+        "id": "cs-q-01-14",
+        "from": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره",
+        "original": "A transistor can be simplified as an electronic: يمكن تبسيط فكرة الترانزستور باعتباره",
+        "to": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره"
+      },
+      {
+        "id": "cs-q-01-15",
+        "from": "In a simplified digital representa on, ON can be represented by: ON\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "original": "In a simplified digital representa on, ON can be represented by:  بـON يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "to": "In a simplified digital representa on, ON can be represented by: ON\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط"
+      },
+      {
+        "id": "cs-q-01-16",
+        "from": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "original": "Which component performs arithme c and logical opera ons? أي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "to": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟"
+      },
+      {
+        "id": "cs-q-01-17",
+        "from": "What does CPU stand for CPU\nماذا يعني الاختصار",
+        "original": "What does CPU stand for؟ CPUماذا يعني الاختصار",
+        "to": "What does CPU stand for CPU\nماذا يعني الاختصار"
+      },
+      {
+        "id": "cs-q-01-18",
+        "from": "Which sequence correctly shows the rela onship between transistors and CPU CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "original": "Which sequence correctly shows the rela onship between transistors and CPU؟ CPUأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "to": "Which sequence correctly shows the rela onship between transistors and CPU CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ"
+      },
+      {
+        "id": "cs-q-01-19",
+        "from": "How can a computer represent a character such as \"A\"? \" A\"\nكيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "original": "How can a computer represent a character such as \"A\"? \"؟ A\"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "to": "How can a computer represent a character such as \"A\"? \" A\"\nكيف يمكن للكمبيوتر تمثيل حرف مثل"
+      },
+      {
+        "id": "cs-q-01-20",
+        "from": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "original": "Which statement best describes the main idea of this lecture? أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "to": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟"
+      },
+      {
+        "id": "cs-q-02-01",
+        "from": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟",
+        "original": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟ Which component is mainly responsible for execu ng instruc ons in a computer?",
+        "to": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟"
+      },
+      {
+        "id": "cs-q-02-02",
+        "from": "ALU What is the main func on of the ALU?\nما الوظيفة الأساسية للـ",
+        "original": "؟ALUما الوظيفة الأساسية للـ What is the main func on of the ALU?",
+        "to": "ALU What is the main func on of the ALU?\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-03",
+        "from": "Control Unit What is the main func on of the Control Unit?\nما الوظيفة الأساسية لوحدة التحكم",
+        "original": "؟Control Unitما الوظيفة الأساسية لوحدة التحكم What is the main func on of the Control Unit?",
+        "to": "Control Unit What is the main func on of the Control Unit?\nما الوظيفة الأساسية لوحدة التحكم"
+      },
+      {
+        "id": "cs-q-02-04",
+        "from": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟",
+        "original": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟ What is the correct order of the instruc on cycle?",
+        "to": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟"
+      },
+      {
+        "id": "cs-q-02-05",
+        "from": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة",
+        "original": "في المعالج؟Core ماذا تعني كلمة What does the term Core mean in a CPU?",
+        "to": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة"
+      },
+      {
+        "id": "cs-q-02-06",
+        "from": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟",
+        "original": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟ Which type of memory loses its contents when the computer is turned off?",
+        "to": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-02-07",
+        "from": "RAM What is the main func on of RAM?\nما الوظيفة الأساسية للـ",
+        "original": "؟RAMما الوظيفة الأساسية للـ What is the main func on of RAM?",
+        "to": "RAM What is the main func on of RAM?\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-08",
+        "from": "Which is generally faster?\nأيهما أسرع عادةً؟",
+        "original": "أيهما أسرع عادةً؟ Which is generally faster?",
+        "to": "Which is generally faster?\nأيهما أسرع عادةً؟"
+      },
+      {
+        "id": "cs-q-02-09",
+        "from": "Cache Memory What is the purpose of Cache Memory?\nما وظيفة",
+        "original": "؟Cache Memoryما وظيفة What is the purpose of Cache Memory?",
+        "to": "Cache Memory What is the purpose of Cache Memory?\nما وظيفة"
+      },
+      {
+        "id": "cs-q-02-10",
+        "from": "CPU Cache Which cache level is generally closest to the CPU?\nيكون عادةً الأقرب إلى أي مستوى من مستويات",
+        "original": "؟CPU يكون عادةً الأقرب إلىCache أي مستوى من مستويات Which cache level is generally closest to the CPU?",
+        "to": "CPU Cache Which cache level is generally closest to the CPU?\nيكون عادةً الأقرب إلى أي مستوى من مستويات"
+      },
+      {
+        "id": "cs-q-02-11",
+        "from": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟",
+        "original": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟ Which storage device uses mechanical moving parts?",
+        "to": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟"
+      },
+      {
+        "id": "cs-q-02-12",
+        "from": "SSD What does SSD stand for?\nما المقصود بـ",
+        "original": "؟SSDما المقصود بـ What does SSD stand for?",
+        "to": "SSD What does SSD stand for?\nما المقصود بـ"
+      },
+      {
+        "id": "cs-q-02-13",
+        "from": "Motherboard What is the main func on of the motherboard?\nما وظيفة الـ",
+        "original": "؟Motherboardما وظيفة الـ What is the main func on of the motherboard?",
+        "to": "Motherboard What is the main func on of the motherboard?\nما وظيفة الـ"
+      },
+      {
+        "id": "cs-q-02-14",
+        "from": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit (PSU)?\nما وظيفة",
+        "original": "؟Power Supply Unit (PSU)ما وظيفة What is the func on of the Power Supply Unit (PSU)?",
+        "to": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit (PSU)?\nما وظيفة"
+      },
+      {
+        "id": "cs-q-02-15",
+        "from": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟",
+        "original": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟ Which component is especially important for graphics processing and gaming?",
+        "to": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟"
+      },
+      {
+        "id": "cs-q-02-16",
+        "from": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني",
+        "original": "في مواصفات جهاز؟GB DDR5 5600 ١٦ ماذا يعني What does 16GB DDR5 5600 mean in a computer specifica on?",
+        "to": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-17",
+        "from": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني",
+        "original": "؟TB NVMe SSD١ ماذا يعني What does 1TB NVMe SSD mean?",
+        "to": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-18",
+        "from": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات",
+        "original": "؟F ماذا يعني الحرف، Intel Core i5-14400Fفي المواصفات In Intel Core i5-14400F, what does the le er F generally indicate?",
+        "to": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات"
+      },
+      {
+        "id": "cs-q-02-19",
+        "from": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟",
+        "original": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟ Which factor should be considered when comparing two CPUs?",
+        "to": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟"
+      },
+      {
+        "id": "cs-q-02-20",
+        "from": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟",
+        "original": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟ What is the most important rule when buying computer components?",
+        "to": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-03-01",
+        "from": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟",
+        "original": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟ Which number system is mainly used in everyday life?",
+        "to": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟"
+      },
+      {
+        "id": "cs-q-03-02",
+        "from": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟",
+        "original": "كم عدد الرموز التي يستخدمها النظام الثنائي؟ How many digits does the Binary Number System use?",
+        "to": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-03",
+        "from": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟",
+        "original": "ما الرقمان المستخدمان في النظام الثنائي؟ Which two digits are used in the Binary Number System?",
+        "to": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-04",
+        "from": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟",
+        "original": "ما أصغر وحدة للبيانات الرقمية؟ What is the smallest unit of digital data?",
+        "to": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟"
+      },
+      {
+        "id": "cs-q-03-05",
+        "from": "Bit Byte How many bits are there in one byte?\nكم يوجد في واحد؟",
+        "original": "كمBit يوجد فيByte واحد؟ How many bits are there in one byte?",
+        "to": "Bit Byte How many bits are there in one byte?\nكم يوجد في واحد؟"
+      },
+      {
+        "id": "cs-q-03-06",
+        "from": "Binary Number Which of the following is a valid binary number?\nأي من الأرقام التالية يمثل صحي ًحا؟",
+        "original": "أي من الأرقام التالية يمثلBinary Number صحي ًحا؟ Which of the following is a valid binary number?",
+        "to": "Binary Number Which of the following is a valid binary number?\nأي من الأرقام التالية يمثل صحي ًحا؟"
+      },
+      {
+        "id": "cs-q-03-07",
+        "from": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي",
+        "original": "؟١٠١١2 ما القيمة العشرية للعدد الثنائي What is the decimal value of 10112?",
+        "to": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي"
+      },
+      {
+        "id": "cs-q-03-08",
+        "from": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟١٣ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 13?",
+        "to": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-09",
+        "from": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟",
+        "original": "النظام الثمانيOctal يعتمد على كم رقم؟ How many digits does the Octal system use?",
+        "to": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟"
+      },
+      {
+        "id": "cs-q-03-10",
+        "from": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟",
+        "original": "ما الأرقام المسموح باستخدامها في النظام الثماني؟ Which digits are used in the Octal system?",
+        "to": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟"
+      },
+      {
+        "id": "cs-q-03-11",
+        "from": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر ؟",
+        "original": "كم رمزً ا يستخدم النظام السداسي عشرHexadecimal؟ How many symbols are used in the Hexadecimal system?",
+        "to": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر؟"
+      },
+      {
+        "id": "cs-q-03-12",
+        "from": "A Hexadecimal What does A represent in Hexadecimal?\nماذا يمثل الرمز في ؟",
+        "original": "ماذا يمثل الرمزA فيHexadecimal؟ What does A represent in Hexadecimal?",
+        "to": "A Hexadecimal What does A represent in Hexadecimal?\nماذا يمثل الرمز في؟"
+      },
+      {
+        "id": "cs-q-03-13",
+        "from": "F Hexadecimal What does F represent in Hexadecimal?\nماذا يمثل الرمز في ؟",
+        "original": "ماذا يمثل الرمزF فيHexadecimal؟ What does F represent in Hexadecimal?",
+        "to": "F Hexadecimal What does F represent in Hexadecimal?\nماذا يمثل الرمز في؟"
+      },
+      {
+        "id": "cs-q-03-14",
+        "from": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً",
+        "original": "لماذا يستخدمHexadecimal كثيرا في علوم الحاسب؟ ً Why is Hexadecimal commonly used in compu ng?",
+        "to": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً"
+      },
+      {
+        "id": "cs-q-03-15",
+        "from": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟",
+        "original": "كمBit يمكن تمثيلها برمزHexadecimal واحد؟ How many bits can be represented by one hexadecimal digit?",
+        "to": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟"
+      },
+      {
+        "id": "cs-q-03-16",
+        "from": "A ASCII What is the decimal ASCII value of the character A?\nما القيمة العشرية للحرف في ؟",
+        "original": "ما القيمة العشرية للحرفA فيASCII؟ What is the decimal ASCII value of the character A?",
+        "to": "A ASCII What is the decimal ASCII value of the character A?\nما القيمة العشرية للحرف في؟"
+      },
+      {
+        "id": "cs-q-03-17",
+        "from": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟٦٥ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 65?",
+        "to": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-18",
+        "from": "ASCII What is a major limita on of ASCII?\nما المشكلة الأساسية في ؟",
+        "original": "ما المشكلة الأساسية فيASCII؟ What is a major limita on of ASCII?",
+        "to": "ASCII What is a major limita on of ASCII?\nما المشكلة الأساسية في؟"
+      },
+      {
+        "id": "cs-q-03-19",
+        "from": "Unicode What is the main purpose of Unicode?\nما الهدف الأساسي من ؟",
+        "original": "ما الهدف الأساسي منUnicode؟ What is the main purpose of Unicode?",
+        "to": "Unicode What is the main purpose of Unicode?\nما الهدف الأساسي من؟"
+      },
+      {
+        "id": "cs-q-03-20",
+        "from": "UTF-8 What is UTF-8?\nما ؟",
+        "original": "ماUTF-8؟ What is UTF-8?",
+        "to": "UTF-8 What is UTF-8?\nما؟"
+      },
+      {
+        "id": "cs-q-04-01",
+        "from": "Logic Gates What are Logic Gates?\nما المقصود بالبوابات المنطقية",
+        "original": "؟Logic Gatesما المقصود بالبوابات المنطقية What are Logic Gates?",
+        "to": "Logic Gates What are Logic Gates?\nما المقصود بالبوابات المنطقية"
+      },
+      {
+        "id": "cs-q-04-02",
+        "from": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة",
+        "original": "المستخدمة في األمثلة؟AND كم عدد المدخالت في بوابة How many inputs does the AND Gate have in our examples?",
+        "to": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة"
+      },
+      {
+        "id": "cs-q-04-03",
+        "from": "1 AND When does an AND Gate produce an output of 1?\nيساوي متى يكون خرج",
+        "original": "؟1 يساويAND متى يكون خرج When does an AND Gate produce an output of 1?",
+        "to": "1 AND When does an AND Gate produce an output of 1?\nيساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-04",
+        "from": "1 OR When does an OR Gate produce an output of 1?\nيساوي متى يكون خرج",
+        "original": "؟1 يساويOR متى يكون خرج When does an OR Gate produce an output of 1?",
+        "to": "1 OR When does an OR Gate produce an output of 1?\nيساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-05",
+        "from": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة",
+        "original": "؟NOTما وظيفة بوابة What is the function of a NOT Gate?",
+        "to": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة"
+      },
+      {
+        "id": "cs-q-04-06",
+        "from": "1 XOR When does an XOR Gate produce an output of 1?\nالقيمة متى تنتج بوابة",
+        "original": "؟1 القيمةXOR متى تنتج بوابة When does an XOR Gate produce an output of 1?",
+        "to": "1 XOR When does an XOR Gate produce an output of 1?\nالقيمة متى تنتج بوابة"
+      },
+      {
+        "id": "cs-q-04-07",
+        "from": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية",
+        "original": "؟AND 01 ما الناتج الصحيح للعملية What is the result of 1 AND 0?",
+        "to": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-08",
+        "from": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية",
+        "original": "؟OR 01 ما الناتج الصحيح للعملية What is the result of 1 OR 0?",
+        "to": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-09",
+        "from": "NOT 1 What is the result of NOT 1?\nما الناتج الصحيح للعملية",
+        "original": "؟NOT 1 ما الناتج الصحيح للعملية What is the result of NOT 1?",
+        "to": "NOT 1 What is the result of NOT 1?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-10",
+        "from": "XOR 11 What is the result of 1 XOR 1?\nما الناتج الصحيح للعملية",
+        "original": "؟XOR 11 ما الناتج الصحيح للعملية What is the result of 1 XOR 1?",
+        "to": "XOR 11 What is the result of 1 XOR 1?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-11",
+        "from": "1 + 1 What is the result of binary addition 1 + 1?\nما ناتج الجمع الثنائي",
+        "original": "؟1 + 1 ما ناتج الجمع الثنائي What is the result of binary addition 1 + 1?",
+        "to": "1 + 1 What is the result of binary addition 1 + 1?\nما ناتج الجمع الثنائي"
+      },
+      {
+        "id": "cs-q-04-12",
+        "from": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ",
+        "original": "في عملية الجمع الثنائي؟Carry ما المقصود بـ What does Carry mean in binary addition?",
+        "to": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ"
+      },
+      {
+        "id": "cs-q-04-13",
+        "from": "Half Adder What is the function of a Half Adder?\nما وظيفة",
+        "original": "؟Half Adderما وظيفة What is the function of a Half Adder?",
+        "to": "Half Adder What is the function of a Half Adder?\nما وظيفة"
+      },
+      {
+        "id": "cs-q-04-14",
+        "from": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في",
+        "original": "؟Half Adderما عدد المخرجات في How many outputs does a Half Adder have?",
+        "to": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في"
+      },
+      {
+        "id": "cs-q-04-15",
+        "from": "Half Adder Sum Which gate is used to produce the Sum in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيSum أي بوابة تستخدم إلنتاج Which gate is used to produce the Sum in a Half Adder?",
+        "to": "Half Adder Sum Which gate is used to produce the Sum in a Half Adder?\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-16",
+        "from": "Half Adder Carry Which gate is used to produce the Carry in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيCarry أي بوابة تستخدم إلنتاج Which gate is used to produce the Carry in a Half Adder?",
+        "to": "Half Adder Carry Which gate is used to produce the Carry in a Half Adder?\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-18",
+        "from": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في",
+        "original": "؟Full Adderكم عدد المدخالت في How many inputs does a Full Adder have?",
+        "to": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في"
+      },
+      {
+        "id": "cs-q-04-19",
+        "from": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة",
+        "original": "داخل المعالج؟ALU ما وظيفة What is the function of the ALU inside the CPU?",
+        "to": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة"
+      },
+      {
+        "id": "cs-q-04-20",
+        "from": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟",
+        "original": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟ What is the correct sequence of the following components?",
+        "to": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟"
+      },
+      {
+        "id": "cs-q-05-01",
+        "from": "Sound What is Sound\nما المقصود بالصوت ?",
+        "original": "؟ Soundما المقصود بالصوت ?What is Sound",
+        "to": "Sound What is Sound\nما المقصود بالصوت ?"
+      },
+      {
+        "id": "cs-q-05-02",
+        "from": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?",
+        "original": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?What type of signal represents natural sound",
+        "to": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?"
+      },
+      {
+        "id": "cs-q-05-03",
+        "from": "Microphone What is the function of a microphone\nما وظيفة الميكروفون ?",
+        "original": "؟ Microphoneما وظيفة الميكروفون ?What is the function of a microphone",
+        "to": "Microphone What is the function of a microphone\nما وظيفة الميكروفون ?"
+      },
+      {
+        "id": "cs-q-05-04",
+        "from": "ADC What does ADC stand for\nما المقصود بـ ?",
+        "original": "؟ ADCما المقصود بـ ?What does ADC stand for",
+        "to": "ADC What does ADC stand for\nما المقصود بـ ?"
+      },
+      {
+        "id": "cs-q-05-05",
+        "from": "ADC What is the function of an ADC?\nما وظيفة ؟",
+        "original": "ما وظيفةADC؟ What is the function of an ADC?",
+        "to": "ADC What is the function of an ADC?\nما وظيفة؟"
+      },
+      {
+        "id": "cs-q-05-06",
+        "from": "Sampling What is Sampling?\nما المقصود بعملية ؟",
+        "original": "ما المقصود بعمليةSampling؟ What is Sampling?",
+        "to": "Sampling What is Sampling?\nما المقصود بعملية؟"
+      },
+      {
+        "id": "cs-q-05-07",
+        "from": "Sampling Rate What does Sampling Rate mean?\nماذا يعني ؟",
+        "original": "ماذا يعنيSampling Rate؟ What does Sampling Rate mean?",
+        "to": "Sampling Rate What does Sampling Rate mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-08",
+        "from": "Sampling Rate What is the unit used to measure Sampling Rate?\nما وحدة قياس ؟",
+        "original": "ما وحدة قياسSampling Rate؟ What is the unit used to measure Sampling Rate?",
+        "to": "Sampling Rate What is the unit used to measure Sampling Rate?\nما وحدة قياس؟"
+      },
+      {
+        "id": "cs-q-05-09",
+        "from": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة ؟",
+        "original": "ماذا يعنيSampling Rate 44.1 بقيمةkHz؟ What does a Sampling Rate of 44.1 kHz mean?",
+        "to": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة؟"
+      },
+      {
+        "id": "cs-q-05-10",
+        "from": "Quantization What is Quantization?\nما المقصود بـ ؟",
+        "original": "ما المقصود بـQuantization؟ What is Quantization?",
+        "to": "Quantization What is Quantization?\nما المقصود بـ؟"
+      },
+      {
+        "id": "cs-q-05-11",
+        "from": "Bit Depth What does Bit Depth mean?\nماذا يعني ؟",
+        "original": "ماذا يعنيBit Depth؟ What does Bit Depth mean?",
+        "to": "Bit Depth What does Bit Depth mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-12",
+        "from": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام- ؟",
+        "original": "8 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 8-bit?",
+        "to": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام-؟"
+      },
+      {
+        "id": "cs-q-05-13",
+        "from": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام- ؟",
+        "original": "16 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 16-bit?",
+        "to": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام-؟"
+      },
+      {
+        "id": "cs-q-05-14",
+        "from": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit Depth?\nما الفرق األساسي بين و ؟",
+        "original": "ما الفرق األساسي بينSampling Rate وBit Depth؟ What is the main difference between Sampling Rate and Bit Depth?",
+        "to": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit Depth?\nما الفرق األساسي بين و؟"
+      },
+      {
+        "id": "cs-q-05-15",
+        "from": "DAC What is the function of a DAC?\nما وظيفة ؟",
+        "original": "ما وظيفةDAC؟ What is the function of a DAC?",
+        "to": "DAC What is the function of a DAC?\nما وظيفة؟"
+      },
+      {
+        "id": "cs-q-05-16",
+        "from": "Mono Audio What does Mono Audio mean?\nماذا يعني ؟",
+        "original": "ماذا يعنيMono Audio؟ What does Mono Audio mean?",
+        "to": "Mono Audio What does Mono Audio mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-17",
+        "from": "Stereo Audio What does Stereo Audio mean?\nماذا يعني ؟",
+        "original": "ماذا يعنيStereo Audio؟ What does Stereo Audio mean?",
+        "to": "Stereo Audio What does Stereo Audio mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-18",
+        "from": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟ Which of the following audio formats uses lossy compression?",
+        "to": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟"
+      },
+      {
+        "id": "cs-q-05-19",
+        "from": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟ Which of the following formats uses lossless compression?",
+        "to": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟"
+      },
+      {
+        "id": "cs-q-05-20",
+        "from": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟",
+        "original": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟ What is the correct sequence for recording and playing sound?",
+        "to": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟"
+      },
+      {
+        "id": "mg-q-39",
+        "from": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا () ؟",
+        "original": "أي الأهداف التالية يعد هدفًا ذكيًا ()SMART؟",
+        "to": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا ()؟"
+      },
+      {
+        "id": "mg-q-40",
+        "from": "M SMART\nالحرف في كلمة يشير إلى هدف:",
+        "original": "الحرف Mفي كلمة SMARTيشير إلى هدف:",
+        "to": "M SMART\nالحرف في كلمة يشير إلى هدف:"
+      }
+    ],
+    "unclear_rows": []
+  },
+  "third_pass": {
+    "taken_at": "2026-12-29T05:01:49.168Z",
+    "rewritten": 125,
+    "unclear": 0,
+    "changes": [
+      {
+        "id": "cs-q-01-01",
+        "from": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟",
+        "original": "What is the main func on of a computer? ما الوظيفة الأساسية للحاسب الآلي؟",
+        "to": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟"
+      },
+      {
+        "id": "cs-q-01-02",
+        "from": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "original": "Which of the following represents the basic computer opera on cycle? أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "to": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-01-03",
+        "from": "What is Data Data\nما المقصود بالبيانات",
+        "original": "What is Data؟ Dataما المقصود بالبيانات",
+        "to": "What is Data\nما المقصود بالبيانات"
+      },
+      {
+        "id": "cs-q-01-04",
+        "from": "What is Information Information\nما المقصود بالمعلومات",
+        "original": "What is Information؟ Informationما المقصود بالمعلومات",
+        "to": "What is Information\nما المقصود بالمعلومات"
+      },
+      {
+        "id": "cs-q-01-05",
+        "from": "Which of the following is Hardware Hardware\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Hardware؟ Hardwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Hardware\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-06",
+        "from": "Which of the following is Software Software\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Software؟ Softwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Software\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-07",
+        "from": "Which device is an Input Device?\nأي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "original": "Which device is an Input Device? أي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "to": "Which device is an Input\nأي جهاز مما يلي يعتبر جهاز إدخال؟"
+      },
+      {
+        "id": "cs-q-01-08",
+        "from": "Which device is an Output Device?\nأي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "original": "Which device is an Output Device? أي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "to": "Which device is an Output\nأي جهاز مما يلي يعتبر جهاز إخراج؟"
+      },
+      {
+        "id": "cs-q-01-09",
+        "from": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "original": "Why does a computer use the Binary System? لماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "to": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-10",
+        "from": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟",
+        "original": "Which two values are used in the Binary System? ما القيمتان المستخدمتان في النظام الثنائي؟",
+        "to": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-11",
+        "from": "What does the term Bit mean Bit\nماذا يعني المصطلح",
+        "original": "What does the term Bit mean؟ Bitماذا يعني المصطلح",
+        "to": "What does the term Bit mean\nماذا يعني المصطلح"
+      },
+      {
+        "id": "cs-q-01-12",
+        "from": "How many bits are contained in one Byte? Byte Bits\nواحد؟ الموجودة في كم عدد الـ",
+        "original": "How many bits are contained in one Byte? واحد؟Byte الموجودة فيBits كم عدد الـ",
+        "to": "How many bits are contained in one Byte? Byte\nواحد؟ الموجودة في كم عدد الـ"
+      },
+      {
+        "id": "cs-q-01-13",
+        "from": "What is a transistor?\nما هو الترانزستور؟",
+        "original": "What is a transistor? ما هو الترانزستور؟",
+        "to": "What is a transistor?\nما هو الترانزستور؟"
+      },
+      {
+        "id": "cs-q-01-14",
+        "from": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره",
+        "original": "A transistor can be simplified as an electronic: يمكن تبسيط فكرة الترانزستور باعتباره",
+        "to": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره"
+      },
+      {
+        "id": "cs-q-01-15",
+        "from": "In a simplified digital representa on, ON can be represented by: ON\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "original": "In a simplified digital representa on, ON can be represented by:  بـON يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "to": "In a simplified digital representa on, ON can be represented by:\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط"
+      },
+      {
+        "id": "cs-q-01-16",
+        "from": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "original": "Which component performs arithme c and logical opera ons? أي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "to": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟"
+      },
+      {
+        "id": "cs-q-01-17",
+        "from": "What does CPU stand for CPU\nماذا يعني الاختصار",
+        "original": "What does CPU stand for؟ CPUماذا يعني الاختصار",
+        "to": "What does CPU stand for\nماذا يعني الاختصار"
+      },
+      {
+        "id": "cs-q-01-18",
+        "from": "Which sequence correctly shows the rela onship between transistors and CPU CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "original": "Which sequence correctly shows the rela onship between transistors and CPU؟ CPUأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "to": "Which sequence correctly shows the rela onship between transistors and CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ"
+      },
+      {
+        "id": "cs-q-01-19",
+        "from": "How can a computer represent a character such as \"A\"? \" A\"\nكيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "original": "How can a computer represent a character such as \"A\"? \"؟ A\"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "to": "How can a computer represent a character such as \"A\"? \"\nكيف يمكن للكمبيوتر تمثيل حرف مثل"
+      },
+      {
+        "id": "cs-q-01-20",
+        "from": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "original": "Which statement best describes the main idea of this lecture? أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "to": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟"
+      },
+      {
+        "id": "cs-q-02-01",
+        "from": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟",
+        "original": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟ Which component is mainly responsible for execu ng instruc ons in a computer?",
+        "to": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟"
+      },
+      {
+        "id": "cs-q-02-02",
+        "from": "ALU What is the main func on of the ALU?\nما الوظيفة الأساسية للـ",
+        "original": "؟ALUما الوظيفة الأساسية للـ What is the main func on of the ALU?",
+        "to": "ALU What is the main func on of the\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-03",
+        "from": "Control Unit What is the main func on of the Control Unit?\nما الوظيفة الأساسية لوحدة التحكم",
+        "original": "؟Control Unitما الوظيفة الأساسية لوحدة التحكم What is the main func on of the Control Unit?",
+        "to": "Control Unit What is the main func on of the Control\nما الوظيفة الأساسية لوحدة التحكم"
+      },
+      {
+        "id": "cs-q-02-04",
+        "from": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟",
+        "original": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟ What is the correct order of the instruc on cycle?",
+        "to": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟"
+      },
+      {
+        "id": "cs-q-02-05",
+        "from": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة",
+        "original": "في المعالج؟Core ماذا تعني كلمة What does the term Core mean in a CPU?",
+        "to": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة"
+      },
+      {
+        "id": "cs-q-02-06",
+        "from": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟",
+        "original": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟ Which type of memory loses its contents when the computer is turned off?",
+        "to": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-02-07",
+        "from": "RAM What is the main func on of RAM?\nما الوظيفة الأساسية للـ",
+        "original": "؟RAMما الوظيفة الأساسية للـ What is the main func on of RAM?",
+        "to": "RAM What is the main func on of\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-08",
+        "from": "Which is generally faster?\nأيهما أسرع عادةً؟",
+        "original": "أيهما أسرع عادةً؟ Which is generally faster?",
+        "to": "Which is generally faster?\nأيهما أسرع عادةً؟"
+      },
+      {
+        "id": "cs-q-02-09",
+        "from": "Cache Memory What is the purpose of Cache Memory?\nما وظيفة",
+        "original": "؟Cache Memoryما وظيفة What is the purpose of Cache Memory?",
+        "to": "Cache Memory What is the purpose of Cache\nما وظيفة"
+      },
+      {
+        "id": "cs-q-02-10",
+        "from": "CPU Cache Which cache level is generally closest to the CPU?\nيكون عادةً الأقرب إلى أي مستوى من مستويات",
+        "original": "؟CPU يكون عادةً الأقرب إلىCache أي مستوى من مستويات Which cache level is generally closest to the CPU?",
+        "to": "CPU Cache Which cache level is generally closest to the\nيكون عادةً الأقرب إلى أي مستوى من مستويات"
+      },
+      {
+        "id": "cs-q-02-11",
+        "from": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟",
+        "original": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟ Which storage device uses mechanical moving parts?",
+        "to": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟"
+      },
+      {
+        "id": "cs-q-02-12",
+        "from": "SSD What does SSD stand for?\nما المقصود بـ",
+        "original": "؟SSDما المقصود بـ What does SSD stand for?",
+        "to": "SSD What does SSD stand for?\nما المقصود بـ"
+      },
+      {
+        "id": "cs-q-02-13",
+        "from": "Motherboard What is the main func on of the motherboard?\nما وظيفة الـ",
+        "original": "؟Motherboardما وظيفة الـ What is the main func on of the motherboard?",
+        "to": "Motherboard What is the main func on of the\nما وظيفة الـ"
+      },
+      {
+        "id": "cs-q-02-14",
+        "from": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit (PSU)?\nما وظيفة",
+        "original": "؟Power Supply Unit (PSU)ما وظيفة What is the func on of the Power Supply Unit (PSU)?",
+        "to": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit\nما وظيفة"
+      },
+      {
+        "id": "cs-q-02-15",
+        "from": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟",
+        "original": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟ Which component is especially important for graphics processing and gaming?",
+        "to": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟"
+      },
+      {
+        "id": "cs-q-02-16",
+        "from": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني",
+        "original": "في مواصفات جهاز؟GB DDR5 5600 ١٦ ماذا يعني What does 16GB DDR5 5600 mean in a computer specifica on?",
+        "to": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-17",
+        "from": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني",
+        "original": "؟TB NVMe SSD١ ماذا يعني What does 1TB NVMe SSD mean?",
+        "to": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-18",
+        "from": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات",
+        "original": "؟F ماذا يعني الحرف، Intel Core i5-14400Fفي المواصفات In Intel Core i5-14400F, what does the le er F generally indicate?",
+        "to": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات"
+      },
+      {
+        "id": "cs-q-02-19",
+        "from": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟",
+        "original": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟ Which factor should be considered when comparing two CPUs?",
+        "to": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟"
+      },
+      {
+        "id": "cs-q-02-20",
+        "from": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟",
+        "original": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟ What is the most important rule when buying computer components?",
+        "to": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-03-01",
+        "from": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟",
+        "original": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟ Which number system is mainly used in everyday life?",
+        "to": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟"
+      },
+      {
+        "id": "cs-q-03-02",
+        "from": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟",
+        "original": "كم عدد الرموز التي يستخدمها النظام الثنائي؟ How many digits does the Binary Number System use?",
+        "to": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-03",
+        "from": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟",
+        "original": "ما الرقمان المستخدمان في النظام الثنائي؟ Which two digits are used in the Binary Number System?",
+        "to": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-04",
+        "from": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟",
+        "original": "ما أصغر وحدة للبيانات الرقمية؟ What is the smallest unit of digital data?",
+        "to": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟"
+      },
+      {
+        "id": "cs-q-03-05",
+        "from": "Bit Byte How many bits are there in one byte?\nكم يوجد في واحد؟",
+        "original": "كمBit يوجد فيByte واحد؟ How many bits are there in one byte?",
+        "to": "Bit Byte How many bits are there in one\nكم يوجد في واحد؟"
+      },
+      {
+        "id": "cs-q-03-06",
+        "from": "Binary Number Which of the following is a valid binary number?\nأي من الأرقام التالية يمثل صحي ًحا؟",
+        "original": "أي من الأرقام التالية يمثلBinary Number صحي ًحا؟ Which of the following is a valid binary number?",
+        "to": "Binary Number Which of the following is a valid binary\nأي من الأرقام التالية يمثل صحي ًحا؟"
+      },
+      {
+        "id": "cs-q-03-07",
+        "from": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي",
+        "original": "؟١٠١١2 ما القيمة العشرية للعدد الثنائي What is the decimal value of 10112?",
+        "to": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي"
+      },
+      {
+        "id": "cs-q-03-08",
+        "from": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟١٣ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 13?",
+        "to": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-09",
+        "from": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟",
+        "original": "النظام الثمانيOctal يعتمد على كم رقم؟ How many digits does the Octal system use?",
+        "to": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟"
+      },
+      {
+        "id": "cs-q-03-10",
+        "from": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟",
+        "original": "ما الأرقام المسموح باستخدامها في النظام الثماني؟ Which digits are used in the Octal system?",
+        "to": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟"
+      },
+      {
+        "id": "cs-q-03-11",
+        "from": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر؟",
+        "original": "كم رمزً ا يستخدم النظام السداسي عشرHexadecimal؟ How many symbols are used in the Hexadecimal system?",
+        "to": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر؟"
+      },
+      {
+        "id": "cs-q-03-12",
+        "from": "A Hexadecimal What does A represent in Hexadecimal?\nماذا يمثل الرمز في؟",
+        "original": "ماذا يمثل الرمزA فيHexadecimal؟ What does A represent in Hexadecimal?",
+        "to": "A Hexadecimal What does A represent in\nماذا يمثل الرمز في؟"
+      },
+      {
+        "id": "cs-q-03-13",
+        "from": "F Hexadecimal What does F represent in Hexadecimal?\nماذا يمثل الرمز في؟",
+        "original": "ماذا يمثل الرمزF فيHexadecimal؟ What does F represent in Hexadecimal?",
+        "to": "F Hexadecimal What does F represent in\nماذا يمثل الرمز في؟"
+      },
+      {
+        "id": "cs-q-03-14",
+        "from": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً",
+        "original": "لماذا يستخدمHexadecimal كثيرا في علوم الحاسب؟ ً Why is Hexadecimal commonly used in compu ng?",
+        "to": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً"
+      },
+      {
+        "id": "cs-q-03-15",
+        "from": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟",
+        "original": "كمBit يمكن تمثيلها برمزHexadecimal واحد؟ How many bits can be represented by one hexadecimal digit?",
+        "to": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟"
+      },
+      {
+        "id": "cs-q-03-16",
+        "from": "A ASCII What is the decimal ASCII value of the character A?\nما القيمة العشرية للحرف في؟",
+        "original": "ما القيمة العشرية للحرفA فيASCII؟ What is the decimal ASCII value of the character A?",
+        "to": "A ASCII What is the decimal ASCII value of the character\nما القيمة العشرية للحرف في؟"
+      },
+      {
+        "id": "cs-q-03-17",
+        "from": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟٦٥ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 65?",
+        "to": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-18",
+        "from": "ASCII What is a major limita on of ASCII?\nما المشكلة الأساسية في؟",
+        "original": "ما المشكلة الأساسية فيASCII؟ What is a major limita on of ASCII?",
+        "to": "ASCII What is a major limita on of\nما المشكلة الأساسية في؟"
+      },
+      {
+        "id": "cs-q-03-19",
+        "from": "Unicode What is the main purpose of Unicode?\nما الهدف الأساسي من؟",
+        "original": "ما الهدف الأساسي منUnicode؟ What is the main purpose of Unicode?",
+        "to": "Unicode What is the main purpose of\nما الهدف الأساسي من؟"
+      },
+      {
+        "id": "cs-q-03-20",
+        "from": "UTF-8 What is UTF-8?\nما؟",
+        "original": "ماUTF-8؟ What is UTF-8?",
+        "to": "UTF-8 What is\nما؟"
+      },
+      {
+        "id": "cs-q-04-01",
+        "from": "Logic Gates What are Logic Gates?\nما المقصود بالبوابات المنطقية",
+        "original": "؟Logic Gatesما المقصود بالبوابات المنطقية What are Logic Gates?",
+        "to": "Logic Gates What are Logic\nما المقصود بالبوابات المنطقية"
+      },
+      {
+        "id": "cs-q-04-02",
+        "from": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة",
+        "original": "المستخدمة في األمثلة؟AND كم عدد المدخالت في بوابة How many inputs does the AND Gate have in our examples?",
+        "to": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة"
+      },
+      {
+        "id": "cs-q-04-03",
+        "from": "1 AND When does an AND Gate produce an output of 1?\nيساوي متى يكون خرج",
+        "original": "؟1 يساويAND متى يكون خرج When does an AND Gate produce an output of 1?",
+        "to": "1 AND When does an AND Gate produce an output of\nيساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-04",
+        "from": "1 OR When does an OR Gate produce an output of 1?\nيساوي متى يكون خرج",
+        "original": "؟1 يساويOR متى يكون خرج When does an OR Gate produce an output of 1?",
+        "to": "1 OR When does an OR Gate produce an output of\nيساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-05",
+        "from": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة",
+        "original": "؟NOTما وظيفة بوابة What is the function of a NOT Gate?",
+        "to": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة"
+      },
+      {
+        "id": "cs-q-04-06",
+        "from": "1 XOR When does an XOR Gate produce an output of 1?\nالقيمة متى تنتج بوابة",
+        "original": "؟1 القيمةXOR متى تنتج بوابة When does an XOR Gate produce an output of 1?",
+        "to": "1 XOR When does an XOR Gate produce an output of\nالقيمة متى تنتج بوابة"
+      },
+      {
+        "id": "cs-q-04-07",
+        "from": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية",
+        "original": "؟AND 01 ما الناتج الصحيح للعملية What is the result of 1 AND 0?",
+        "to": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-08",
+        "from": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية",
+        "original": "؟OR 01 ما الناتج الصحيح للعملية What is the result of 1 OR 0?",
+        "to": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-09",
+        "from": "NOT 1 What is the result of NOT 1?\nما الناتج الصحيح للعملية",
+        "original": "؟NOT 1 ما الناتج الصحيح للعملية What is the result of NOT 1?",
+        "to": "NOT 1 What is the result of NOT\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-10",
+        "from": "XOR 11 What is the result of 1 XOR 1?\nما الناتج الصحيح للعملية",
+        "original": "؟XOR 11 ما الناتج الصحيح للعملية What is the result of 1 XOR 1?",
+        "to": "XOR 11 What is the result of 1 XOR\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-11",
+        "from": "1 + 1 What is the result of binary addition 1 + 1?\nما ناتج الجمع الثنائي",
+        "original": "؟1 + 1 ما ناتج الجمع الثنائي What is the result of binary addition 1 + 1?",
+        "to": "1 + 1 What is the result of binary addition 1 +\nما ناتج الجمع الثنائي"
+      },
+      {
+        "id": "cs-q-04-12",
+        "from": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ",
+        "original": "في عملية الجمع الثنائي؟Carry ما المقصود بـ What does Carry mean in binary addition?",
+        "to": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ"
+      },
+      {
+        "id": "cs-q-04-13",
+        "from": "Half Adder What is the function of a Half Adder?\nما وظيفة",
+        "original": "؟Half Adderما وظيفة What is the function of a Half Adder?",
+        "to": "Half Adder What is the function of a Half\nما وظيفة"
+      },
+      {
+        "id": "cs-q-04-14",
+        "from": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في",
+        "original": "؟Half Adderما عدد المخرجات في How many outputs does a Half Adder have?",
+        "to": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في"
+      },
+      {
+        "id": "cs-q-04-15",
+        "from": "Half Adder Sum Which gate is used to produce the Sum in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيSum أي بوابة تستخدم إلنتاج Which gate is used to produce the Sum in a Half Adder?",
+        "to": "Half Adder Sum Which gate is used to produce the Sum in a Half\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-16",
+        "from": "Half Adder Carry Which gate is used to produce the Carry in a Half Adder?\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيCarry أي بوابة تستخدم إلنتاج Which gate is used to produce the Carry in a Half Adder?",
+        "to": "Half Adder Carry Which gate is used to produce the Carry in a Half\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-18",
+        "from": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في",
+        "original": "؟Full Adderكم عدد المدخالت في How many inputs does a Full Adder have?",
+        "to": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في"
+      },
+      {
+        "id": "cs-q-04-19",
+        "from": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة",
+        "original": "داخل المعالج؟ALU ما وظيفة What is the function of the ALU inside the CPU?",
+        "to": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة"
+      },
+      {
+        "id": "cs-q-04-20",
+        "from": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟",
+        "original": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟ What is the correct sequence of the following components?",
+        "to": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟"
+      },
+      {
+        "id": "cs-q-05-01",
+        "from": "Sound What is Sound\nما المقصود بالصوت ?",
+        "original": "؟ Soundما المقصود بالصوت ?What is Sound",
+        "to": "Sound What is\nما المقصود بالصوت ?"
+      },
+      {
+        "id": "cs-q-05-02",
+        "from": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?",
+        "original": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?What type of signal represents natural sound",
+        "to": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?"
+      },
+      {
+        "id": "cs-q-05-03",
+        "from": "Microphone What is the function of a microphone\nما وظيفة الميكروفون ?",
+        "original": "؟ Microphoneما وظيفة الميكروفون ?What is the function of a microphone",
+        "to": "Microphone What is the function of a\nما وظيفة الميكروفون ?"
+      },
+      {
+        "id": "cs-q-05-04",
+        "from": "ADC What does ADC stand for\nما المقصود بـ ?",
+        "original": "؟ ADCما المقصود بـ ?What does ADC stand for",
+        "to": "ADC What does ADC stand for\nما المقصود بـ ?"
+      },
+      {
+        "id": "cs-q-05-05",
+        "from": "ADC What is the function of an ADC?\nما وظيفة؟",
+        "original": "ما وظيفةADC؟ What is the function of an ADC?",
+        "to": "ADC What is the function of an\nما وظيفة؟"
+      },
+      {
+        "id": "cs-q-05-06",
+        "from": "Sampling What is Sampling?\nما المقصود بعملية؟",
+        "original": "ما المقصود بعمليةSampling؟ What is Sampling?",
+        "to": "Sampling What is\nما المقصود بعملية؟"
+      },
+      {
+        "id": "cs-q-05-07",
+        "from": "Sampling Rate What does Sampling Rate mean?\nماذا يعني؟",
+        "original": "ماذا يعنيSampling Rate؟ What does Sampling Rate mean?",
+        "to": "Sampling Rate What does Sampling Rate mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-08",
+        "from": "Sampling Rate What is the unit used to measure Sampling Rate?\nما وحدة قياس؟",
+        "original": "ما وحدة قياسSampling Rate؟ What is the unit used to measure Sampling Rate?",
+        "to": "Sampling Rate What is the unit used to measure Sampling\nما وحدة قياس؟"
+      },
+      {
+        "id": "cs-q-05-09",
+        "from": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة؟",
+        "original": "ماذا يعنيSampling Rate 44.1 بقيمةkHz؟ What does a Sampling Rate of 44.1 kHz mean?",
+        "to": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة؟"
+      },
+      {
+        "id": "cs-q-05-10",
+        "from": "Quantization What is Quantization?\nما المقصود بـ؟",
+        "original": "ما المقصود بـQuantization؟ What is Quantization?",
+        "to": "Quantization What is\nما المقصود بـ؟"
+      },
+      {
+        "id": "cs-q-05-11",
+        "from": "Bit Depth What does Bit Depth mean?\nماذا يعني؟",
+        "original": "ماذا يعنيBit Depth؟ What does Bit Depth mean?",
+        "to": "Bit Depth What does Bit Depth mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-12",
+        "from": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام-؟",
+        "original": "8 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 8-bit?",
+        "to": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام-؟"
+      },
+      {
+        "id": "cs-q-05-13",
+        "from": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام-؟",
+        "original": "16 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 16-bit?",
+        "to": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام-؟"
+      },
+      {
+        "id": "cs-q-05-14",
+        "from": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit Depth?\nما الفرق األساسي بين و؟",
+        "original": "ما الفرق األساسي بينSampling Rate وBit Depth؟ What is the main difference between Sampling Rate and Bit Depth?",
+        "to": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit\nما الفرق األساسي بين و؟"
+      },
+      {
+        "id": "cs-q-05-15",
+        "from": "DAC What is the function of a DAC?\nما وظيفة؟",
+        "original": "ما وظيفةDAC؟ What is the function of a DAC?",
+        "to": "DAC What is the function of a\nما وظيفة؟"
+      },
+      {
+        "id": "cs-q-05-16",
+        "from": "Mono Audio What does Mono Audio mean?\nماذا يعني؟",
+        "original": "ماذا يعنيMono Audio؟ What does Mono Audio mean?",
+        "to": "Mono Audio What does Mono Audio mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-17",
+        "from": "Stereo Audio What does Stereo Audio mean?\nماذا يعني؟",
+        "original": "ماذا يعنيStereo Audio؟ What does Stereo Audio mean?",
+        "to": "Stereo Audio What does Stereo Audio mean?\nماذا يعني؟"
+      },
+      {
+        "id": "cs-q-05-18",
+        "from": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟ Which of the following audio formats uses lossy compression?",
+        "to": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟"
+      },
+      {
+        "id": "cs-q-05-19",
+        "from": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟ Which of the following formats uses lossless compression?",
+        "to": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟"
+      },
+      {
+        "id": "cs-q-05-20",
+        "from": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟",
+        "original": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟ What is the correct sequence for recording and playing sound?",
+        "to": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟"
+      },
+      {
+        "id": "enq-03-1",
+        "from": "bank note\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح bank note؟",
+        "to": "bank note\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-2",
+        "from": "bankruptcy\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح bankruptcy؟",
+        "to": "bankruptcy\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-3",
+        "from": "economic bubble\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح economic bubble؟",
+        "to": "economic bubble\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-4",
+        "from": "win-win situation\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح win-win situation؟",
+        "to": "win-win situation\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-5",
+        "from": "CFO\nاختصار يشير إلى:",
+        "original": "اختصار CFO يشير إلى:",
+        "to": "CFO\nاختصار يشير إلى:"
+      },
+      {
+        "id": "enq-03-6",
+        "from": "target audience\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح target audience؟",
+        "to": "target audience\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-7",
+        "from": "price fluctuation\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح price fluctuation؟",
+        "to": "price fluctuation\nماذا يعني مصطلح؟"
+      },
+      {
+        "id": "enq-03-8",
+        "from": "loan collateral\nماذا يعني مصطلح في المحاضرة؟",
+        "original": "ماذا يعني مصطلح loan collateral في المحاضرة؟",
+        "to": "loan collateral\nماذا يعني مصطلح في المحاضرة؟"
+      },
+      {
+        "id": "enq-05-2",
+        "from": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟",
+        "original": "من يشغل مناصب الـ c-suite ويعمل كرأس للشركة؟",
+        "to": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟"
+      },
+      {
+        "id": "enq-05-8",
+        "from": "COO\nمن مسؤوليات المذكورة في المحاضرة:",
+        "original": "من مسؤوليات COO المذكورة في المحاضرة:",
+        "to": "COO\nمن مسؤوليات المذكورة في المحاضرة:"
+      },
+      {
+        "id": "enq-10-3",
+        "from": "Reliable\nكلمة تعني:",
+        "original": "كلمة Reliable تعني:",
+        "to": "Reliable\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-4",
+        "from": "Detail-oriented\nكلمة تعني:",
+        "original": "كلمة Detail-oriented تعني:",
+        "to": "Detail-oriented\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-8",
+        "from": "I look forward to hear from you soon\nعبارة تُستخدم في:",
+        "original": "عبارة I look forward to hear from you soon تُستخدم في:",
+        "to": "I look forward to hear from you soon\nعبارة تُستخدم في:"
+      },
+      {
+        "id": "enq-11-4",
+        "from": "Guerrilla marketing\nحسب المحاضرة هو:",
+        "original": "Guerrilla marketing حسب المحاضرة هو:",
+        "to": "Guerrilla marketing\nحسب المحاضرة هو:"
+      },
+      {
+        "id": "enrev1-03",
+        "from": "Banknote means\nورقة نقدية.",
+        "original": "Banknote means ورقة نقدية.",
+        "to": "Banknote means\nورقة نقدية."
+      },
+      {
+        "id": "enrev1-04",
+        "from": "Currency in circulation means\nالعملة المتداولة.",
+        "original": "Currency in circulation means العملة المتداولة.",
+        "to": "Currency in circulation means\nالعملة المتداولة."
+      },
+      {
+        "id": "enrev1-07",
+        "from": "Economic bubble means\nفقاعة اقتصادية.",
+        "original": "Economic bubble means فقاعة اقتصادية.",
+        "to": "Economic bubble means\nفقاعة اقتصادية."
+      },
+      {
+        "id": "enrev1-09",
+        "from": "Price fluctuation means\nسعر البيع.",
+        "original": "Price fluctuation means سعر البيع.",
+        "to": "Price fluctuation means\nسعر البيع."
+      },
+      {
+        "id": "enrev1-11",
+        "from": "Farmer's market:\nسوق الاستعمال الثاني.",
+        "original": "Farmer's market: سوق الاستعمال الثاني.",
+        "to": "Farmer's market:\nسوق الاستعمال الثاني."
+      },
+      {
+        "id": "enrev1-12",
+        "from": "Mobile commerce:\nالتجارة الهواتف المحمولة.",
+        "original": "Mobile commerce: التجارة الهواتف المحمولة.",
+        "to": "Mobile commerce:\nالتجارة الهواتف المحمولة."
+      },
+      {
+        "id": "enrev1-13",
+        "from": "Target Audience:\nالعميل المستهدف.",
+        "original": "Target Audience: العميل المستهدف.",
+        "to": "Target Audience:\nالعميل المستهدف."
+      },
+      {
+        "id": "enrev5-06",
+        "from": "Team Leader.\nمجتهد:",
+        "original": "مجتهد: Team Leader.",
+        "to": "Team Leader.\nمجتهد:"
+      },
+      {
+        "id": "enrev5-36",
+        "from": "Reliable means\nشخص مهمل.",
+        "original": "Reliable means شخص مهمل.",
+        "to": "Reliable means\nشخص مهمل."
+      },
+      {
+        "id": "enrev5-37",
+        "from": "Hardworking person means\nسريع التعلم.",
+        "original": "Hardworking person means سريع التعلم.",
+        "to": "Hardworking person means\nسريع التعلم."
+      },
+      {
+        "id": "mg-q-39",
+        "from": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا ()؟",
+        "original": "أي الأهداف التالية يعد هدفًا ذكيًا ()SMART؟",
+        "to": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا ()؟"
+      },
+      {
+        "id": "mg-q-40",
+        "from": "M SMART\nالحرف في كلمة يشير إلى هدف:",
+        "original": "الحرف Mفي كلمة SMARTيشير إلى هدف:",
+        "to": "M SMART\nالحرف في كلمة يشير إلى هدف:"
+      }
+    ],
+    "unclear_rows": []
+  },
+  "final_pass": {
+    "taken_at": "2026-12-29T05:02:13.225Z",
+    "rewritten": 125,
+    "unclear": 0,
+    "changes": [
+      {
+        "id": "enrev1-03",
+        "from": "Banknote means\nورقة نقدية.",
+        "original": "Banknote means ورقة نقدية.",
+        "to": "Banknote means\nورقة نقدية."
+      },
+      {
+        "id": "enrev1-04",
+        "from": "Currency in circulation means\nالعملة المتداولة.",
+        "original": "Currency in circulation means العملة المتداولة.",
+        "to": "Currency in circulation means\nالعملة المتداولة."
+      },
+      {
+        "id": "enrev1-07",
+        "from": "Economic bubble means\nفقاعة اقتصادية.",
+        "original": "Economic bubble means فقاعة اقتصادية.",
+        "to": "Economic bubble means\nفقاعة اقتصادية."
+      },
+      {
+        "id": "enrev1-09",
+        "from": "Price fluctuation means\nسعر البيع.",
+        "original": "Price fluctuation means سعر البيع.",
+        "to": "Price fluctuation means\nسعر البيع."
+      },
+      {
+        "id": "enrev1-11",
+        "from": "Farmer's market:\nسوق الاستعمال الثاني.",
+        "original": "Farmer's market: سوق الاستعمال الثاني.",
+        "to": "Farmer's market:\nسوق الاستعمال الثاني."
+      },
+      {
+        "id": "enrev1-12",
+        "from": "Mobile commerce:\nالتجارة الهواتف المحمولة.",
+        "original": "Mobile commerce: التجارة الهواتف المحمولة.",
+        "to": "Mobile commerce:\nالتجارة الهواتف المحمولة."
+      },
+      {
+        "id": "enrev1-13",
+        "from": "Target Audience:\nالعميل المستهدف.",
+        "original": "Target Audience: العميل المستهدف.",
+        "to": "Target Audience:\nالعميل المستهدف."
+      },
+      {
+        "id": "enq-03-1",
+        "from": "bank note\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح bank note؟",
+        "to": "bank note\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-2",
+        "from": "bankruptcy\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح bankruptcy؟",
+        "to": "bankruptcy\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-3",
+        "from": "economic bubble\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح economic bubble؟",
+        "to": "economic bubble\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-4",
+        "from": "win-win situation\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح win-win situation؟",
+        "to": "win-win situation\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-5",
+        "from": "CFO\nاختصار يشير إلى:",
+        "original": "اختصار CFO يشير إلى:",
+        "to": "CFO\nاختصار يشير إلى:"
+      },
+      {
+        "id": "enq-03-6",
+        "from": "target audience\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح target audience؟",
+        "to": "target audience\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-7",
+        "from": "price fluctuation\nماذا يعني مصطلح؟",
+        "original": "ماذا يعني مصطلح price fluctuation؟",
+        "to": "price fluctuation\nماذا يعني مصطلح ؟"
+      },
+      {
+        "id": "enq-03-8",
+        "from": "loan collateral\nماذا يعني مصطلح في المحاضرة؟",
+        "original": "ماذا يعني مصطلح loan collateral في المحاضرة؟",
+        "to": "loan collateral\nماذا يعني مصطلح في المحاضرة؟"
+      },
+      {
+        "id": "enq-05-2",
+        "from": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟",
+        "original": "من يشغل مناصب الـ c-suite ويعمل كرأس للشركة؟",
+        "to": "c-suite\nمن يشغل مناصب الـ ويعمل كرأس للشركة؟"
+      },
+      {
+        "id": "enq-05-8",
+        "from": "COO\nمن مسؤوليات المذكورة في المحاضرة:",
+        "original": "من مسؤوليات COO المذكورة في المحاضرة:",
+        "to": "COO\nمن مسؤوليات المذكورة في المحاضرة:"
+      },
+      {
+        "id": "enq-10-3",
+        "from": "Reliable\nكلمة تعني:",
+        "original": "كلمة Reliable تعني:",
+        "to": "Reliable\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-4",
+        "from": "Detail-oriented\nكلمة تعني:",
+        "original": "كلمة Detail-oriented تعني:",
+        "to": "Detail-oriented\nكلمة تعني:"
+      },
+      {
+        "id": "enq-10-8",
+        "from": "I look forward to hear from you soon\nعبارة تُستخدم في:",
+        "original": "عبارة I look forward to hear from you soon تُستخدم في:",
+        "to": "I look forward to hear from you soon\nعبارة تُستخدم في:"
+      },
+      {
+        "id": "enq-11-4",
+        "from": "Guerrilla marketing\nحسب المحاضرة هو:",
+        "original": "Guerrilla marketing حسب المحاضرة هو:",
+        "to": "Guerrilla marketing\nحسب المحاضرة هو:"
+      },
+      {
+        "id": "enrev5-06",
+        "from": "Team Leader.\nمجتهد:",
+        "original": "مجتهد: Team Leader.",
+        "to": "Team Leader.\nمجتهد:"
+      },
+      {
+        "id": "enrev5-36",
+        "from": "Reliable means\nشخص مهمل.",
+        "original": "Reliable means شخص مهمل.",
+        "to": "Reliable means\nشخص مهمل."
+      },
+      {
+        "id": "enrev5-37",
+        "from": "Hardworking person means\nسريع التعلم.",
+        "original": "Hardworking person means سريع التعلم.",
+        "to": "Hardworking person means\nسريع التعلم."
+      },
+      {
+        "id": "cs-q-01-01",
+        "from": "What is the main func on of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟",
+        "original": "What is the main func on of a computer? ما الوظيفة الأساسية للحاسب الآلي؟",
+        "to": "What is the main function of a computer?\nما الوظيفة الأساسية للحاسب الآلي؟"
+      },
+      {
+        "id": "cs-q-01-02",
+        "from": "Which of the following represents the basic computer opera on cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "original": "Which of the following represents the basic computer opera on cycle? أي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟",
+        "to": "Which of the following represents the basic computer operation cycle?\nأي مما يلي يمثل دورة العمل الأساسية للكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-01-03",
+        "from": "What is Data\nما المقصود بالبيانات",
+        "original": "What is Data؟ Dataما المقصود بالبيانات",
+        "to": "What is Data\nما المقصود بالبيانات"
+      },
+      {
+        "id": "cs-q-01-04",
+        "from": "What is Information\nما المقصود بالمعلومات",
+        "original": "What is Information؟ Informationما المقصود بالمعلومات",
+        "to": "What is Information\nما المقصود بالمعلومات"
+      },
+      {
+        "id": "cs-q-01-05",
+        "from": "Which of the following is Hardware\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Hardware؟ Hardwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Hardware\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-06",
+        "from": "Which of the following is Software\nأي مما يلي يعتبر من الـ",
+        "original": "Which of the following is Software؟ Softwareأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Software\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-07",
+        "from": "Which device is an Input\nأي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "original": "Which device is an Input Device? أي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "to": "Which device is an Input\nأي جهاز مما يلي يعتبر جهاز إدخال؟"
+      },
+      {
+        "id": "cs-q-01-08",
+        "from": "Which device is an Output\nأي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "original": "Which device is an Output Device? أي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "to": "Which device is an Output\nأي جهاز مما يلي يعتبر جهاز إخراج؟"
+      },
+      {
+        "id": "cs-q-01-09",
+        "from": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "original": "Why does a computer use the Binary System? لماذا يستخدم الكمبيوتر النظام الثنائي؟",
+        "to": "Why does a computer use the Binary System?\nلماذا يستخدم الكمبيوتر النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-10",
+        "from": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟",
+        "original": "Which two values are used in the Binary System? ما القيمتان المستخدمتان في النظام الثنائي؟",
+        "to": "Which two values are used in the Binary System?\nما القيمتان المستخدمتان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-01-11",
+        "from": "What does the term Bit mean\nماذا يعني المصطلح",
+        "original": "What does the term Bit mean؟ Bitماذا يعني المصطلح",
+        "to": "What does the term Bit mean\nماذا يعني المصطلح"
+      },
+      {
+        "id": "cs-q-01-12",
+        "from": "How many bits are contained in one Byte? Byte\nواحد؟ الموجودة في كم عدد الـ",
+        "original": "How many bits are contained in one Byte? واحد؟Byte الموجودة فيBits كم عدد الـ",
+        "to": "How many bits are contained in one Byte? Byte\nواحد؟ الموجودة في كم عدد الـ"
+      },
+      {
+        "id": "cs-q-01-13",
+        "from": "What is a transistor?\nما هو الترانزستور؟",
+        "original": "What is a transistor? ما هو الترانزستور؟",
+        "to": "What is a transistor?\nما هو الترانزستور؟"
+      },
+      {
+        "id": "cs-q-01-14",
+        "from": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره",
+        "original": "A transistor can be simplified as an electronic: يمكن تبسيط فكرة الترانزستور باعتباره",
+        "to": "A transistor can be simplified as an electronic:\nيمكن تبسيط فكرة الترانزستور باعتباره"
+      },
+      {
+        "id": "cs-q-01-15",
+        "from": "In a simplified digital representa on, ON can be represented by:\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "original": "In a simplified digital representa on, ON can be represented by:  بـON يمكن تمثيل حالة،في التمثيل الرقمي المبسط",
+        "to": "In a simplified digital representa on, ON can be represented by:\nبـ يمكن تمثيل حالة،في التمثيل الرقمي المبسط"
+      },
+      {
+        "id": "cs-q-01-16",
+        "from": "Which component performs arithme c and logical opera ons?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "original": "Which component performs arithme c and logical opera ons? أي مكون يقوم بالعمليات الحسابية والمنطقية؟",
+        "to": "Which component performs arithme c and logical operations?\nأي مكون يقوم بالعمليات الحسابية والمنطقية؟"
+      },
+      {
+        "id": "cs-q-01-17",
+        "from": "What does CPU stand for\nماذا يعني الاختصار",
+        "original": "What does CPU stand for؟ CPUماذا يعني الاختصار",
+        "to": "What does CPU stand for\nماذا يعني الاختصار"
+      },
+      {
+        "id": "cs-q-01-18",
+        "from": "Which sequence correctly shows the rela onship between transistors and CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "original": "Which sequence correctly shows the rela onship between transistors and CPU؟ CPUأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "to": "Which sequence correctly shows the rela onship between transistors and CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ"
+      },
+      {
+        "id": "cs-q-01-19",
+        "from": "How can a computer represent a character such as \"A\"? \"\nكيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "original": "How can a computer represent a character such as \"A\"? \"؟ A\"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "to": "How can a computer represent a character such as \"A\"? \"\n\" \"? \"؟ \"كيف يمكن للكمبيوتر تمثيل حرف مثل"
+      },
+      {
+        "id": "cs-q-01-20",
+        "from": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "original": "Which statement best describes the main idea of this lecture? أي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟",
+        "to": "Which statement best describes the main idea of this lecture?\nأي عبارة توضح أفضل فكرة رئيسية في هذه المحاضرة؟"
+      },
+      {
+        "id": "cs-q-02-01",
+        "from": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟",
+        "original": "ما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟ Which component is mainly responsible for execu ng instruc ons in a computer?",
+        "to": "Which component is mainly responsible for execu ng instruc ons in a computer?\nما هو الجزء الأساسي المسؤول عن تنفيذ التعليمات في الحاسب؟"
+      },
+      {
+        "id": "cs-q-02-02",
+        "from": "ALU What is the main func on of the\nما الوظيفة الأساسية للـ",
+        "original": "؟ALUما الوظيفة الأساسية للـ What is the main func on of the ALU?",
+        "to": "ALU What is the main function of the\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-03",
+        "from": "Control Unit What is the main func on of the Control\nما الوظيفة الأساسية لوحدة التحكم",
+        "original": "؟Control Unitما الوظيفة الأساسية لوحدة التحكم What is the main func on of the Control Unit?",
+        "to": "Control Unit What is the main function of the Control\nما الوظيفة الأساسية لوحدة التحكم"
+      },
+      {
+        "id": "cs-q-02-04",
+        "from": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟",
+        "original": "ما الترتيب الصحيح لدورة تنفيذ التعليمات؟ What is the correct order of the instruc on cycle?",
+        "to": "What is the correct order of the instruc on cycle?\nما الترتيب الصحيح لدورة تنفيذ التعليمات؟"
+      },
+      {
+        "id": "cs-q-02-05",
+        "from": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة",
+        "original": "في المعالج؟Core ماذا تعني كلمة What does the term Core mean in a CPU?",
+        "to": "Core What does the term Core mean in a CPU?\nفي المعالج؟ ماذا تعني كلمة"
+      },
+      {
+        "id": "cs-q-02-06",
+        "from": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟",
+        "original": "أي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟ Which type of memory loses its contents when the computer is turned off?",
+        "to": "Which type of memory loses its contents when the computer is turned off?\nأي نوع من الذاكرة يفقد محتوياته عند إيقاف تشغيل الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-02-07",
+        "from": "RAM What is the main func on of\nما الوظيفة الأساسية للـ",
+        "original": "؟RAMما الوظيفة الأساسية للـ What is the main func on of RAM?",
+        "to": "RAM What is the main function of\nما الوظيفة الأساسية للـ"
+      },
+      {
+        "id": "cs-q-02-08",
+        "from": "Which is generally faster?\nأيهما أسرع عادةً؟",
+        "original": "أيهما أسرع عادةً؟ Which is generally faster?",
+        "to": "Which is generally faster?\nأيهما أسرع عادةً؟"
+      },
+      {
+        "id": "cs-q-02-09",
+        "from": "Cache Memory What is the purpose of Cache\nما وظيفة",
+        "original": "؟Cache Memoryما وظيفة What is the purpose of Cache Memory?",
+        "to": "Cache Memory What is the purpose of Cache\nما وظيفة"
+      },
+      {
+        "id": "cs-q-02-10",
+        "from": "CPU Cache Which cache level is generally closest to the\nيكون عادةً الأقرب إلى أي مستوى من مستويات",
+        "original": "؟CPU يكون عادةً الأقرب إلىCache أي مستوى من مستويات Which cache level is generally closest to the CPU?",
+        "to": "CPU Cache Which cache level is generally closest to the\nيكون عادةً الأقرب إلى أي مستوى من مستويات"
+      },
+      {
+        "id": "cs-q-02-11",
+        "from": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟",
+        "original": "أي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟ Which storage device uses mechanical moving parts?",
+        "to": "Which storage device uses mechanical moving parts?\nأي نوع من وحدات التخزين يعتمد على أجزاء ميكانيكية متحركة؟"
+      },
+      {
+        "id": "cs-q-02-12",
+        "from": "SSD What does SSD stand for?\nما المقصود بـ",
+        "original": "؟SSDما المقصود بـ What does SSD stand for?",
+        "to": "SSD What does SSD stand for?\nما المقصود بـ"
+      },
+      {
+        "id": "cs-q-02-13",
+        "from": "Motherboard What is the main func on of the\nما وظيفة الـ",
+        "original": "؟Motherboardما وظيفة الـ What is the main func on of the motherboard?",
+        "to": "Motherboard What is the main function of the\nما وظيفة الـ"
+      },
+      {
+        "id": "cs-q-02-14",
+        "from": "Power Supply Unit (PSU) What is the func on of the Power Supply Unit\nما وظيفة",
+        "original": "؟Power Supply Unit (PSU)ما وظيفة What is the func on of the Power Supply Unit (PSU)?",
+        "to": "Power Supply Unit (PSU) What is the function of the Power Supply Unit\nما وظيفة ( )?"
+      },
+      {
+        "id": "cs-q-02-15",
+        "from": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟",
+        "original": "ّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟ Which component is especially important for graphics processing and gaming?",
+        "to": "Which component is especially important for graphics processing and gaming?\nّ أي مكون يكون مه ًما جدًا في معالجة الرسومات والألعاب؟"
+      },
+      {
+        "id": "cs-q-02-16",
+        "from": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني",
+        "original": "في مواصفات جهاز؟GB DDR5 5600 ١٦ ماذا يعني What does 16GB DDR5 5600 mean in a computer specifica on?",
+        "to": "GB DDR5 5600 What does 16GB DDR5 5600 mean in a computer specifica on?\nفي مواصفات جهاز؟ ١٦ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-17",
+        "from": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني",
+        "original": "؟TB NVMe SSD١ ماذا يعني What does 1TB NVMe SSD mean?",
+        "to": "TB NVMe SSD What does 1TB NVMe SSD mean?\n١ ماذا يعني"
+      },
+      {
+        "id": "cs-q-02-18",
+        "from": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات",
+        "original": "؟F ماذا يعني الحرف، Intel Core i5-14400Fفي المواصفات In Intel Core i5-14400F, what does the le er F generally indicate?",
+        "to": "F Intel Core i5-14400F In Intel Core i5-14400F, what does the le er F generally indicate?\nماذا يعني الحرف، في المواصفات"
+      },
+      {
+        "id": "cs-q-02-19",
+        "from": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟",
+        "original": "أي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟ Which factor should be considered when comparing two CPUs?",
+        "to": "Which factor should be considered when comparing two CPUs?\nأي عامل من التالي يجب أخذه في الاعتبار عند مقارنة معالجين؟"
+      },
+      {
+        "id": "cs-q-02-20",
+        "from": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟",
+        "original": "ما القاعدة الأهم عند شراء مكونات الكمبيوتر؟ What is the most important rule when buying computer components?",
+        "to": "What is the most important rule when buying computer components?\nما القاعدة الأهم عند شراء مكونات الكمبيوتر؟"
+      },
+      {
+        "id": "cs-q-03-01",
+        "from": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟",
+        "original": "أي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟ Which number system is mainly used in everyday life?",
+        "to": "Which number system is mainly used in everyday life?\nأي نظام أعداد يستخدمه الإنسان بشكل أساسي في الحياة اليومية؟"
+      },
+      {
+        "id": "cs-q-03-02",
+        "from": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟",
+        "original": "كم عدد الرموز التي يستخدمها النظام الثنائي؟ How many digits does the Binary Number System use?",
+        "to": "How many digits does the Binary Number System use?\nكم عدد الرموز التي يستخدمها النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-03",
+        "from": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟",
+        "original": "ما الرقمان المستخدمان في النظام الثنائي؟ Which two digits are used in the Binary Number System?",
+        "to": "Which two digits are used in the Binary Number System?\nما الرقمان المستخدمان في النظام الثنائي؟"
+      },
+      {
+        "id": "cs-q-03-04",
+        "from": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟",
+        "original": "ما أصغر وحدة للبيانات الرقمية؟ What is the smallest unit of digital data?",
+        "to": "What is the smallest unit of digital data?\nما أصغر وحدة للبيانات الرقمية؟"
+      },
+      {
+        "id": "cs-q-03-05",
+        "from": "Bit Byte How many bits are there in one\nكم يوجد في واحد؟",
+        "original": "كمBit يوجد فيByte واحد؟ How many bits are there in one byte?",
+        "to": "Bit Byte How many bits are there in one\nكم يوجد في واحد؟"
+      },
+      {
+        "id": "cs-q-03-06",
+        "from": "Binary Number Which of the following is a valid binary\nأي من الأرقام التالية يمثل صحي ًحا؟",
+        "original": "أي من الأرقام التالية يمثلBinary Number صحي ًحا؟ Which of the following is a valid binary number?",
+        "to": "Binary Number Which of the following is a valid binary\nأي من الأرقام التالية يمثل صحي ًحا؟"
+      },
+      {
+        "id": "cs-q-03-07",
+        "from": "2 What is the decimal value of 10112?\n١٠١١ ما القيمة العشرية للعدد الثنائي",
+        "original": "؟١٠١١2 ما القيمة العشرية للعدد الثنائي What is the decimal value of 10112?",
+        "to": "What is the decimal value of 10112?\n١٠١١2 ما القيمة العشرية للعدد الثنائي"
+      },
+      {
+        "id": "cs-q-03-08",
+        "from": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟١٣ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 13?",
+        "to": "What is the binary representa on of decimal 13?\n١٣ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-09",
+        "from": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟",
+        "original": "النظام الثمانيOctal يعتمد على كم رقم؟ How many digits does the Octal system use?",
+        "to": "Octal How many digits does the Octal system use?\nالنظام الثماني يعتمد على كم رقم؟"
+      },
+      {
+        "id": "cs-q-03-10",
+        "from": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟",
+        "original": "ما الأرقام المسموح باستخدامها في النظام الثماني؟ Which digits are used in the Octal system?",
+        "to": "Which digits are used in the Octal system?\nما الأرقام المسموح باستخدامها في النظام الثماني؟"
+      },
+      {
+        "id": "cs-q-03-11",
+        "from": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر؟",
+        "original": "كم رمزً ا يستخدم النظام السداسي عشرHexadecimal؟ How many symbols are used in the Hexadecimal system?",
+        "to": "Hexadecimal How many symbols are used in the Hexadecimal system?\nكم رمزً ا يستخدم النظام السداسي عشر ؟"
+      },
+      {
+        "id": "cs-q-03-12",
+        "from": "A Hexadecimal What does A represent in\nماذا يمثل الرمز في؟",
+        "original": "ماذا يمثل الرمزA فيHexadecimal؟ What does A represent in Hexadecimal?",
+        "to": "A Hexadecimal What does A represent in\nماذا يمثل الرمز في ؟"
+      },
+      {
+        "id": "cs-q-03-13",
+        "from": "F Hexadecimal What does F represent in\nماذا يمثل الرمز في؟",
+        "original": "ماذا يمثل الرمزF فيHexadecimal؟ What does F represent in Hexadecimal?",
+        "to": "F Hexadecimal What does F represent in\nماذا يمثل الرمز في ؟"
+      },
+      {
+        "id": "cs-q-03-14",
+        "from": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً",
+        "original": "لماذا يستخدمHexadecimal كثيرا في علوم الحاسب؟ ً Why is Hexadecimal commonly used in compu ng?",
+        "to": "Hexadecimal Why is Hexadecimal commonly used in compu ng?\nلماذا يستخدم كثيرا في علوم الحاسب؟ ً"
+      },
+      {
+        "id": "cs-q-03-15",
+        "from": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟",
+        "original": "كمBit يمكن تمثيلها برمزHexadecimal واحد؟ How many bits can be represented by one hexadecimal digit?",
+        "to": "Bit Hexadecimal How many bits can be represented by one hexadecimal digit?\nكم يمكن تمثيلها برمز واحد؟"
+      },
+      {
+        "id": "cs-q-03-16",
+        "from": "A ASCII What is the decimal ASCII value of the character\nما القيمة العشرية للحرف في؟",
+        "original": "ما القيمة العشرية للحرفA فيASCII؟ What is the decimal ASCII value of the character A?",
+        "to": "A ASCII What is the decimal ASCII value of the character\nما القيمة العشرية للحرف في ؟"
+      },
+      {
+        "id": "cs-q-03-17",
+        "from": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري",
+        "original": "؟٦٥ ما التمثيل الثنائي للعدد العشري What is the binary representa on of decimal 65?",
+        "to": "What is the binary representa on of decimal 65?\n٦٥ ما التمثيل الثنائي للعدد العشري"
+      },
+      {
+        "id": "cs-q-03-18",
+        "from": "ASCII What is a major limita on of\nما المشكلة الأساسية في؟",
+        "original": "ما المشكلة الأساسية فيASCII؟ What is a major limita on of ASCII?",
+        "to": "ASCII What is a major limita on of\nما المشكلة الأساسية في ؟"
+      },
+      {
+        "id": "cs-q-03-19",
+        "from": "Unicode What is the main purpose of\nما الهدف الأساسي من؟",
+        "original": "ما الهدف الأساسي منUnicode؟ What is the main purpose of Unicode?",
+        "to": "Unicode What is the main purpose of\nما الهدف الأساسي من ؟"
+      },
+      {
+        "id": "cs-q-03-20",
+        "from": "UTF-8 What is\nما؟",
+        "original": "ماUTF-8؟ What is UTF-8?",
+        "to": "UTF-8 What is\nما ؟"
+      },
+      {
+        "id": "cs-q-04-01",
+        "from": "Logic Gates What are Logic\nما المقصود بالبوابات المنطقية",
+        "original": "؟Logic Gatesما المقصود بالبوابات المنطقية What are Logic Gates?",
+        "to": "Logic Gates What are Logic\nما المقصود بالبوابات المنطقية"
+      },
+      {
+        "id": "cs-q-04-02",
+        "from": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة",
+        "original": "المستخدمة في األمثلة؟AND كم عدد المدخالت في بوابة How many inputs does the AND Gate have in our examples?",
+        "to": "AND How many inputs does the AND Gate have in our examples?\nالمستخدمة في األمثلة؟ كم عدد المدخالت في بوابة"
+      },
+      {
+        "id": "cs-q-04-03",
+        "from": "1 AND When does an AND Gate produce an output of\nيساوي متى يكون خرج",
+        "original": "؟1 يساويAND متى يكون خرج When does an AND Gate produce an output of 1?",
+        "to": "AND When does an AND Gate produce an output of 1?\n1 يساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-04",
+        "from": "1 OR When does an OR Gate produce an output of\nيساوي متى يكون خرج",
+        "original": "؟1 يساويOR متى يكون خرج When does an OR Gate produce an output of 1?",
+        "to": "OR When does an OR Gate produce an output of 1?\n1 يساوي متى يكون خرج"
+      },
+      {
+        "id": "cs-q-04-05",
+        "from": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة",
+        "original": "؟NOTما وظيفة بوابة What is the function of a NOT Gate?",
+        "to": "NOT What is the function of a NOT Gate?\nما وظيفة بوابة"
+      },
+      {
+        "id": "cs-q-04-06",
+        "from": "1 XOR When does an XOR Gate produce an output of\nالقيمة متى تنتج بوابة",
+        "original": "؟1 القيمةXOR متى تنتج بوابة When does an XOR Gate produce an output of 1?",
+        "to": "XOR When does an XOR Gate produce an output of 1?\n1 القيمة متى تنتج بوابة"
+      },
+      {
+        "id": "cs-q-04-07",
+        "from": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية",
+        "original": "؟AND 01 ما الناتج الصحيح للعملية What is the result of 1 AND 0?",
+        "to": "AND 01 What is the result of 1 AND 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-08",
+        "from": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية",
+        "original": "؟OR 01 ما الناتج الصحيح للعملية What is the result of 1 OR 0?",
+        "to": "OR 01 What is the result of 1 OR 0?\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-09",
+        "from": "NOT 1 What is the result of NOT\nما الناتج الصحيح للعملية",
+        "original": "؟NOT 1 ما الناتج الصحيح للعملية What is the result of NOT 1?",
+        "to": "NOT 1 What is the result of NOT\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-10",
+        "from": "XOR 11 What is the result of 1 XOR\nما الناتج الصحيح للعملية",
+        "original": "؟XOR 11 ما الناتج الصحيح للعملية What is the result of 1 XOR 1?",
+        "to": "XOR 11 What is the result of 1 XOR\nما الناتج الصحيح للعملية"
+      },
+      {
+        "id": "cs-q-04-11",
+        "from": "1 + 1 What is the result of binary addition 1 +\nما ناتج الجمع الثنائي",
+        "original": "؟1 + 1 ما ناتج الجمع الثنائي What is the result of binary addition 1 + 1?",
+        "to": "+ 1 What is the result of binary addition 1 +\n1 + 1 ما ناتج الجمع الثنائي + 1?"
+      },
+      {
+        "id": "cs-q-04-12",
+        "from": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ",
+        "original": "في عملية الجمع الثنائي؟Carry ما المقصود بـ What does Carry mean in binary addition?",
+        "to": "Carry What does Carry mean in binary addition?\nفي عملية الجمع الثنائي؟ ما المقصود بـ"
+      },
+      {
+        "id": "cs-q-04-13",
+        "from": "Half Adder What is the function of a Half\nما وظيفة",
+        "original": "؟Half Adderما وظيفة What is the function of a Half Adder?",
+        "to": "Half Adder What is the function of a Half\nما وظيفة"
+      },
+      {
+        "id": "cs-q-04-14",
+        "from": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في",
+        "original": "؟Half Adderما عدد المخرجات في How many outputs does a Half Adder have?",
+        "to": "Half Adder How many outputs does a Half Adder have?\nما عدد المخرجات في"
+      },
+      {
+        "id": "cs-q-04-15",
+        "from": "Half Adder Sum Which gate is used to produce the Sum in a Half\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيSum أي بوابة تستخدم إلنتاج Which gate is used to produce the Sum in a Half Adder?",
+        "to": "Half Adder Sum Which gate is used to produce the Sum in a Half\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-16",
+        "from": "Half Adder Carry Which gate is used to produce the Carry in a Half\nفي أي بوابة تستخدم إلنتاج",
+        "original": "؟Half Adder فيCarry أي بوابة تستخدم إلنتاج Which gate is used to produce the Carry in a Half Adder?",
+        "to": "Half Adder Carry Which gate is used to produce the Carry in a Half\nفي أي بوابة تستخدم إلنتاج"
+      },
+      {
+        "id": "cs-q-04-18",
+        "from": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في",
+        "original": "؟Full Adderكم عدد المدخالت في How many inputs does a Full Adder have?",
+        "to": "Full Adder How many inputs does a Full Adder have?\nكم عدد المدخالت في"
+      },
+      {
+        "id": "cs-q-04-19",
+        "from": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة",
+        "original": "داخل المعالج؟ALU ما وظيفة What is the function of the ALU inside the CPU?",
+        "to": "ALU What is the function of the ALU inside the CPU?\nداخل المعالج؟ ما وظيفة"
+      },
+      {
+        "id": "cs-q-04-20",
+        "from": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟",
+        "original": "ما الترتيب الصحيح للعالقة بين المكونات التالية؟ What is the correct sequence of the following components?",
+        "to": "What is the correct sequence of the following components?\nما الترتيب الصحيح للعالقة بين المكونات التالية؟"
+      },
+      {
+        "id": "cs-q-05-01",
+        "from": "Sound What is\nما المقصود بالصوت ?",
+        "original": "؟ Soundما المقصود بالصوت ?What is Sound",
+        "to": "Sound?What is Sound\nما المقصود بالصوت ?"
+      },
+      {
+        "id": "cs-q-05-02",
+        "from": "What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?",
+        "original": "ما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?What type of signal represents natural sound",
+        "to": "?What type of signal represents natural sound\nما نوع اإلشارة التي يمثلها الصوت الطبيعي؟ ?"
+      },
+      {
+        "id": "cs-q-05-03",
+        "from": "Microphone What is the function of a\nما وظيفة الميكروفون ?",
+        "original": "؟ Microphoneما وظيفة الميكروفون ?What is the function of a microphone",
+        "to": "Microphone?What is the function of a microphone\nما وظيفة الميكروفون ?"
+      },
+      {
+        "id": "cs-q-05-04",
+        "from": "ADC What does ADC stand for\nما المقصود بـ ?",
+        "original": "؟ ADCما المقصود بـ ?What does ADC stand for",
+        "to": "ADC?What does ADC stand for\nما المقصود بـ ?"
+      },
+      {
+        "id": "cs-q-05-05",
+        "from": "ADC What is the function of an\nما وظيفة؟",
+        "original": "ما وظيفةADC؟ What is the function of an ADC?",
+        "to": "ADC What is the function of an\nما وظيفة ؟"
+      },
+      {
+        "id": "cs-q-05-06",
+        "from": "Sampling What is\nما المقصود بعملية؟",
+        "original": "ما المقصود بعمليةSampling؟ What is Sampling?",
+        "to": "Sampling What is\nما المقصود بعملية ؟"
+      },
+      {
+        "id": "cs-q-05-07",
+        "from": "Sampling Rate What does Sampling Rate mean?\nماذا يعني؟",
+        "original": "ماذا يعنيSampling Rate؟ What does Sampling Rate mean?",
+        "to": "Sampling Rate What does Sampling Rate mean?\nماذا يعني ؟"
+      },
+      {
+        "id": "cs-q-05-08",
+        "from": "Sampling Rate What is the unit used to measure Sampling\nما وحدة قياس؟",
+        "original": "ما وحدة قياسSampling Rate؟ What is the unit used to measure Sampling Rate?",
+        "to": "Sampling Rate What is the unit used to measure Sampling\nما وحدة قياس ؟"
+      },
+      {
+        "id": "cs-q-05-09",
+        "from": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة؟",
+        "original": "ماذا يعنيSampling Rate 44.1 بقيمةkHz؟ What does a Sampling Rate of 44.1 kHz mean?",
+        "to": "Sampling Rate 44.1 kHz What does a Sampling Rate of 44.1 kHz mean?\nماذا يعني بقيمة ؟"
+      },
+      {
+        "id": "cs-q-05-10",
+        "from": "Quantization What is\nما المقصود بـ؟",
+        "original": "ما المقصود بـQuantization؟ What is Quantization?",
+        "to": "Quantization What is\nما المقصود بـ ؟"
+      },
+      {
+        "id": "cs-q-05-11",
+        "from": "Bit Depth What does Bit Depth mean?\nماذا يعني؟",
+        "original": "ماذا يعنيBit Depth؟ What does Bit Depth mean?",
+        "to": "Bit Depth What does Bit Depth mean?\nماذا يعني ؟"
+      },
+      {
+        "id": "cs-q-05-12",
+        "from": "8 bit How many possible levels are available with 8-bit?\nكم عدد المستويات الممكنة عند استخدام-؟",
+        "original": "8 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 8-bit?",
+        "to": "8 bit How many possible levels are available with 8-bit?\n8 كم عدد المستويات الممكنة عند استخدام- ؟"
+      },
+      {
+        "id": "cs-q-05-13",
+        "from": "16 bit How many possible levels are available with 16-bit?\nكم عدد المستويات الممكنة عند استخدام-؟",
+        "original": "16 كم عدد المستويات الممكنة عند استخدام-bit؟ How many possible levels are available with 16-bit?",
+        "to": "16 bit How many possible levels are available with 16-bit?\n16 كم عدد المستويات الممكنة عند استخدام- ؟"
+      },
+      {
+        "id": "cs-q-05-14",
+        "from": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit\nما الفرق األساسي بين و؟",
+        "original": "ما الفرق األساسي بينSampling Rate وBit Depth؟ What is the main difference between Sampling Rate and Bit Depth?",
+        "to": "Sampling Rate Bit Depth What is the main difference between Sampling Rate and Bit\nما الفرق األساسي بين و ؟"
+      },
+      {
+        "id": "cs-q-05-15",
+        "from": "DAC What is the function of a\nما وظيفة؟",
+        "original": "ما وظيفةDAC؟ What is the function of a DAC?",
+        "to": "DAC What is the function of a\nما وظيفة ؟"
+      },
+      {
+        "id": "cs-q-05-16",
+        "from": "Mono Audio What does Mono Audio mean?\nماذا يعني؟",
+        "original": "ماذا يعنيMono Audio؟ What does Mono Audio mean?",
+        "to": "Mono Audio What does Mono Audio mean?\nماذا يعني ؟"
+      },
+      {
+        "id": "cs-q-05-17",
+        "from": "Stereo Audio What does Stereo Audio mean?\nماذا يعني؟",
+        "original": "ماذا يعنيStereo Audio؟ What does Stereo Audio mean?",
+        "to": "Stereo Audio What does Stereo Audio mean?\nماذا يعني ؟"
+      },
+      {
+        "id": "cs-q-05-18",
+        "from": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟ Which of the following audio formats uses lossy compression?",
+        "to": "Which of the following audio formats uses lossy compression?\nأي صيغة من التالية تستخدم ضغ ًطا صوت ًيا مع فقدان بعض البيانات؟"
+      },
+      {
+        "id": "cs-q-05-19",
+        "from": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟",
+        "original": "أي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟ Which of the following formats uses lossless compression?",
+        "to": "Which of the following formats uses lossless compression?\nأي صيغة من التالية تستخدم ضغ ًطا بدون فقدان البيانات؟"
+      },
+      {
+        "id": "cs-q-05-20",
+        "from": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟",
+        "original": "ما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟ What is the correct sequence for recording and playing sound?",
+        "to": "What is the correct sequence for recording and playing sound?\nما الترتيب الصحيح لعملية تسجيل الصوت وتشغيله؟"
+      },
+      {
+        "id": "mg-q-39",
+        "from": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا ()؟",
+        "original": "أي الأهداف التالية يعد هدفًا ذكيًا ()SMART؟",
+        "to": "SMART\nأي الأهداف التالية يعد هدفًا ذكيًا () ؟"
+      },
+      {
+        "id": "mg-q-40",
+        "from": "M SMART\nالحرف في كلمة يشير إلى هدف:",
+        "original": "الحرف Mفي كلمة SMARTيشير إلى هدف:",
+        "to": "M SMART\nالحرف في كلمة يشير إلى هدف:"
+      }
+    ],
+    "unclear_rows": []
+  },
+  "question_marks": {
+    "taken_at": "2026-12-29T05:02:51.777Z",
+    "changes": [
+      {
+        "id": "cs-q-01-03",
+        "from": "What is Data\nما المقصود بالبيانات",
+        "to": "What is Data?\nما المقصود بالبيانات"
+      },
+      {
+        "id": "cs-q-01-04",
+        "from": "What is Information\nما المقصود بالمعلومات",
+        "to": "What is Information?\nما المقصود بالمعلومات"
+      },
+      {
+        "id": "cs-q-01-05",
+        "from": "Which of the following is Hardware\nأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Hardware?\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-06",
+        "from": "Which of the following is Software\nأي مما يلي يعتبر من الـ",
+        "to": "Which of the following is Software?\nأي مما يلي يعتبر من الـ"
+      },
+      {
+        "id": "cs-q-01-07",
+        "from": "Which device is an Input\nأي جهاز مما يلي يعتبر جهاز إدخال؟",
+        "to": "Which device is an Input?\nأي جهاز مما يلي يعتبر جهاز إدخال؟"
+      },
+      {
+        "id": "cs-q-01-08",
+        "from": "Which device is an Output\nأي جهاز مما يلي يعتبر جهاز إخراج؟",
+        "to": "Which device is an Output?\nأي جهاز مما يلي يعتبر جهاز إخراج؟"
+      },
+      {
+        "id": "cs-q-01-11",
+        "from": "What does the term Bit mean\nماذا يعني المصطلح",
+        "to": "What does the term Bit mean?\nماذا يعني المصطلح"
+      },
+      {
+        "id": "cs-q-01-12",
+        "from": "How many bits are contained in one Byte? Byte\nواحد؟ الموجودة في كم عدد الـ",
+        "to": "How many bits are contained in one Byte? Byte?\nواحد؟ الموجودة في كم عدد الـ"
+      },
+      {
+        "id": "cs-q-01-17",
+        "from": "What does CPU stand for\nماذا يعني الاختصار",
+        "to": "What does CPU stand for?\nماذا يعني الاختصار"
+      },
+      {
+        "id": "cs-q-01-18",
+        "from": "Which sequence correctly shows the rela onship between transistors and CPU\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ",
+        "to": "Which sequence correctly shows the rela onship between transistors and CPU?\nأي تسلسل يوضح العلاقة الصحيحة بين الترانزستورات والـ"
+      },
+      {
+        "id": "cs-q-01-19",
+        "from": "How can a computer represent a character such as \"A\"? \"\n\" \"? \"؟ \"كيف يمكن للكمبيوتر تمثيل حرف مثل",
+        "to": "How can a computer represent a character such as \"A\"? \"?\n\" \"? \"؟ \"كيف يمكن للكمبيوتر تمثيل حرف مثل"
+      }
+    ]
+  }
+}

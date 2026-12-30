@@ -83,8 +83,16 @@ export function handleExamRoutes(add: Add) {
       .all()
     const typeCounts: Record<string, number> = {}
     for (const row of typeRows.results || []) typeCounts[row.type] = Number(row.n) || 0
+    /* عدد أسئلة المادة في البنك لكل نوع: السقف الحقيقي للي الطالب يقدر يطلبه */
+    const bankRows: any = await ctx.env.DB.prepare(
+      `SELECT type, COUNT(*) AS n FROM questions WHERE subject_id = ? AND status='published' GROUP BY type`,
+    )
+      .bind(exam.subject_id)
+      .all()
+    const bankCounts: Record<string, number> = {}
+    for (const row of bankRows.results || []) bankCounts[row.type] = Number(row.n) || 0
     delete exam.created_by
-    return json({ exam, history: history.results || [], openAttemptId: open?.id || null, typeCounts })
+    return json({ exam, history: history.results || [], openAttemptId: open?.id || null, typeCounts, bankCounts })
   })
 
   add('POST', 'exams/:id/attempts', async (ctx) => {
@@ -96,6 +104,17 @@ export function handleExamRoutes(add: Add) {
       .bind(ctx.p.id)
       .first()
     if (!exam || exam.status !== 'published' || exam.subject_status !== 'published') return fail('الامتحان غير متاح', 404)
+
+    const clientBody: any = await readJson(ctx.req).catch(() => ({}))
+    /* محاولة جاية من الأوفلاين: نفس المعرّف اللي على الجهاز. لو اترفعت قبل كده
+       بنرجّعها زي ما هي — فالرفع المتكرر ما بيعملش محاولة تانية. */
+    if (typeof clientBody?.attemptId === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(clientBody.attemptId)) {
+      const existing: any = await env.DB.prepare('SELECT id, user_id FROM attempts WHERE id = ?').bind(clientBody.attemptId).first()
+      if (existing) {
+        if (existing.user_id !== user.id) return fail('لا تملك صلاحية', 403)
+        return json({ attemptId: existing.id, resumed: true, offline: true })
+      }
+    }
 
     const open: any = await env.DB.prepare(
       `SELECT id, expires_at FROM attempts WHERE exam_id = ? AND user_id = ? AND status='in_progress' LIMIT 1`,
@@ -110,7 +129,11 @@ export function handleExamRoutes(add: Add) {
       await submitAttempt(env, open.id)
     }
 
-    if (exam.max_attempts) {
+    /* الفريق كله (المالك والمديرين) مش محدود بعدد محاولات، وكمان أي حساب
+       الأدمن فتح له المحاولات من شاشة الصلاحيات — القيد للطلبة الباقيين بس */
+    const flag: any = await env.DB.prepare('SELECT attempts_unlimited FROM users WHERE id = ?').bind(user.id).first()
+    const staffUser = user.role === 'super_admin' || user.role === 'content_manager' || !!flag?.attempts_unlimited
+    if (exam.max_attempts && !staffUser) {
       const used: any = await env.DB.prepare(
         `SELECT COUNT(*) AS n FROM attempts WHERE exam_id = ? AND user_id = ? AND status != 'in_progress'`,
       )
@@ -121,7 +144,8 @@ export function handleExamRoutes(add: Add) {
 
     /* نوع الأسئلة المطلوب للمحاولة: اختياري / صح وغلط / مقالي / ميكس.
        من غير تحديد (أو mix) بناخد كل أسئلة الامتحان زي الأول. */
-    const body: any = await readJson(ctx.req).catch(() => ({}))
+    /* الجسم اتقرأ فوق مرة واحدة — قراءته تاني بترجّع فاضي وبتضيّع اختيار الطالب */
+    const body: any = clientBody
     const ALLOWED = ['mcq', 'true_false', 'short_answer']
     const wanted = Array.isArray(body?.types)
       ? body.types.filter((t: any) => ALLOWED.includes(t))
@@ -139,16 +163,74 @@ export function handleExamRoutes(add: Add) {
     )
       .bind(exam.id, ...typeFilter)
       .all()
-    const list = questions.results || []
+    let list = questions.results || []
+    /* عدد الأسئلة المطلوب من كل نوع: الطالب بيختار كام سؤال مقالي/اختياري/صح وغلط.
+       لو طلب أكتر من المتاح بنقولها صريح بدل ما نقصّها من غير ما يعرف. */
+    const rawCounts = body && typeof body.counts === 'object' && body.counts ? body.counts : null
+    if (rawCounts) {
+      const available: Record<string, number> = {}
+      for (const q of list) available[q.type] = (available[q.type] || 0) + 1
+      const picked: Record<string, number> = {}
+      for (const key of Object.keys(rawCounts)) {
+        if (!ALLOWED.includes(key)) continue
+        const want = Number(rawCounts[key])
+        if (!Number.isFinite(want) || want <= 0) continue
+        picked[key] = Math.floor(want)
+      }
+      const seen: Record<string, number> = {}
+      list = list.filter((q: any) => {
+        const cap = picked[q.type]
+        if (!cap) return false
+        seen[q.type] = (seen[q.type] || 0) + 1
+        return seen[q.type] <= cap
+      })
+      /* طلب عدد أكبر من اللي في الامتحان: بنكمّل من بنك أسئلة المادة نفسها.
+         مفيش سؤال من الامتحان بيتشال، والطالب شايف العدد الحقيقي. */
+      const got: Record<string, number> = {}
+      for (const q of list) got[q.type] = (got[q.type] || 0) + 1
+      for (const [type, want] of Object.entries(picked)) {
+        const gap = want - (got[type] || 0)
+        if (gap <= 0) continue
+        const extra: any = await env.DB.prepare(
+          `SELECT q.id, q.type, q.difficulty, 1 AS points
+             FROM questions q
+            WHERE q.subject_id = ? AND q.type = ? AND q.status='published'
+              AND q.id NOT IN (SELECT question_id FROM exam_questions WHERE exam_id = ?)
+            ORDER BY q.created_at, q.id
+            LIMIT ?`,
+        )
+          .bind(exam.subject_id, type, exam.id, gap)
+          .all()
+        const rows = (extra.results || []).map((r: any) => ({ ...r, position: 9999 }))
+        list = list.concat(rows)
+      }
+      /* بعد الكمّل من البنك: لو لسه العدد أقل من المطلوب، بنقول الرقم الحقيقي */
+      const finalCount: Record<string, number> = {}
+      for (const q of list) finalCount[q.type] = (finalCount[q.type] || 0) + 1
+      for (const [type, want] of Object.entries(picked)) {
+        const have = finalCount[type] || 0
+        if (have < want) {
+          const label = type === 'mcq' ? 'اختياري' : type === 'true_false' ? 'صح وغلط' : 'مقالي'
+          return fail(
+            `البنك فيه ${have} سؤال ${label} بس للامتحان ده — اختار ${have} أو أقل`,
+            400,
+          )
+        }
+      }
+    }
     if (!list.length) {
       return fail(
         typeFilter.length ? 'مفيش أسئلة من النوع اللي اخترته في الامتحان ده — جرّب نوع تاني أو الميكس' : 'هذا الامتحان لا يحتوي على أسئلة بعد',
         400,
       )
     }
-    const ordered = exam.randomize_questions ? shuffle(list) : list
+    const requested: string[] = Array.isArray(clientBody?.questionIds) ? clientBody.questionIds.filter((v: any) => typeof v === 'string') : []
+    const byRequested = requested.length
+      ? list.filter((q: any) => requested.includes(q.id)).sort((a: any, b: any) => requested.indexOf(a.id) - requested.indexOf(b.id))
+      : []
+    const ordered = byRequested.length === requested.length && requested.length ? byRequested : exam.randomize_questions ? shuffle(list) : list
 
-    const attemptId = uid()
+    const attemptId = typeof clientBody?.attemptId === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(clientBody.attemptId) ? clientBody.attemptId : uid()
     const started = new Date()
     const expires = new Date(started.getTime() + Number(exam.duration_minutes) * 60_000)
     const statements = [
@@ -168,6 +250,75 @@ export function handleExamRoutes(add: Add) {
     await env.DB.batch(statements)
     await logActivity(env, user.id, 'start_attempt', { subjectId: exam.subject_id, attemptId, label: exam.title })
     return json({ attemptId, resumed: false, types: typeFilter.length ? typeFilter : ALLOWED, questionCount: ordered.length }, 201)
+  })
+
+  /* الأسئلة المقالية للمادة مع نموذج الإجابة والتسجيل الصوتي لو موجود.
+     بتُستخدم في «ذاكر وامتحن» عشان الطالب يراجع المقالي قبل الامتحان. */
+  add('GET', 'subjects/:id/essays', async (ctx) => {
+    requireUser(ctx)
+    const rows: any = await ctx.env.DB.prepare(
+      `SELECT q.id, q.text, q.explanation, q.explanation_audio, q.image_url, q.source, s.name AS subject_name
+         FROM questions q JOIN subjects s ON s.id = q.subject_id
+        WHERE q.subject_id = ? AND q.type = 'short_answer' AND q.status = 'published'
+        ORDER BY q.id`,
+    )
+      .bind(ctx.p.id)
+      .all()
+    const questions = (rows.results || []).map((row: any) => ({
+      id: row.id,
+      text: row.text,
+      answer: row.explanation || null,
+      audio: row.explanation_audio || null,
+      image: row.image_url || null,
+      source: row.source || null,
+    }))
+    return json({ subject: (rows.results || [])[0]?.subject_name || null, questions })
+  })
+
+  /* أسئلة الامتحان لنسخة الأوفلاين: نص واختيارات، من غير أي علامة صح.
+     بتُخزن على الجهاز عشان الطالب يبدأ امتحان وهو مش متصل. */
+  add('GET', 'exams/:id/questions', async (ctx) => {
+    requireUser(ctx)
+    const exam: any = await ctx.env.DB.prepare(
+      `SELECT e.id, e.title, e.duration_minutes, e.pass_score, e.randomize_questions, sub.name AS subject_name
+         FROM exams e JOIN subjects sub ON sub.id = e.subject_id WHERE e.id = ?`,
+    )
+      .bind(ctx.p.id)
+      .first()
+    if (!exam) return fail('الامتحان غير موجود', 404)
+    const qs: any = await ctx.env.DB.prepare(
+      `SELECT q.id, q.type, q.text, eq.position, eq.points
+         FROM exam_questions eq JOIN questions q ON q.id = eq.question_id
+        WHERE eq.exam_id = ? AND q.status='published' ORDER BY eq.position`,
+    )
+      .bind(exam.id)
+      .all()
+    const rows = qs.results || []
+    const ids = rows.map((r: any) => r.id)
+    const optionsByQuestion = new Map<string, any[]>()
+    if (ids.length) {
+      const opts: any = await ctx.env.DB.prepare(
+        `SELECT question_id, id, position, text FROM question_options WHERE question_id IN (${ids.map(() => '?').join(',')}) ORDER BY position`,
+      )
+        .bind(...ids)
+        .all()
+      for (const row of opts.results || []) {
+        const list = optionsByQuestion.get(row.question_id) || []
+        list.push({ id: row.id, text: row.text })
+        optionsByQuestion.set(row.question_id, list)
+      }
+    }
+    return json({
+      exam,
+      questions: rows.map((r: any) => ({
+        id: r.id,
+        type: r.type,
+        text: r.text,
+        position: r.position,
+        points: Number(r.points) || 1,
+        options: optionsByQuestion.get(r.id) || [],
+      })),
+    })
   })
 
   add('GET', 'attempts', async (ctx) => {
@@ -304,7 +455,7 @@ export function handleExamRoutes(add: Add) {
     const isOwnerStudent = attempt.user_id === user.id && !isStaff
 
     const rows: any = await ctx.env.DB.prepare(
-      `SELECT q.id, q.type, q.text, q.explanation, q.difficulty, q.source, aq.position, aq.points,
+      `SELECT q.id, q.type, q.text, q.explanation, q.explanation_audio, q.difficulty, q.source, aq.position, aq.points,
               a.answer_json, a.is_correct, a.points_awarded, a.feedback
          FROM attempt_questions aq JOIN questions q ON q.id = aq.question_id
          LEFT JOIN answers a ON a.attempt_id = aq.attempt_id AND a.question_id = aq.question_id
@@ -328,6 +479,7 @@ export function handleExamRoutes(add: Add) {
         type: row.type,
         text: row.text,
         explanation: row.explanation,
+        explanationAudio: row.explanation_audio || null,
         difficulty: row.difficulty,
         source: row.source,
         position: row.position,

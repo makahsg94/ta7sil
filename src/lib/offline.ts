@@ -131,3 +131,78 @@ export function formatBytes(bytes: number) {
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} ك.ب`
   return `${(bytes / (1024 * 1024)).toFixed(1)} م.ب`
 }
+
+/* ---------- طبقة IndexedDB: كاش محتوى + محاولات مستنية المزامنة ---------- */
+/* المحتوى (JSON) بيتخزن مش HTML، والدرجات بتتحسب على السيرفر بس. */
+
+const DB_NAME = 'tahsil-offline'
+const DB_VERSION = 1
+
+export type PendingAttempt = {
+  id: string
+  examId: string
+  examTitle: string
+  startedAt: string
+  answers: Record<string, any>
+  serverAttemptId?: string
+  state: 'draft' | 'queued' | 'syncing' | 'failed'
+  error?: string
+}
+
+let dbPromise: Promise<IDBDatabase> | null = null
+
+function openDB(): Promise<IDBDatabase> {
+  if (dbPromise) return dbPromise
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION)
+    req.onupgradeneeded = () => {
+      const db = req.result
+      if (!db.objectStoreNames.contains('content')) db.createObjectStore('content')
+      if (!db.objectStoreNames.contains('attempts')) db.createObjectStore('attempts', { keyPath: 'id' })
+    }
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+  return dbPromise
+}
+
+async function tx<T>(store: string, mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  const db = await openDB()
+  return new Promise<T>((resolve, reject) => {
+    const t = db.transaction(store, mode)
+    const req = fn(t.objectStore(store))
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+}
+
+export const offlineContent = {
+  async put(path: string, data: unknown) {
+    await tx('content', 'readwrite', (s) => s.put({ data, savedAt: Date.now() }, path))
+  },
+  async get<T>(path: string): Promise<{ data: T; savedAt: number } | null> {
+    const row = await tx<{ data: T; savedAt: number } | undefined>('content', 'readonly', (s) => s.get(path))
+    return row || null
+  },
+}
+
+export const offlineAttempts = {
+  async save(attempt: PendingAttempt) {
+    await tx('attempts', 'readwrite', (s) => s.put(attempt))
+  },
+  async get(id: string): Promise<PendingAttempt | null> {
+    const row = await tx<PendingAttempt | undefined>('attempts', 'readonly', (s) => s.get(id))
+    return row || null
+  },
+  async list(): Promise<PendingAttempt[]> {
+    const rows = await tx<PendingAttempt[]>('attempts', 'readonly', (s) => s.getAll())
+    return rows || []
+  },
+  async remove(id: string) {
+    await tx('attempts', 'readwrite', (s) => s.delete(id))
+  },
+}
+
+export function isOnline() {
+  return typeof navigator === 'undefined' ? true : navigator.onLine
+}

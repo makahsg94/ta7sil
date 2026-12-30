@@ -9,6 +9,16 @@ type Add = (method: string, pattern: string, handler: (ctx: Ctx & { p: Record<st
 const Q_TYPES = ['mcq', 'true_false', 'multi_select', 'short_answer', 'matching'] as const
 const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 
+/* صورة السؤال: تُحفظ كـ data URL جوه الصف نفسه — مفيش تخزين خارجي ولا خدمة مدفوعة.
+   بنرفض أي حاجة أكبر من 900 كيلو عشان الصف يفضل خفيف. */
+function imageValue(value: any) {
+  if (value === null || value === undefined || value === '') return null
+  if (typeof value !== 'string') throw new HttpError('صورة السؤال غير صالحة', 422)
+  if (!/^data:image\/(png|jpe?g|webp);base64,/i.test(value)) throw new HttpError('صورة السؤال لازم تكون PNG أو JPG أو WebP', 422)
+  if (value.length > 900_000) throw new HttpError('الصورة كبيرة — خليها أقل من ٦٥٠ كيلوبايت', 422)
+  return value
+}
+
 async function questionPayload(env: any, id: string) {
   const q: any = await env.DB.prepare('SELECT * FROM questions WHERE id = ?').bind(id).first()
   if (!q) return null
@@ -113,8 +123,8 @@ export function handleAdminContentRoutes(add: Add) {
     const type = oneOf(body.type, Q_TYPES, 'نوع السؤال')
     const id = uid()
     await ctx.env.DB.prepare(
-      `INSERT INTO questions (id, subject_id, chapter_id, topic, type, text, difficulty, explanation, source, objective, status, created_at, created_by)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO questions (id, subject_id, chapter_id, topic, type, text, difficulty, explanation, source, objective, status, created_at, created_by, image_url)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
       .bind(
         id,
@@ -130,6 +140,7 @@ export function handleAdminContentRoutes(add: Add) {
         oneOf(body.status, ['draft', 'published', 'archived'] as const, 'الحالة', 'published'),
         nowIso(),
         user.id,
+        imageValue(body.imageUrl),
       )
       .run()
     await saveQuestionBody(ctx.env, id, type, body)
@@ -143,7 +154,7 @@ export function handleAdminContentRoutes(add: Add) {
     const body = await readJson(ctx.req)
     const type = body.type ? oneOf(body.type, Q_TYPES, 'نوع السؤال') : existing.type
     await ctx.env.DB.prepare(
-      'UPDATE questions SET chapter_id = ?, topic = ?, type = ?, text = ?, difficulty = ?, explanation = ?, source = ?, objective = ?, status = ? WHERE id = ?',
+      'UPDATE questions SET chapter_id = ?, topic = ?, type = ?, text = ?, difficulty = ?, explanation = ?, source = ?, objective = ?, status = ?, image_url = ? WHERE id = ?',
     )
       .bind(
         body.chapterId !== undefined ? str(body.chapterId, 'الفصل', { optional: true, max: 60 }) || null : existing.chapter_id,
@@ -155,6 +166,7 @@ export function handleAdminContentRoutes(add: Add) {
         body.source !== undefined ? str(body.source, 'المصدر', { optional: true, max: 300 }) || null : existing.source,
         body.objective !== undefined ? str(body.objective, 'الهدف', { optional: true, max: 300 }) || null : existing.objective,
         body.status !== undefined ? oneOf(body.status, ['draft', 'published', 'archived'] as const, 'الحالة') : existing.status,
+        body.imageUrl !== undefined ? imageValue(body.imageUrl) : existing.image_url,
         ctx.p.id,
       )
       .run()

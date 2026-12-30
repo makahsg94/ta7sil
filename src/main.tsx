@@ -2,9 +2,12 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
+import { LangProvider } from './i18n'
+import './design/tokens.css'
 import './styles/base.css'
 import './styles/app.css'
 import './styles/pro.css'
+import './styles/v2.css'
 
 import { applyTheme, readTheme } from './lib/theme'
 
@@ -36,7 +39,9 @@ if ('serviceWorker' in navigator) {
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <LangProvider>
+        <App />
+      </LangProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )

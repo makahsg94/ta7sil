@@ -1,0 +1,1401 @@
+/* ============================================================
+   TAHSIL v2 — the layout layer
+   Loaded after app.css and pro.css. It changes the frame and the
+   dashboard's top block only; every page inside keeps its markup
+   and its behaviour.
+   ============================================================ */
+
+/* ---------------- shell: mobile frame ---------------- */
+.shell {
+  background: var(--canvas);
+}
+.sidebar {
+  background: var(--frame);
+}
+.topbar {
+  background: var(--frame);
+  border-bottom: 0;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 56px;
+}
+.topbar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--frame-ink);
+}
+.topbar .menu-btn {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.topbar .menu-mark {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.topbar .icon-btn {
+  color: var(--frame-ink);
+  background: transparent;
+  border: 0;
+  width: 36px;
+  height: 36px;
+}
+.topbar .icon-btn:hover {
+  background: var(--frame-hover);
+}
+.topbar .theme-btn,
+.topbar .theme-btn:hover {
+  color: var(--frame-ink);
+  background: transparent;
+}
+.topbar .notif-badge {
+  background: var(--brand-500);
+  color: #06281c;
+}
+/* the search form is a desktop affordance; /search stays in the menu at 390 */
+@media (max-width: 900px) {
+  .topbar-search {
+    display: none;
+  }
+}
+
+/* ---------------- shell: desktop frame ---------------- */
+@media (min-width: 901px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 248px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    min-width: 0;
+  }
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 28px;
+    min-height: 62px;
+  }
+  .topbar-title {
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .topbar .menu-btn {
+    display: none;
+  }
+  .topbar .icon-btn,
+  .topbar .theme-btn,
+  .topbar .theme-btn:hover {
+    color: var(--ink-2);
+  }
+  .topbar .icon-btn:hover,
+  .topbar .theme-btn:hover {
+    background: var(--surface-2);
+  }
+  .topbar-search {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-3);
+    margin-inline-start: auto;
+    max-width: 320px;
+  }
+  .topbar-search input {
+    color: var(--ink);
+  }
+  .sidebar .brand-mark {
+    display: none;
+  }
+  .sidebar .brand-name {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .sidebar .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .sidebar .nav-link {
+    font-size: 13px;
+    padding: 9px 10px;
+    border-radius: 9px;
+  }
+  .sidebar .nav-label {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    margin: 14px 0 6px;
+  }
+  .content {
+    padding: 26px 30px 48px;
+  }
+}
+
+/* ---------------- dashboard: the top block ---------------- */
+.v2-dash {
+  display: grid;
+  gap: 14px;
+}
+.v2-greet {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin: 0;
+}
+.v2-h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: -6px 0 0;
+}
+.v2-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.v2-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px;
+}
+.v2-tile b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--brand-800);
+  line-height: 1.3;
+}
+.v2-tile span {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  display: block;
+}
+
+.v2-cont {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+.v2-cont-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.v2-cont-head b {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.v2-cont-head span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+.v2-cont-bar {
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin: 10px 0;
+}
+.v2-cont-bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--brand-500);
+}
+.v2-cont-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v2-cont-foot span {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.v2-cont-foot .btn {
+  padding: 9px 16px;
+  min-height: 38px;
+}
+
+.v2-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+}
+.v2-card h3 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.v2-mbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.v2-mbar:last-child {
+  margin-bottom: 0;
+}
+.v2-mbar .v2-mbar-name {
+  flex: none;
+  min-width: 84px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v2-mbar .v2-mbar-track {
+  flex: 1;
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.v2-mbar .v2-mbar-track i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+.v2-mbar .v2-mbar-value {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  min-width: 34px;
+  text-align: end;
+}
+
+.v2-subj-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+.v2-subj-row:last-child {
+  border-bottom: 0;
+}
+.v2-subj-row .ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.v2-subj-row .nm {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.v2-subj-row .mt {
+  font-size: 11px;
+  color: var(--ink-3);
+  display: block;
+}
+.v2-empty {
+  text-align: start;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.8;
+  margin: 0;
+}
+.v2-empty .btn {
+  display: flex;
+  width: max-content;
+  margin-inline-start: 0;
+  margin-top: 10px;
+}
+
+@media (min-width: 900px) {
+  .v2-h2 {
+    font-size: 24px;
+  }
+  .v2-two {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .v2-tiles {
+    gap: 14px;
+  }
+  .v2-tile {
+    padding: 14px;
+  }
+  .v2-tile b {
+    font-size: 20px;
+  }
+  .v2-tile span {
+    font-size: 11.5px;
+  }
+  .v2-dash {
+    gap: 16px;
+  }
+}
+
+/* ---------------- subject internal nav ---------------- */
+.subject-nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0 10px;
+  margin: 2px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.subject-nav::-webkit-scrollbar {
+  display: none;
+}
+.subject-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.subject-nav-item b {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  padding: 1px 6px;
+}
+.subject-nav-item.is-active,
+.subject-nav-item[aria-current='page'] {
+  background: var(--brand-800);
+  border-color: var(--brand-800);
+  color: #fff;
+  font-weight: 700;
+}
+.subject-nav-item.is-active b {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .subject-nav {
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .subject-nav-item {
+    min-height: 42px;
+    font-size: 13.5px;
+    padding: 9px 16px;
+  }
+}
+
+/* wordmark in the mobile top bar (no image, no alt text) */
+.topbar .menu-word {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--frame-ink);
+}
+@media (min-width: 901px) {
+  .topbar .menu-word {
+    display: none;
+  }
+}
+
+/* the real logo mark reads on the dark bar as a white mark */
+.topbar .menu-mark {
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+/* all four subject sections visible at 390 — wrap, never scroll out of reach */
+@media (max-width: 480px) {
+  .subject-nav {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .subject-nav-item {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}
+
+/* ---------------- lesson reading surface ---------------- */
+.reading-bar {
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  height: 4px;
+  overflow: hidden;
+}
+.reading-bar span {
+  background: var(--brand-500);
+}
+.chapter-meta {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  gap: 14px;
+}
+.chapter-meta .stat-mini b {
+  font-size: 15px;
+  color: var(--brand-800);
+}
+@media (min-width: 900px) {
+  .prose {
+    max-width: 70ch;
+    font-size: 15.5px;
+    line-height: 2;
+  }
+  .section-toggle {
+    border-radius: var(--radius);
+  }
+}
+
+/* ---------------- floating assistant ---------------- */
+.fa-fab {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline-end: 16px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand-800);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -12px rgba(11, 58, 46, 0.7);
+  cursor: pointer;
+}
+.fa-fab:hover {
+  background: var(--brand-900);
+}
+.fa-fab.is-open {
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+.fa-fab.is-tucked {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.fa-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.28);
+}
+.fa-panel {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 65;
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 40px -20px rgba(15, 23, 42, 0.55);
+  max-height: 84vh;
+  overflow: auto;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.fa-panel.is-open {
+  display: block;
+}
+.fa-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.fa-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.fa-close {
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.fa-body .assistant-panel {
+  margin: 0;
+  padding: 12px 14px 18px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.fa-body .assistant-head {
+  display: none;
+}
+.fa-body .assistant-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .fa-panel {
+    inset-inline-start: auto;
+    inset-inline-end: 24px;
+    inset-block-end: 84px;
+    width: 380px;
+    max-height: 70vh;
+    border-radius: 18px;
+  }
+  .fa-scrim {
+    background: transparent;
+  }
+}
+
+/* the floating pill must never sit over content */
+.content,
+.page-body {
+  padding-bottom: 96px;
+}
+.fa-fab.is-open {
+  display: none;
+}
+/* build probe */
+
+/* اللغة: الزر مخفي لحد ما الترجمة تخلص — صفحة نصها عربي ونصها إنجليزي
+   ومقلوبة لاتجاه تاني أسوأ من إنها ماتبقى موجودة */
+.topbar .lang-btn {
+  display: none;
+}
+
+/* زر محتويات الفصل: دايرة صغيرة زي المساعد، مش شريط على سطر القراية */
+@media (max-width: 899px) {
+  .rail-tab {
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    inset-inline-start: 16px;
+    inset-inline-end: auto;
+    bottom: 18px;
+    font-size: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .rail-tab .rail-tab-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+}
+.rail-tab.is-tucked {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+/* تلاشي ناعم تحت عمود القراية، عشان الأزرار تبان عايمة فوق صفحة مستمرة */
+body::after {
+  content: '';
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 84px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--canvas) 12%, rgba(248, 250, 252, 0));
+}
+html[data-theme='dark'] body::after {
+  background: linear-gradient(to top, var(--canvas) 12%, rgba(8, 23, 19, 0));
+}
+/* الأزرار العائمة فوق التلاشي */
+.rail-tab {
+  z-index: 46;
+}
+
+/* ---------------- lesson callouts: the connector the mockup shows ---------------- */
+.anno-card.tone-lilac { --anno-line: #7c5cf0; }
+.anno-card.tone-mint { --anno-line: #2f9e44; }
+.anno-card.tone-peach { --anno-line: #e8590c; }
+.anno-card.tone-amber { --anno-line: #c99700; }
+@media (max-width: 899px) {
+  .anno-card {
+    position: relative;
+    margin-top: 14px;
+  }
+  .anno-card::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 22px;
+    top: -22px;
+    width: 2px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--anno-line, var(--line-strong));
+  }
+  .anno-card::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 17px;
+    top: -28px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--anno-line, var(--line-strong));
+  }
+}
+
+/* ---------------- the lesson's own bottom ---------------- */
+.chapter-foot {
+  margin: 26px 0 8px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+.cf-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cf-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-800);
+}
+.cf-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cf-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.cf-bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--brand-500);
+}
+.cf-note {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* صفوف المواد في صفحة المواد (نفس صف الداشبورد) */
+.v2-filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.v2-filters .input,
+.v2-filters .select {
+  max-width: none;
+  width: 100%;
+}
+.subject-row {
+  padding: 11px 0;
+}
+.subject-row .body {
+  min-width: 0;
+  flex: 1;
+}
+.subject-row .nm {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.subject-row .cd {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.subject-row .go {
+  flex: none;
+  color: var(--ink-3);
+  display: grid;
+  place-items: center;
+}
+.subject-row .go svg {
+  width: 16px;
+  height: 16px;
+}
+.subject-row.compact {
+  padding: 8px 0;
+}
+.v2-group {
+  margin-bottom: 14px;
+}
+.v2-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+.v2-group-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.v2-group-head .num {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+@media (min-width: 900px) {
+  .v2-filters {
+    grid-template-columns: 1fr 240px;
+  }
+}
+/* في RTL السهم بيتقري كـ«افتح»، فبيتقلب لجهة القراءة */
+[dir='rtl'] .subject-row .go svg {
+  transform: scaleX(-1);
+}
+/* لو مفيش «مستواك في كل مادة» الكارت بياخد العرض كله */
+.v2-two.solo {
+  grid-template-columns: 1fr;
+}
+.v2-exams {
+  display: block;
+  margin-top: 14px;
+}
+/* صفحة المادة: وصف قصير وسطر تقدّم بدل الكارت القديم */
+.v2-subject-desc {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+.v2-subject-prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.v2-subject-prog-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.v2-subject-prog-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.v2-subject-prog-txt {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+/* سؤال بلغتين: الإنجليزي سطر لفوق والعربي تحته، بنفس تنسيق نص السؤال */
+.stem-en {
+  display: block;
+  direction: ltr;
+  text-align: start;
+  margin-bottom: 6px;
+}
+.stem-ar {
+  display: block;
+}
+/* نص السؤال ممكن يكون سطرين (إنجليزي/عربي) — لازم النص يحترم السطر الجديد */
+.q-text {
+  white-space: pre-line;
+}
+/* سؤال متروك: إطار متقطّع بدل التعبئة، وسطر واضح تحت الاختيارات */
+.q-card-blank {
+  border-style: dashed;
+  background: transparent;
+}
+.q-blank-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--amber);
+}
+/* نص الاختيار الصح والغلط لازم يتقرا: لون غامق كفاية على تعبئة الفئة */
+.opt.correct {
+  color: #14624a;
+}
+.opt.wrong {
+  color: #8f2b1c;
+}
+.opt.correct .tiny,
+.opt.wrong .tiny {
+  color: inherit;
+  opacity: 0.85;
+}
+[data-theme='dark'] .opt.correct {
+  color: #8fe0bc;
+}
+[data-theme='dark'] .opt.wrong {
+  color: #f2b0a4;
+}
+/* صفحة الامتحان: ملخص واحد بأرقام، والإجراء الأساسي جواه */
+.v2-exam-head {
+  margin-bottom: 14px;
+}
+.v2-exam-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.v2-exam-stats b {
+  font-weight: 800;
+  color: var(--ink);
+}
+.v2-exam-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.v2-exam-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.v2-exam-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+/* صح/غلط: زرارين واضحين بدل صفوف الراديو */
+.tf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tf-btn:hover {
+  border-color: var(--line-strong);
+}
+.tf-btn:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tf-btn.tf-on {
+  border-color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+.tf-btn.tf-correct {
+  border-color: #7fbfa4;
+  background: var(--ok-tint);
+  color: #14624a;
+  cursor: default;
+}
+.tf-btn.tf-wrong {
+  border-color: #dfb6ae;
+  background: var(--danger-tint);
+  color: #8f2b1c;
+  cursor: default;
+}
+[data-theme='dark'] .tf-btn.tf-correct {
+  color: #8fe0bc;
+}
+[data-theme='dark'] .tf-btn.tf-wrong {
+  color: #f2b0a4;
+}
+/* اختيار نوع الأسئلة: الإجمالي فوق، والتفصيل تحته */
+.v2-type-card {
+  margin-bottom: 14px;
+}
+.v2-type-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.v2-type-mix {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.v2-type-mix.on {
+  border-color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+.v2-type-split {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.v2-type-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.v2-type-opt.on {
+  border-color: var(--ink-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+.v2-type-opt b {
+  font-weight: 700;
+}
+.v2-type-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+/* شاشة الامتحان: نفس لغة الشل الجديد */
+.exam-top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin-bottom: 16px;
+}
+.exam-top-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.timer.low {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-tint);
+}
+.nav-cell {
+  min-height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+/* عنوان الامتحان سطرين بالكتير بدل ما يتقطع بنقط */
+.exam-top-name {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+/* حالات منقّل الأسئلة: الحالي معبّى، والمعلَّم متقطّع، والمُجاب فاتح */
+.nav-cell.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  outline: none;
+}
+.nav-cell.flagged {
+  border-style: dashed;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.nav-cell.flagged.current {
+  border-style: solid;
+}
+.nav-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.nav-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  display: inline-block;
+}
+.nav-dot-done {
+  background: var(--accent-tint);
+  border-color: var(--accent-tint);
+}
+.nav-dot-current {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.nav-dot-flagged {
+  border-style: dashed;
+  border-color: var(--amber);
+}
+.exam-count {
+  white-space: nowrap;
+}
+/* استوديو الملفات: عمود واحد على الموبايل، وتلات لوحات على الشاشة الكبيرة */
+.studio {
+  display: grid;
+  gap: 12px;
+}
+.studio-pane {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.studio-pane h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.studio-tools {
+  display: grid;
+  gap: 8px;
+}
+.studio-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+.studio-tool:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+  background: var(--surface-2);
+}
+.studio-hint {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.studio-sheet {
+  min-height: 220px;
+}
+.studio-frame {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.studio-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.studio-empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.studio-empty-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.studio-empty-text {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink-3);
+}
+.studio-ask .input {
+  width: 100%;
+}
+@media (min-width: 900px) {
+  .studio {
+    grid-template-columns: 220px 1fr 300px;
+    align-items: start;
+  }
+}
+/* حواف الأمان: الزخارف متطلعش بره الكارت، وسحب الكاروسيل ما يجرّش الصفحة معاه */
+.dhero,
+.hero {
+  overflow: hidden;
+}
+.subject-snap {
+  overscroll-behavior-x: contain;
+}
+html,
+body {
+  max-width: 100%;
+}
+/* شريط حالة الأوفلاين */
+.offline-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #7a4b12;
+  background: var(--amber-tint);
+  border: 1px solid var(--amber);
+}
+.offline-bar.syncing {
+  color: #14543f;
+  background: var(--ok-tint);
+  border-color: #7fbfa4;
+}
+.offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+/* علامة إن الصفحة متاحة أوفلاين */
+.offline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #14543f;
+  background: var(--ok-tint);
+  border: 1px solid #7fbfa4;
+}
+.offline-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* كروت الأرقام في الهيرو: الرقم في سطر ثابت فوق، والليبل تحت مهما لفّ */
+.dhero .dtile {
+  align-items: flex-start;
+  min-height: 62px;
+}
+.dhero .dtile-icon {
+  margin-top: 1px;
+}
+.dhero .dtile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dhero .dtile-body b {
+  line-height: 1.15;
+  min-height: 18px;
+}
+
+/* اختيار عدد الأسئلة من كل نوع قبل بدء الامتحان */
+.v2-type-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.v2-type-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.v2-type-row.on {
+  border-color: #7fbfa4;
+  background: var(--ok-tint);
+}
+.v2-type-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.v2-type-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v2-type-step button {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #14543f;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.v2-type-step button:disabled {
+  opacity: .4;
+}
+.v2-type-step b {
+  min-width: 18px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* زر شرح السؤال المقالي بالصوت */
+.voice-explain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* مراجعة الأسئلة المقالية */
+.essay-list { display: flex; flex-direction: column; gap: 12px; }
+.essay-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.essay-q { font-size: 15px; font-weight: 600; line-height: 1.7; margin: 0 0 10px; }
+.essay-answer { font-size: 13.5px; line-height: 1.9; color: var(--ink-soft); }
+.essay-line { display: block; }
+
+/* صورة السؤال: في المراجعة وفي محرر الأدمن */
+.essay-figure { margin: 0 0 12px; }
+.essay-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.q-image-edit { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.q-image-edit img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+
+/* السؤال المقالي على السبورة */
+.essay-board .board-figure { margin: 0 0 12px; }
+.essay-board .board-figure img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.essay-board .board { min-height: 60px; }
+
+/* شعار المنصة أعلى الصفحة الأولى */
+.brand-lockup {
+  display: flex;
+  justify-content: center;
+  padding: 22px 0 14px;
+}
+.brand-lockup img {
+  width: 190px;
+  height: auto;
+  display: block;
+}
+@media (min-width: 760px) {
+  .brand-lockup { padding: 26px 0 18px; }
+  .brand-lockup img { width: 240px; }
+}

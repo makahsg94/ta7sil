@@ -42,7 +42,8 @@ const waitMs = Number(arg('wait', '1800'))
 const port = Number(arg('port', '9333'))
 const width = Number(arg('width', '390'))
 
-const profile = mkdtempSync(join(tmpdir(), 'cdp-'))
+const profile = arg('profile') ? arg('profile') : mkdtempSync(join(tmpdir(), 'cdp-'))
+const offline = args.includes('--offline')
 const chrome = spawn('/usr/bin/google-chrome', [
   '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars',
@@ -136,8 +137,9 @@ try {
   }
   await sleep(900)
 
+  const capViewport = args.includes('--cap-viewport')
   const h = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })
-  const full = Math.min(7000, Math.max(600, Number(h?.result?.value || height)))
+  const full = capViewport ? height : Math.min(7000, Math.max(600, Number(h?.result?.value || height)))
   await send('Emulation.setDeviceMetricsOverride', { width, height: full, deviceScaleFactor: 2, mobile: width < 700 })
   await sleep(600)
 
@@ -156,6 +158,25 @@ try {
     process.exit(4)
   }
 
+  if (arg('block')) {
+    await send('Network.enable', {})
+    await send('Network.setBlockedURLs', { urls: arg('block').split(',') })
+    await send('Page.reload', {})
+    await sleep(2500)
+  }
+
+  if (args.includes('--nocache')) {
+    await send('Network.enable', {})
+    await send('Network.setCacheDisabled', { cacheDisabled: true })
+  }
+
+  if (offline) {
+    await send('Network.enable', {})
+    await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+    await send('Page.reload', {})
+    await sleep(2500)
+  }
+
   const expr = arg('expr', '')
   const pre = arg('pre', '')
   if (pre) {
@@ -167,7 +188,7 @@ try {
     console.log(JSON.stringify({ eval: r?.result?.value }))
   }
 
-  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })
+  const shot = await send('Page.captureScreenshot', capViewport ? { format: 'png' } : { format: 'png', captureBeyondViewport: true })
   writeFileSync(out, Buffer.from(shot.data, 'base64'))
   console.log(JSON.stringify({ ok: true, out, height: full }))
 } finally {

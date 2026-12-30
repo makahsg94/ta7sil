@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, qs } from '../lib/api'
-import { HeroCard, HeroStats, Ring } from '../components/ProHero'
 import { hasLectures } from '../lib/study'
 import { PUBLISHED_SUMMARY_IDS } from './Summaries'
 import { compareSubjects } from '../components/SubjectGlyph'
-import { SubjectCard } from '../components/SubjectCard'
+import { SubjectNav, subjectNavItems } from '../components/SubjectNav'
+import { SubjectCard, SubjectRow } from '../components/SubjectCard'
 import { EXAM_MODES, RESOURCE_KINDS, formatPercent, minutesLabel, relativeTime } from '../lib/format'
 import { isStaff, useAuth } from '../lib/session'
 import { Badge, EmptyState, Icon, Loading, PageHead, Progress, SectionHead, useToast } from '../components/ui'
@@ -197,44 +197,31 @@ export function SubjectDetailPage() {
         }
       />
 
-      <HeroCard
-        eyebrow="مادة دراسية"
-        title={subject.name}
-        sub={cleanDescription(subject.description, data.chapters.length) || undefined}
-        chips={[
-          `${data.chapters.length} محاضرة`,
-          `${data.resources.length} ملف`,
-          `${data.exams.length} امتحان`,
-          totalQuestions > 0 ? `${totalQuestions} سؤال` : '',
-        ].filter(Boolean)}
-        right={<Ring percent={data.progress.percent} caption="إنجاز الملفات" />}
-        actions={
-          <>
-            {hasLectures(data.chapters) ? (
-              <Link className="btn" to={`/subjects/${subject.id}/study`}>
-                <Icon name="play" />
-                ابدأ المذاكرة
-              </Link>
-            ) : null}
-            {data.exams.length > 0 && (
-              <Link className="btn btn-ghost" to="/exams">
-                <Icon name="exam" />
-                امتحانات المادة
-              </Link>
-            )}
-          </>
-        }
-        footer={
-          <HeroStats
-            items={[
-              { label: 'محاضرات', value: String(data.chapters.length) },
-              { label: 'ملفات', value: String(data.resources.length) },
-              { label: 'امتحانات', value: String(data.exams.length) },
-              { label: 'تمرين', value: String(practiceExams) },
-            ]}
-          />
-        }
+      <SubjectNav
+        items={subjectNavItems({
+          subjectId: subject.id,
+          chapters: data.chapters.length,
+          resources: data.resources.length,
+          exams: data.exams.length,
+          active: 'chapters',
+        })}
       />
+
+      {/* العنوان والإجراءات فوق في PageHead، والتابات في SubjectNav — فالكارت القديم
+          كان بيكرر نفس العنوان ونفس الأرقام تاني. الوصف والتقدّم بس هما اللي بيتضافوا. */}
+      {cleanDescription(subject.description, data.chapters.length) ? (
+        <p className="v2-subject-desc">{cleanDescription(subject.description, data.chapters.length)}</p>
+      ) : null}
+      {data.progress.percent > 0 && (
+        <div className="v2-subject-prog">
+          <span className="v2-subject-prog-bar" aria-hidden="true">
+            <i style={{ width: `${Math.min(100, Math.max(2, data.progress.percent))}%` }} />
+          </span>
+          <span className="v2-subject-prog-txt">
+            <span className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>{data.progress.percent}%</span> من ملفات المادة
+          </span>
+        </div>
+      )}
 
       <section className="section">
         <SectionHead title="المحاضرات والمحتوى" meta={`${data.chapters.length} محاضرة`} />
@@ -270,9 +257,16 @@ export function SubjectDetailPage() {
         )}
       </section>
 
-      {resources.length > 0 && (
       <section className="section">
-        <SectionHead title="ملفات ومصادر المادة" meta={`${resources.length} ملف`} />
+        <SectionHead
+          title="ملفات ومصادر المادة"
+          meta={`${resources.length} ملف`}
+          link={
+            <Link to={`/studio/${subject.id}`} className="small" style={{ color: 'var(--accent)' }}>
+              استوديو الملفات
+            </Link>
+          }
+        />
         {resources.length ? (
           <div className="rows">
             {resources.map((resource) => (
@@ -315,7 +309,6 @@ export function SubjectDetailPage() {
           </div>
         )}
       </section>
-      )}
 
       {data.chapters.length > 0 && (
       <section className="section">

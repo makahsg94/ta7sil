@@ -86,11 +86,19 @@ export function DashboardPage() {
   if (error) return <div className="error-text">{error}</div>
   if (!data) return <Loading />
 
-  const firstName = data.user.name.split(' ')[0]
+  /* اسم كامل لو قصير، وأول كلمتين لو طويل — «The owner» متتقصّش لـ «The» */
+  const fullName = (data.user.name || '').trim()
+  const nameWords = fullName.split(/\s+/).filter(Boolean)
+  const firstName = fullName.length <= 24 ? fullName : nameWords.slice(0, 2).join(' ')
   const hasContent = data.subjects.length > 0
 
   return (
     <>
+      {/* شعار المنصة أول حاجة في الصفحة، فوق كل حاجة، وبمساحة فاضية حواليه */}
+      <div className="brand-lockup">
+        <img src="/brand/t7sil-lockup.png" alt="T7sil — افهم. راجع. أتقن." />
+      </div>
+
       {(() => {
         const mastery = data.mastery
         const attempts = data.stats.attempts
@@ -112,48 +120,6 @@ export function DashboardPage() {
               { key: 'points', value: show(points), label: 'نقطة', tone: 'amber', icon: 'flag' },
             ]}
           />
-        )
-      })()}
-
-      {(() => {
-        const rows = data.continueLearning || []
-        if (!rows.length) return null
-        return (
-          <section className="section continue-block">
-            <SectionHead title="أكمل من حيث وقفت" meta={`${rows.length} محاضرة`} />
-            <div className="continue-list">
-              {rows.map((row) => (
-                <div key={row.chapterId} className="continue-card">
-                  <div className="continue-head">
-                    <span className="continue-title">{row.title}</span>
-                    <span className="continue-pct num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-                      {row.percent}%
-                    </span>
-                  </div>
-                  <div className="continue-sub">
-                    {row.subjectName} · خلّصت{' '}
-                    <span className="num" dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-                      {row.done} / {row.total}
-                    </span>{' '}
-                    جزء
-                  </div>
-                  <span className="continue-bar" aria-hidden="true">
-                    <span style={{ width: `${row.percent}%` }} />
-                  </span>
-                  <div className="continue-actions">
-                    <Link className="btn btn-sm" to={`/subjects/${row.subjectId}/chapters/${row.chapterId}`}>
-                      <Icon name="arrow" />
-                      كمّل من هنا
-                    </Link>
-                    <Link className="btn btn-quiet btn-sm" to={`/subjects/${row.subjectId}/chapters/${row.chapterId}#assistant`}>
-                      <Icon name="target" />
-                      المساعد
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
         )
       })()}
 

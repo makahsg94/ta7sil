@@ -221,7 +221,11 @@ add('PATCH', 'profile', async (ctx) => {
   const user = requireUser(ctx)
   const body = await readJson(ctx.req)
   const name = str(body.name ?? user.name, 'الاسم', { min: 3, max: 80 })
-  const phone = str(body.phone ?? '', 'الهاتف', { optional: true, max: 30 })
+  const phoneRaw = str(body.phone ?? '', 'الهاتف', { optional: true, max: 30 })
+  if (phoneRaw && !/^\+?[0-9][0-9\s-]{7,19}$/.test(phoneRaw)) {
+    throw new HttpError('رقم الهاتف لازم يكون أرقام فقط (٨ أرقام على الأقل)، وممكن يبدأ بـ +', 422)
+  }
+  const phone = phoneRaw
   let username = user.username
   if (body.username !== undefined && String(body.username).trim().toLowerCase() !== String(user.username).toLowerCase()) {
     username = usernameValue(body.username)
@@ -1203,16 +1207,19 @@ handleExamRoutes(add)
 add('GET', 'notifications', async (ctx) => {
   const user = requireUser(ctx)
   const limit = Math.max(1, Math.min(50, Number(ctx.query.get('limit') || 0) || 30))
+  /* قبل = آخر إشعار عند العميل، عشان القايمة تتحمّل على دفعات مش مرة واحدة */
+  const before = String(ctx.query.get('before') || '').trim()
   const rows: any = await ctx.env.DB.prepare(
     `SELECT n.id, n.kind, n.title, n.body, n.link, n.created_at,
             CASE WHEN r.notification_id IS NULL THEN 0 ELSE 1 END AS is_read
        FROM notifications n
        LEFT JOIN notification_reads r ON r.notification_id = n.id AND r.user_id = ?
-      WHERE n.user_id IS NULL OR n.user_id = ?
+      WHERE (n.user_id IS NULL OR n.user_id = ?)
+        AND (? = '' OR n.created_at < ?)
       ORDER BY n.created_at DESC
       LIMIT ?`,
   )
-    .bind(user.id, user.id, limit)
+    .bind(user.id, user.id, before, before, limit)
     .all()
   const items = (rows.results || []).map((row: any) => ({
     id: row.id,
@@ -1230,7 +1237,8 @@ add('GET', 'notifications', async (ctx) => {
   )
     .bind(user.id, user.id)
     .first()
-  return json({ items, unread: unread?.n || 0 })
+  const nextCursor = items.length === limit ? items[items.length - 1].createdAt : null
+  return json({ items, unread: unread?.n || 0, nextCursor })
 })
 
 add('GET', 'notifications/count', async (ctx) => {
@@ -1482,7 +1490,6 @@ const matched = match(method, segs)
           'content-type': 'application/json; charset=utf-8',
           'cache-control': 'no-store',
           'x-cache': 'hit',
-          'x-db': dbDriver(env),
         },
       })
     }
@@ -1504,7 +1511,6 @@ const matched = match(method, segs)
     }
     const out = withSecurityHeaders(res)
     try {
-      out.headers.set('x-db', dbDriver(env))
       if (cacheInfo) out.headers.set('x-cache', 'miss')
     } catch {
       /* الهيدر للتشخيص بس */

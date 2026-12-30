@@ -1,3 +1,5 @@
+import { EssayAudio } from '../components/VoiceExplain'
+import { StemText } from '../components/StemText'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../lib/session'
 import { Link, useParams } from 'react-router-dom'
@@ -27,6 +29,7 @@ type Review = {
     type: string
     text: string
     explanation?: string
+    explanationAudio?: string | null
     difficulty: string
     points: number
     answer: any
@@ -81,16 +84,24 @@ export function AttemptReviewPage() {
           const answer = question.answer
           const chosenIds: string[] = answer?.optionId ? [answer.optionId] : Array.isArray(answer?.optionIds) ? answer.optionIds : []
           const mapping = answer?.mapping || {}
+          /* السؤال المتروك مش سؤال غلط: بنفصله بصريًا وبنسيب له سطر واضح */
+          const answered =
+            question.type === 'matching'
+              ? Object.values(mapping).some((value) => value && String(value).trim())
+              : question.type === 'short_answer'
+                ? Boolean(answer?.text && String(answer.text).trim())
+                : chosenIds.length > 0
           return (
-            <div className="q-card" key={question.id}>
+            <div className={`q-card${answered ? '' : ' q-card-blank'}`} key={question.id}>
               <div className="q-head">
                 <span className="q-num">سؤال {index + 1}</span>
                 <Badge>{QUESTION_TYPES[question.type] || 'سؤال'}</Badge>
-                {question.isCorrect === 1 && <Badge tone="ok">صح</Badge>}
-                {question.isCorrect === 0 && <Badge tone="danger">غلط</Badge>}
-                {question.isCorrect === null && <Badge tone="warn">معلّق</Badge>}
+                {!answered && <Badge tone="warn">متروك</Badge>}
+                {answered && question.isCorrect === 1 && <Badge tone="ok">صح</Badge>}
+                {answered && question.isCorrect === 0 && <Badge tone="danger">غلط</Badge>}
+                {answered && question.isCorrect === null && <Badge tone="warn">معلّق</Badge>}
               </div>
-              <p className="q-text">{question.text}</p>
+              <StemText text={question.text} />
               <div style={{ marginTop: 12 }}>
                 {question.type === 'matching' ? (
                   <div className="rows" style={{ border: 0 }}>
@@ -122,6 +133,19 @@ export function AttemptReviewPage() {
                       </div>
                     )}
                   </div>
+                ) : question.type === 'true_false' ? (
+                  <div className="tf-row">
+                    {question.options.map((option) => {
+                      const isChosen = chosenIds.includes(option.id)
+                      const cls = `tf-btn${option.isCorrect ? ' tf-correct' : isChosen ? ' tf-wrong' : ''}`
+                      return (
+                        <div key={option.id} className={cls}>
+                          <span>{option.text}</span>
+                          {isChosen && <span className="tiny"> · إجابتك</span>}
+                        </div>
+                      )
+                    })}
+                  </div>
                 ) : (
                   question.options.map((option) => {
                     const isChosen = chosenIds.includes(option.id)
@@ -138,13 +162,15 @@ export function AttemptReviewPage() {
                   })
                 )}
               </div>
+              {!answered && <div className="q-blank-note">سيبته فاضي</div>}
               {question.explanation && (
                 <div className="explain">
                   <strong className="small">التفسير: </strong>
                   {question.explanation}
                 </div>
               )}
-              {question.isCorrect === null && <div className="tiny" style={{ marginTop: 8, color: 'var(--amber)' }}>في انتظار تصحيح يدوي.</div>}
+              {question.type === 'short_answer' && <EssayAudio audioUrl={question.explanationAudio} />}
+              {answered && question.isCorrect === null && <div className="tiny" style={{ marginTop: 8, color: 'var(--amber)' }}>في انتظار تصحيح يدوي.</div>}
             </div>
           )
         })}
@@ -223,7 +249,7 @@ export function AttemptReviewPage() {
                 {question.pointsAwarded} / {question.points}
               </span>
             </div>
-            <p className="q-text">{question.text}</p>
+            <StemText text={question.text} />
 
             <div style={{ marginTop: 12 }}>
               {question.type === 'matching' ? (

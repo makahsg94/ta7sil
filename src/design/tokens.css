@@ -1,0 +1,137 @@
+/* ==========================================================================
+   TAHSIL v2 — design tokens
+   Single source of truth for colour, space, type, radius, elevation and motion.
+   Existing token names are preserved so the current CSS keeps working; the new
+   scale tokens are additive. Dark theme is a real token set, not an inversion.
+   ========================================================================== */
+
+:root {
+  /* ---- brand ---- */
+  --brand-900: #0b3a2e;
+  --brand-800: #14532d;
+  --brand-700: #166534;
+  --brand-500: #22c55e;
+  --brand-100: #dcfce7;
+  --brand-50: #f0fdf4;
+
+  /* ---- surfaces & ink (light) ---- */
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e6ecef;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  /* ---- semantic ---- */
+  --accent: var(--brand-800);
+  --accent-strong: var(--brand-900);
+  --accent-tint: var(--brand-50);
+  --ok: #15803d;
+  --ok-tint: #dcfce7;
+  --amber: #b45309;
+  --amber-tint: #fef3c7;
+  --achievement: #f59e0b;
+  --danger: #dc2626;
+  --danger-tint: #fee2e2;
+
+  /* ---- the dark green frame (sidebar / topbar) ---- */
+  --frame: #0b3a2e;
+  --frame-hover: rgba(255, 255, 255, 0.08);
+  --frame-active: rgba(255, 255, 255, 0.16);
+  --frame-ink: #f1f7f4;
+  --frame-ink-2: rgba(241, 247, 244, 0.72);
+  --frame-line: rgba(255, 255, 255, 0.14);
+
+  /* ---- spacing scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- type scale ---- */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.65;
+  --leading-reading: 1.95;
+
+  /* ---- radius ---- */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px -6px rgba(15, 23, 42, 0.14);
+  --shadow-pop: 0 18px 40px -18px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+
+  /* ---- type ---- */
+  --font: 'Tajawal', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-latin: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sidebar-w: 208px;
+}
+
+/* ==========================================================================
+   Dark theme — every surface, border, chart and viewer has its own value.
+   ========================================================================== */
+[data-theme='dark'] {
+  --canvas: #0b1220;
+  --surface: #111a2b;
+  --surface-2: #16213a;
+  --surface-3: #1d2a45;
+  --ink: #e8eef7;
+  --ink-2: #c2cde0;
+  --ink-3: #93a3bd;
+  --line: #22304b;
+  --line-strong: #31415f;
+
+  --accent: #4ade80;
+  --accent-strong: #22c55e;
+  --accent-tint: #10261a;
+  --ok: #4ade80;
+  --ok-tint: #10261a;
+  --amber: #fbbf24;
+  --amber-tint: #2a2010;
+  --achievement: #fbbf24;
+  --danger: #f87171;
+  --danger-tint: #2a1414;
+
+  --frame: #0a1a14;
+  --frame-hover: rgba(255, 255, 255, 0.06);
+  --frame-active: rgba(255, 255, 255, 0.12);
+  --frame-ink: #e8f5ee;
+  --frame-ink-2: rgba(232, 245, 238, 0.68);
+  --frame-line: rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 20px 44px -20px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+/* ---- language switch chip ---- */
+.lang-btn { font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.lang-tag { line-height: 1; }
