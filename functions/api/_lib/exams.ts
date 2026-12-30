@@ -431,6 +431,41 @@ export function handleExamRoutes(add: Add) {
     return json({ ok: true })
   })
 
+  /* حفظ مجموعة إجابات في كتابة واحدة: الامتحان ٤١ سؤال كان بيكتب ٤١ مرة،
+     دلوقتي بيكتب مرة واحدة لكل دفعة (العميل بيجمّعها كل ثانية تقريبًا). */
+  add('POST', 'attempts/:id/answers', async (ctx) => {
+    const user = requireUser(ctx)
+    const attempt: any = await ctx.env.DB.prepare('SELECT * FROM attempts WHERE id = ? AND user_id = ?').bind(ctx.p.id, user.id).first()
+    if (!attempt) return fail('المحاولة غير موجودة', 404)
+    if (attempt.status !== 'in_progress') return fail('تم تسليم هذه المحاولة', 409)
+    if (attempt.expires_at && new Date(attempt.expires_at).getTime() < Date.now()) {
+      await submitAttempt(ctx.env, attempt.id)
+      return json({ expired: true, attemptId: attempt.id })
+    }
+    const body = await readJson(ctx.req)
+    const list = Array.isArray(body.answers) ? body.answers : []
+    if (!list.length) return json({ ok: true, saved: 0 })
+    if (list.length > 200) return fail('عدد الإجابات كبير جدًا', 413)
+    const rows: any = await ctx.env.DB.prepare('SELECT question_id FROM attempt_questions WHERE attempt_id = ?').bind(attempt.id).all()
+    const allowed = new Set((rows.results || []).map((r: any) => r.question_id))
+    const statements: any[] = []
+    const ts = nowIso()
+    for (const item of list) {
+      const questionId = typeof item?.questionId === 'string' ? item.questionId : ''
+      if (!questionId || !allowed.has(questionId)) continue
+      const answerJson = JSON.stringify(item.answer ?? null)
+      if (answerJson.length > 20000) continue
+      statements.push(
+        ctx.env.DB.prepare(
+          `INSERT INTO answers (id, attempt_id, question_id, answer_json, answered_at) VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(attempt_id, question_id) DO UPDATE SET answer_json = excluded.answer_json, answered_at = excluded.answered_at`,
+        ).bind(uid(), attempt.id, questionId, answerJson, ts),
+      )
+    }
+    if (statements.length) await ctx.env.DB.batch(statements)
+    return json({ ok: true, saved: statements.length })
+  })
+
   add('POST', 'attempts/:id/submit', async (ctx) => {
     const user = requireUser(ctx)
     const attempt: any = await ctx.env.DB.prepare('SELECT * FROM attempts WHERE id = ? AND user_id = ?').bind(ctx.p.id, user.id).first()

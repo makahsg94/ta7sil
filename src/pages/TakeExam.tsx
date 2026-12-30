@@ -36,6 +36,11 @@ export function TakeExamPage() {
   const [remaining, setRemaining] = useState('—')
   const [low, setLow] = useState(false)
   const submittedRef = useRef(false)
+  /* الإجابات بتتجمّع في دفعة واحدة بدل كتابة لكل سؤال: ٤١ سؤال = كتابة واحدة
+     تقريبًا كل ثانية بدل ٤١ رحلة على قاعدة البيانات. */
+  const pendingRef = useRef<Record<string, any>>({})
+  const flushTimer = useRef<any>(null)
+
   const timers = useRef<Record<string, any>>({})
   const [flagged, setFlagged] = useState<Record<string, boolean>>({})
   const [active, setActive] = useState(0)
@@ -117,12 +122,36 @@ export function TakeExamPage() {
     setActive(target)
   }, [data])
 
+  const flush = useCallback(async () => {
+    if (!id || id.startsWith('local-') || !isOnline()) return
+    const batch = pendingRef.current
+    pendingRef.current = {}
+    const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
+    if (!answers.length) return
+    try {
+      const res = await api.post<{ expired?: boolean }>(`/attempts/${id}/answers`, { answers })
+      if (res?.expired) {
+        push('انتهى وقت المحاولة وتم تسليمها.', 'error')
+        navigate(`/attempts/${id}/review`, { replace: true })
+      }
+    } catch (e: any) {
+      /* فشل الحفظ: بنرجّع الإجابات للطابور عشان ما تضيعش */
+      pendingRef.current = { ...batch, ...pendingRef.current }
+      push(e?.message || 'تعذر حفظ الإجابة', 'error')
+    }
+  }, [id, navigate, push])
+
   const submit = useCallback(async () => {
     if (!id || submittedRef.current) return
     submittedRef.current = true
     setBusy(true)
     try {
       if (!isOnline() || id.startsWith('local-')) throw { offline: true }
+      if (flushTimer.current) {
+        clearTimeout(flushTimer.current)
+        flushTimer.current = null
+      }
+      await flush()
       await api.post(`/attempts/${id}/submit`)
       navigate(`/attempts/${id}/review`)
     } catch (e: any) {
@@ -172,18 +201,14 @@ export function TakeExamPage() {
         await offlineAttempts.save({ ...localRow, answers: { ...localRow.answers, [questionId]: answer } })
       }
       if (!isOnline() || id.startsWith('local-')) return
-      try {
-        const res = await api.put<{ expired?: boolean }>(`/attempts/${id}/answers/${questionId}`, { answer })
-        if (res.expired) {
-          push('انتهى وقت المحاولة وتم تسليمها.', 'error')
-          navigate(`/attempts/${id}/review`, { replace: true })
-          return
-        }
-      } catch (e: any) {
-        push(e.message || 'تعذر حفظ الإجابة', 'error')
-      }
+      pendingRef.current[questionId] = answer
+      if (flushTimer.current) return
+      flushTimer.current = setTimeout(() => {
+        flushTimer.current = null
+        void flush()
+      }, 1200)
     },
-    [id, navigate, push],
+    [id, navigate, push, flush],
   )
 
   const setAnswer = useCallback(
