@@ -128,7 +128,7 @@ export function TakeExamPage() {
     setActive(target)
   }, [data])
 
-  const flush = useCallback(async (): Promise<boolean> => {
+  const flush = useCallback(async (keepalive = false): Promise<boolean> => {
     if (!id || id.startsWith('local-') || !isOnline()) return false
     /* سلسلة واحدة للدفعات: كل نداء بيتسلسل بعد اللي قبله، وبنحجز مكانه في
        السلسلة قبل ما نستنى، فمستحيل يبقى فيه دفعتين شغالين في نفس الوقت */
@@ -139,7 +139,7 @@ export function TakeExamPage() {
       if (!answers.length) return true
       const seq = ++seqRef.current
       try {
-        const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq })
+        const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq }, { keepalive })
         if (res?.expired) {
           push('انتهى وقت المحاولة وتم تسليمها.', 'error')
           navigate(`/attempts/${id}/review`, { replace: true })
@@ -164,6 +164,27 @@ export function TakeExamPage() {
     inFlightRef.current = run.catch(() => false)
     return await run.catch(() => false)
   }, [id, navigate, push])
+
+  /* الباب بيتقفل أو التاب بيروح للخلفية: بنبعت اللي في الطابور على طول.
+     keepalive عشان المتصفح مايلغيش الطلب وهو خارج من الصفحة. */
+  useEffect(() => {
+    const send = () => {
+      if (flushTimer.current) {
+        clearTimeout(flushTimer.current)
+        flushTimer.current = null
+      }
+      void flush(true)
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') send()
+    }
+    window.addEventListener('pagehide', send)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', send)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [flush])
 
   const submit = useCallback(async () => {
     if (!id || submittedRef.current) return
@@ -238,7 +259,7 @@ export function TakeExamPage() {
       flushTimer.current = setTimeout(() => {
         flushTimer.current = null
         void flush()
-      }, 1200)
+      }, 3000)
     },
     [id, navigate, push, flush],
   )
