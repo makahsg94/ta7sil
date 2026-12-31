@@ -534,8 +534,10 @@ add('GET', 'dashboard', async (ctx) => {
          WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS quizzes,
        (SELECT COALESCE(SUM(
                  CASE WHEN at.submitted_at IS NOT NULL
-                   THEN MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
-                            CASE WHEN e.duration_minutes > 0 THEN e.duration_minutes ELSE 100000 END)
+                   THEN MAX(0, MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
+                            COALESCE(NULLIF(e.duration_minutes, 0),
+                                     (SELECT MAX(duration_minutes) FROM exams WHERE duration_minutes > 0),
+                                     180)))
                    ELSE 0 END), 0)
           FROM attempts at LEFT JOIN exams e ON e.id = at.exam_id
          WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS minutes,

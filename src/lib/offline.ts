@@ -140,6 +140,8 @@ const DB_VERSION = 1
 
 export type PendingAttempt = {
   id: string
+  /** صاحب النسخة المحفوظة: الأجهزة مشتركة، فمحاولة طالب ماتتفتحش لطالب تاني */
+  userId?: string
   examId: string
   examTitle: string
   startedAt: string
@@ -200,6 +202,9 @@ export const offlineAttempts = {
   },
   async remove(id: string) {
     await tx('attempts', 'readwrite', (s) => s.delete(id))
+  },
+  async clearAll() {
+    await tx('attempts', 'readwrite', (s) => s.clear())
   },
 }
 

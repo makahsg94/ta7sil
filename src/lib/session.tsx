@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api, setUnauthorizedHandler } from './api'
-import { offlineContent } from './offline'
+import { offlineAttempts, offlineContent } from './offline'
 
 export type Role = 'super_admin' | 'content_manager' | 'student'
 export type User = {
@@ -117,6 +117,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await api.post('/auth/logout')
     } finally {
+      /* الأجهزة مشتركة: محاولات الطالب مايفضلوش على الجهاز بعد خروجه */
+      await offlineAttempts.clearAll().catch(() => undefined)
       setUser(null)
     }
   }, [setUser])

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { offlineAttempts, offlineContent, isOnline } from '../lib/offline'
+import { useAuth } from '../lib/session'
 import { QUESTION_TYPES } from '../lib/format'
 import { Badge, Icon, Loading, Modal, useToast } from '../components/ui'
 
@@ -28,6 +29,8 @@ export function TakeExamPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const push = useToast()
+  const { user } = useAuth()
+  const currentUserId = user?.id || ''
   const [data, setData] = useState<AttemptData | null>(null)
   const [answers, setAnswers] = useState<Record<string, any>>({})
   const [error, setError] = useState('')
@@ -193,11 +196,17 @@ export function TakeExamPage() {
     if (!data || !id || reconciled.current) return
     reconciled.current = true
     void (async () => {
+      const attempt = (data as any).attempt || {}
+      /* ما بنكتبش بعد التسليم ولا بعد ما الوقت يخلص */
+      if (attempt.status && attempt.status !== 'in_progress') return
+      if (typeof attempt.remainingSeconds === 'number' && attempt.remainingSeconds <= 0) return
       const local = await offlineAttempts.get(id).catch(() => null)
       if (!local?.answers) return
+      if (local.userId && currentUserId && local.userId !== currentUserId) return
       const onServer = (data as any).answers || {}
+      /* أي سؤال السيرفر عنده — ولو إجابته اتشالت (null) — ملكه هو، مش بنلمسه */
       const missing = Object.entries(local.answers).filter(
-        ([questionId, value]) => value !== null && value !== undefined && value !== '' && (onServer as any)[questionId] == null,
+        ([questionId, value]) => value !== null && value !== undefined && value !== '' && !(questionId in (onServer as any)),
       )
       if (!missing.length) return
       for (const [questionId, value] of missing) pendingRef.current[questionId] = value
@@ -225,6 +234,8 @@ export function TakeExamPage() {
         return
       }
       await api.post(`/attempts/${id}/submit`)
+      /* اتسلّمت خلاص: النسخة المحلية مش محتاجة تفضل على الجهاز */
+      await offlineAttempts.remove(id).catch(() => undefined)
       navigate(`/attempts/${id}/review`)
     } catch (e: any) {
       if (e?.offline || !isOnline()) {
@@ -268,10 +279,15 @@ export function TakeExamPage() {
     async (questionId: string, answer: any) => {
       if (!id) return
       /* كل إجابة بتتحفظ على الجهاز كمان، عشان تقفل التطبيق وترجع تلاقيها */
+      /* بنكتب النسخة المحلية دايمًا — حتى لو الطالب أونلاين — عشان لو الدفعة
+         ضاعت وقت القفل تبقى الإجابة موجودة على الجهاز وتترفع عند التحميل */
       const localRow = await offlineAttempts.get(id)
-      if (localRow) {
-        await offlineAttempts.save({ ...localRow, answers: { ...localRow.answers, [questionId]: answer } })
-      }
+      const merged = { ...(localRow?.answers || {}), [questionId]: answer }
+      await offlineAttempts.save(
+        localRow
+          ? { ...localRow, userId: currentUserId, answers: merged }
+          : { id, userId: currentUserId, examId: '', examTitle: '', startedAt: new Date().toISOString(), answers: merged, state: 'draft' },
+      ).catch(() => undefined)
       if (!isOnline() || id.startsWith('local-')) return
       pendingRef.current[questionId] = answer
       if (flushTimer.current) return

@@ -43,16 +43,28 @@ const count = async () => (await conn.get('SELECT COUNT(*) AS n FROM answers WHE
 
 await send('Page.navigate', { url: base + '/login' }); await sleep(1500)
 await ev(`fetch('/api/auth/login',{method:'POST',headers:{'content-type':'application/json',origin:location.origin},credentials:'same-origin',body:JSON.stringify({username:${JSON.stringify(user)},password:${JSON.stringify(pass)}})}).then(r=>r.status)`)
+/* الـservice worker بيبعت الطلبات من سياق تاني، فالاعتراض ما بيمسكهوش —
+   بنشيله في الفحص ده بس عشان نقدر نمنع الطلب فعلاً */
+console.log('sw', await ev(`(async()=>{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);return rs.length+'/'+ks.length})()`))
 await send('Page.navigate', { url: `${base}/attempts/${attemptId}` }); await sleep(4500)
+const mode = process.argv[6] || 'drop'
+if (mode === 'offline') {
+  /* الطريقة الحتمية: النت مقطوع خالص وقت الإجابة، فمفيش أي طلب بيخرج */
+  await send('Network.enable')
+  await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 })
+} else {
+  console.log('attempt', attemptId, 'countBeforeClick', await count())
 await send('Fetch.enable', { patterns: [{ urlPattern: '*/api/attempts/*/answers*' }] })
-dropping = true
+  dropping = true
+}
 const clicked = await ev(`(()=>{const el=document.querySelector('.option-btn,.option,label input,input[type=radio]');if(!el)return 'none';el.click();return 'clicked'})()`)
 await sleep(700)
 await ev(`window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false}))`)
 await sleep(1800)
 console.log('clicked', clicked, 'droppedRequests', dropped, 'storedAfterDrop', await count())
 dropping = false
-await send('Fetch.disable')
+if (mode === 'offline') await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+else await send('Fetch.disable')
 await send('Page.reload'); await sleep(6000)
 const stored = await conn.all('SELECT question_id, answer_json FROM answers WHERE attempt_id = ?', attemptId)
 console.log('afterReload', JSON.stringify(stored.map((r) => [r.question_id.slice(0, 8), r.answer_json])), 'count', stored.length)
