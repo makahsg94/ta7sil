@@ -75,7 +75,7 @@ function navFor(role?: string) {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth()
+  const { user, logout, unread: unreadFromSession } = useAuth()
   const { t } = useT()
   const tr = (label: string) => {
     const key = NAV_KEY[label]
@@ -94,24 +94,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setOpen(false)
   }, [location.pathname])
 
+  /* الرقم بييجي مع الـbootstrap، فالتحميل الأول مابيعملش نداء تاني.
+     بعد كده تحديث كل دقيقة، وبيتوقف لو الصفحة اتقفلت. */
   useEffect(() => {
-    if (!user) return
+    setUnread(unreadFromSession)
+  }, [unreadFromSession])
+
+  useEffect(() => {
+    if (!user?.id) return
     let alive = true
-    const load = () => {
+    const timer = setInterval(() => {
       api
         .get<{ unread: number }>('/notifications/count')
         .then((res) => {
           if (alive) setUnread(res.unread)
         })
         .catch(() => undefined)
-    }
-    load()
-    const timer = setInterval(load, 60000)
+    }, 60000)
     return () => {
       alive = false
       clearInterval(timer)
     }
-  }, [user, location.pathname])
+  }, [user?.id])
 
   const groups = useMemo(() => navFor(user?.role), [user?.role])
 

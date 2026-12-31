@@ -211,6 +211,28 @@ add('GET', 'auth/me', async (ctx) => {
   return json({ user: publicUser(user) })
 })
 
+/* نداء واحد بيجاوب على تلات أسئلة: مين الطالب، عنده كام إشعار جديد، والمنصة
+   محتاجة إعداد ولا لأ — بدل تلات رحلات منفصلة في كل صفحة. */
+add('GET', 'bootstrap', async (ctx) => {
+  const user = requireUser(ctx)
+  const row: any = await ctx.env.DB.prepare(
+    `SELECT
+       (SELECT COUNT(*) FROM users) AS users_total,
+       (SELECT COUNT(*) FROM users WHERE role = 'super_admin') AS admin_total,
+       (SELECT COUNT(*) FROM notifications n
+          LEFT JOIN notification_reads r ON r.notification_id = n.id AND r.user_id = ?
+         WHERE (n.user_id IS NULL OR n.user_id = ?) AND r.notification_id IS NULL) AS unread`,
+  )
+    .bind(user.id, user.id)
+    .first()
+  return json({
+    user: publicUser(user),
+    unread: Number(row?.unread || 0),
+    needsSetup: Number(row?.users_total || 0) === 0,
+    hasAdmin: Number(row?.admin_total || 0) > 0,
+  })
+})
+
 add('POST', 'auth/password-request', async ({ env, req }) => {
   const reqIp = clientIp(req)
   if (await overLimit(env, `pwreq:${reqIp}`, 60, 5)) return fail('محاولات كثيرة من هذا الجهاز. جرّب بعد ساعة.', 429)
