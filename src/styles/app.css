@@ -3419,8 +3419,10 @@ a.row-item:hover,
 .rail { align-self: start; }
 .rail-nav a span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rail-nav a { min-height: 0; }
-@media (max-width: 900px) {
-  .rail-tab { position: fixed; inset-inline-start: 14px; bottom: 14px; z-index: 40; background: var(--accent); color: #fff; border-color: transparent; }
+.rail-tab { position: fixed; inset-inline-start: 14px; bottom: 14px; z-index: 40; background: var(--accent); color: #fff; border-color: transparent; }
+/* على الشاشات الكبيرة الزر بيقعد تحت على الشمال فوق زر المساعد، بعيد عن عمود التنقل */
+@media (min-width: 900px) {
+  .rail-tab { inset-inline-start: auto; inset-inline-end: 16px; bottom: 84px; }
 }
 
 /* ---- tap an English word to hear it (device voice, no files) ---- */
