@@ -569,7 +569,7 @@ async function correctAnswerPayload(env: any, questionId: string) {
   }
 }
 
-export async function submitAttempt(env: any, attemptId: string) {
+export async function submitAttempt(env: any, attemptId: string, isRetry = false) {
   const attempt: any = await env.DB.prepare('SELECT * FROM attempts WHERE id = ?').bind(attemptId).first()
   if (!attempt) throw new HttpError('المحاولة غير موجودة', 404)
 
@@ -577,7 +577,9 @@ export async function submitAttempt(env: any, attemptId: string) {
      اللي كسب بدل ما يصحّح تاني. الالتقاط بيتم بواحد في نفس الجملة،
      فمستحيل اتنين يعدّوا الفحص مع بعض. */
   const claim = uid()
-  const staleBefore = new Date(Date.now() - 60_000).toISOString()
+  /* قفل التسليم بيتفك بعد ١٠ ثواني — التصحيح نفسه بياخد ثانيتين أو تلاتة،
+     وأي طالب واقف قدام امتحانه مش هيستنى دقيقة. */
+  const staleBefore = new Date(Date.now() - 10_000).toISOString()
   const won: any = await env.DB.prepare(
     "UPDATE attempts SET submit_claim = ? WHERE id = ? AND status = 'in_progress' AND (submit_claim IS NULL OR submit_claim < ?)",
   )
@@ -588,14 +590,23 @@ export async function submitAttempt(env: any, attemptId: string) {
   const claimedRow: any = await env.DB.prepare('SELECT submit_claim FROM attempts WHERE id = ?').bind(attemptId).first()
   const wonIt = String(claimedRow?.submit_claim || '') === claim
   if (!wonIt) {
-    /* خسر: يا اتسلّمت خلاص، يا التسليم التاني شغال. بنستنى شوية وبنرجّع نتيجته. */
-    for (let i = 0; i < 20; i++) {
-      const row: any = await env.DB.prepare('SELECT status, score, max_score, percent FROM attempts WHERE id = ?').bind(attemptId).first()
-      if (row && row.status !== 'in_progress') return { score: row.score, max_score: row.max_score, percent: row.percent, alreadySubmitted: true }
+    /* خسر: يا اتسلّمت خلاص، يا التسليم التاني شغال. بنستنى لحد ٨ ثواني لحد ما
+       النتيجة الحقيقية تبقى موجودة — الطالب مش هيشوف صفر مكانها. */
+    for (let i = 0; i < 80; i++) {
+      const row: any = await env.DB.prepare('SELECT status, score, max_score, percent, passed FROM attempts WHERE id = ?').bind(attemptId).first()
+      /* بنستنى التصحيح يخلص فعلاً: status بتبقى submitted قبل ما الدرجات تتكتب،
+         فلو رجعنا وقتها الطالب هيشوف صفر. */
+      const finished = row && (row.status === 'graded' || (row.status === 'submitted' && Number(row.max_score) > 0))
+      if (finished) return { score: row.score, max_score: row.max_score, percent: row.percent, passed: row.passed, alreadySubmitted: true }
       await new Promise((r) => setTimeout(r, 100))
     }
-    const row: any = await env.DB.prepare('SELECT status, score, max_score, percent FROM attempts WHERE id = ?').bind(attemptId).first()
-    return { score: row?.score ?? null, max_score: row?.max_score ?? null, percent: row?.percent ?? null, pending: true }
+    /* لسه واقف؟ بنفك القفل ونعيد المحاولة مرة واحدة بس، من غير ما نرجع أصفار */
+    if (!isRetry) {
+      await env.DB.prepare("UPDATE attempts SET submit_claim = NULL WHERE id = ? AND status = 'in_progress'").bind(attemptId).run().catch(() => null)
+      const left: any = await env.DB.prepare('SELECT submit_claim, status FROM attempts WHERE id = ?').bind(attemptId).first()
+      if (left && left.status === 'in_progress' && !left.submit_claim) return submitAttempt(env, attemptId, true)
+    }
+    return { pending: true }
   }
 
   /* نافذة صغيرة: أي دفعة إجابات كانت في الطريق لحظة الالتقاط بتخلص قبل
