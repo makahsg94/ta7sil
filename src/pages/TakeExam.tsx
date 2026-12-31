@@ -43,6 +43,9 @@ export function TakeExamPage() {
   /* رقم الدفعة بيبدأ من وقت البدء وبيزيد: إعادة المحاولة بعد فشل شبكة بتبعت
      نفس الرقم، فالسيرفر بيعرف إنها نفس الدفعة وما بيكتبهاش مرتين. */
   const seqRef = useRef<number>(Date.now())
+  /* الدفعات بتبعت واحدة ورا التانية: مفيش دفعة بتطلع قبل ما اللي قبلها تتأكد.
+     من غير ده ممكن دفعة أحدث توصل قبل أقدم، والأقدم تترفض ويضيع محتواها. */
+  const inFlightRef = useRef<Promise<any>>(Promise.resolve())
 
   const timers = useRef<Record<string, any>>({})
   const [flagged, setFlagged] = useState<Record<string, boolean>>({})
@@ -127,11 +130,14 @@ export function TakeExamPage() {
 
   const flush = useCallback(async () => {
     if (!id || id.startsWith('local-') || !isOnline()) return
+    /* بنستنى أي دفعة شغالة الأول، وبعدين نبعت — ترتيب مضمون */
+    await inFlightRef.current
     const batch = pendingRef.current
     pendingRef.current = {}
     const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
     if (!answers.length) return
     const seq = ++seqRef.current
+    const send = (async () => {
     try {
       const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq })
       if (res?.expired) {
@@ -145,6 +151,9 @@ export function TakeExamPage() {
       seqRef.current = Math.max(0, seq - 1)
       push(e?.message || 'تعذر حفظ الإجابة', 'error')
     }
+    })()
+    inFlightRef.current = send.catch(() => null)
+    await send
   }, [id, navigate, push])
 
   const submit = useCallback(async () => {

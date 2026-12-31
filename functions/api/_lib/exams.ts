@@ -572,7 +572,35 @@ async function correctAnswerPayload(env: any, questionId: string) {
 export async function submitAttempt(env: any, attemptId: string) {
   const attempt: any = await env.DB.prepare('SELECT * FROM attempts WHERE id = ?').bind(attemptId).first()
   if (!attempt) throw new HttpError('المحاولة غير موجودة', 404)
-  if (attempt.status !== 'in_progress') return { score: attempt.score, max_score: attempt.max_score, percent: attempt.percent }
+
+  /* مقارنة-وتبديل: طلب تسليم واحد بس بيكسب. اللي يخسر بيستنى النتيجة
+     اللي كسب بدل ما يصحّح تاني. الالتقاط بيتم بواحد في نفس الجملة،
+     فمستحيل اتنين يعدّوا الفحص مع بعض. */
+  const claim = uid()
+  const staleBefore = new Date(Date.now() - 60_000).toISOString()
+  const won: any = await env.DB.prepare(
+    "UPDATE attempts SET submit_claim = ? WHERE id = ? AND status = 'in_progress' AND (submit_claim IS NULL OR submit_claim < ?)",
+  )
+    .bind(claim, attemptId, staleBefore)
+    .run()
+  /* تغييرات Turso مش دايمًا بترجع عدد الصفوف، فبنتأكد بالقراءة: القفل اللي
+     كتبناه هو اللي في الصف؟ لو أيوه يبقى إحنا اللي كسبنا. */
+  const claimedRow: any = await env.DB.prepare('SELECT submit_claim FROM attempts WHERE id = ?').bind(attemptId).first()
+  const wonIt = String(claimedRow?.submit_claim || '') === claim
+  if (!wonIt) {
+    /* خسر: يا اتسلّمت خلاص، يا التسليم التاني شغال. بنستنى شوية وبنرجّع نتيجته. */
+    for (let i = 0; i < 20; i++) {
+      const row: any = await env.DB.prepare('SELECT status, score, max_score, percent FROM attempts WHERE id = ?').bind(attemptId).first()
+      if (row && row.status !== 'in_progress') return { score: row.score, max_score: row.max_score, percent: row.percent, alreadySubmitted: true }
+      await new Promise((r) => setTimeout(r, 100))
+    }
+    const row: any = await env.DB.prepare('SELECT status, score, max_score, percent FROM attempts WHERE id = ?').bind(attemptId).first()
+    return { score: row?.score ?? null, max_score: row?.max_score ?? null, percent: row?.percent ?? null, pending: true }
+  }
+
+  /* نافذة صغيرة: أي دفعة إجابات كانت في الطريق لحظة الالتقاط بتخلص قبل
+     ما نقرا الإجابات، فما تضيعش. وبعد الالتقاط مفيش دفعة جديدة بتتقبل. */
+  await new Promise((r) => setTimeout(r, 200))
 
   const rows: any = await env.DB.prepare(
     `SELECT aq.question_id, aq.points, q.type, a.answer_json, a.id AS answer_id
@@ -620,11 +648,25 @@ export async function submitAttempt(env: any, attemptId: string) {
       )
     }
   }
-  if (statements.length) await env.DB.batch(statements)
-  await env.DB.prepare("UPDATE attempts SET submitted_at = ?, status = 'submitted' WHERE id = ?").bind(nowIso(), attemptId).run()
+  /* التصحيح وتحويل الحالة في معاملة واحدة: يا الاتنين يا ولا حاجة */
+  try {
+  statements.push(
+    env.DB.prepare("UPDATE attempts SET submitted_at = ?, status = 'submitted', submit_claim = NULL WHERE id = ?").bind(nowIso(), attemptId),
+  )
+  await env.DB.batch(statements)
+  } catch (error) {
+    /* لو التصحيح وقع، بنفك القفل عشان المحاولة ما تعلقش */
+    await env.DB.prepare('UPDATE attempts SET submit_claim = NULL WHERE id = ?').bind(attemptId).run().catch(() => null)
+    throw error
+  }
   const result = await recomputeAttempt(env, attemptId)
   await logActivity(env, attempt.user_id, 'submit_attempt', { attemptId, label: null })
   try {
+    /* الإشعار مرة واحدة بس: القفل على العمود نفسه */
+    const stamp = nowIso()
+    await env.DB.prepare('UPDATE attempts SET notified_at = ? WHERE id = ? AND notified_at IS NULL').bind(stamp, attemptId).run()
+    const noteRow: any = await env.DB.prepare('SELECT notified_at FROM attempts WHERE id = ?').bind(attemptId).first()
+    if (String(noteRow?.notified_at || '') !== stamp) return result
     const info: any = await env.DB.prepare('SELECT e.title FROM attempts a JOIN exams e ON e.id = a.exam_id WHERE a.id = ?').bind(attemptId).first()
     const percent = Number((result as any)?.percent ?? 0)
     await notify(env, {
