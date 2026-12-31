@@ -524,15 +524,27 @@ add('GET', 'dashboard', async (ctx) => {
     .bind(user.id)
     .all()
 
+  /* كل رقم في استعلام مستقل: قبل كده كان في JOIN على answers بيضاعف
+     صفوف المحاولة بعدد إجاباتها، فدقايق المذاكرة كانت بتتضرب في عدد الأسئلة.
+     وكمان الوقت بيتحسب سقف بمدة الامتحان نفسها، عشان محاولة اتسابت مفتوحة
+     يوم كامل ما تتحسبش ١٧ ساعة مذاكرة. */
   const masteryTotals: any = await env.DB.prepare(
-    `SELECT COUNT(DISTINCT at.id) AS quizzes,
-            COALESCE(SUM(CASE WHEN at.submitted_at IS NOT NULL
-              THEN (julianday(at.submitted_at) - julianday(at.started_at)) * 24 * 60 ELSE 0 END), 0) AS minutes,
-            COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0) AS accuracy
-       FROM attempts at LEFT JOIN answers aa ON aa.attempt_id = at.id
-      WHERE at.user_id = ? AND at.status != 'in_progress'`,
+    `SELECT
+       (SELECT COUNT(*) FROM attempts at
+         WHERE at.user_id = ? AND at.status != 'in_progress') AS quizzes,
+       (SELECT COALESCE(SUM(
+                 CASE WHEN at.submitted_at IS NOT NULL
+                   THEN MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
+                            CASE WHEN e.duration_minutes > 0 THEN e.duration_minutes ELSE 100000 END)
+                   ELSE 0 END), 0)
+          FROM attempts at LEFT JOIN exams e ON e.id = at.exam_id
+         WHERE at.user_id = ? AND at.status != 'in_progress') AS minutes,
+       (SELECT COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL
+                   THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0)
+          FROM answers aa JOIN attempts at ON at.id = aa.attempt_id
+         WHERE at.user_id = ? AND at.status != 'in_progress') AS accuracy`,
   )
-    .bind(user.id)
+    .bind(user.id, user.id, user.id)
     .first()
 
   const activeDays: any = await env.DB.prepare(
