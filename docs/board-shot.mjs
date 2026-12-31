@@ -35,6 +35,12 @@ const status = await ev(`fetch('/api/auth/login',{method:'POST',headers:{'conten
 await send('Page.navigate', { url: `${base}/chapters/${chapter}/board` }); await sleep(5000)
 const m = await ev(`(()=>{const q=s=>document.querySelector(s);const lay=q('.board-layout'),sh=q('.board-shell'),bd=q('.board'),bar=q('.board-bar');const r=e=>e?Math.round(e.getBoundingClientRect().width):null;const cs=lay?getComputedStyle(lay):null;const main=q('main')||q('.app-main')||document.body;return JSON.stringify({login:${status},viewport:innerWidth,mainW:r(main),layoutDisplay:cs&&cs.display,layoutCols:cs&&cs.gridTemplateColumns,layoutW:r(lay),shellW:r(sh),boardW:r(bd),barW:r(bar),layoutChildren:lay?[...lay.children].map(c=>c.className+':'+Math.round(c.getBoundingClientRect().width)):null,railTab:!!q('.rail-tab'),scrollH:document.documentElement.scrollHeight})})()`)
 console.log(m)
+console.log('dbg', await ev(`JSON.stringify({ls:localStorage.getItem('tahsil:rail:board'),rail:!!document.querySelector('.board-layout .rail'),keys:Object.keys(localStorage)})`))
+if (arg('open', '') === '1') {
+  const c1 = await ev(`(()=>{const t=document.querySelector('.rail-tab');if(!t)return 'no-tab';t.click();return 'clicked'})()`)
+  await sleep(1200)
+  console.log('openClick', c1, await ev(`JSON.stringify({rail:!!document.querySelector('.board-layout .rail'),cls:[...document.querySelectorAll('.board-layout > *')].map(e=>e.className)})`))
+}
 const steps = Number(arg('steps', '0'))
 if (steps > 0) {
   await ev(`(()=>{const b=[...document.querySelectorAll('.board-bar button')].find(x=>x.innerText.includes('التالي'));for(let i=0;i<${steps};i++){if(b)b.click()}return !!b})()`)
