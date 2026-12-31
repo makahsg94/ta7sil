@@ -531,18 +531,18 @@ add('GET', 'dashboard', async (ctx) => {
   const masteryTotals: any = await env.DB.prepare(
     `SELECT
        (SELECT COUNT(*) FROM attempts at
-         WHERE at.user_id = ? AND at.status != 'in_progress') AS quizzes,
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS quizzes,
        (SELECT COALESCE(SUM(
                  CASE WHEN at.submitted_at IS NOT NULL
                    THEN MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
                             CASE WHEN e.duration_minutes > 0 THEN e.duration_minutes ELSE 100000 END)
                    ELSE 0 END), 0)
           FROM attempts at LEFT JOIN exams e ON e.id = at.exam_id
-         WHERE at.user_id = ? AND at.status != 'in_progress') AS minutes,
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS minutes,
        (SELECT COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL
                    THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0)
           FROM answers aa JOIN attempts at ON at.id = aa.attempt_id
-         WHERE at.user_id = ? AND at.status != 'in_progress') AS accuracy`,
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS accuracy`,
   )
     .bind(user.id, user.id, user.id)
     .first()

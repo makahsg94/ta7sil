@@ -186,6 +186,25 @@ export function TakeExamPage() {
     }
   }, [flush])
 
+  /* اللي على الجهاز ومش على السيرفر بيتبعت تاني: لو دفعة ضاعت (قفل المتصفح
+     قبل ما الطلب يوصل) الإجابة مش بتضيع معاها. اللي السيرفر عنده ما بيتلمسش. */
+  const reconciled = useRef(false)
+  useEffect(() => {
+    if (!data || !id || reconciled.current) return
+    reconciled.current = true
+    void (async () => {
+      const local = await offlineAttempts.get(id).catch(() => null)
+      if (!local?.answers) return
+      const onServer = (data as any).answers || {}
+      const missing = Object.entries(local.answers).filter(
+        ([questionId, value]) => value !== null && value !== undefined && value !== '' && (onServer as any)[questionId] == null,
+      )
+      if (!missing.length) return
+      for (const [questionId, value] of missing) pendingRef.current[questionId] = value
+      void flush()
+    })()
+  }, [data, id, flush])
+
   const submit = useCallback(async () => {
     if (!id || submittedRef.current) return
     submittedRef.current = true
