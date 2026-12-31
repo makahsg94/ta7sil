@@ -100,7 +100,7 @@ function photoUrl(u: any): string | null {
   const ts = u.photo_updated_at
   if (!ts) return null
   const stamp = Date.parse(ts) || 0
-  return `/api/photos/${u.id}?v=${stamp}`
+  return `/api/photos/${u.id}?v=${stamp}&size=thumb`
 }
 
 const USERNAME_RE = /^[a-zA-Z0-9_.]{3,20}$/
@@ -300,12 +300,28 @@ add('POST', 'profile/photo', async (ctx) => {
   }
   if (bytes.byteLength < 512) throw new HttpError('الصورة صغيرة جدًا أو غير صالحة', 422)
   if (bytes.byteLength > PHOTO_MAX_BYTES) throw new HttpError('الصورة كبيرة جدًا — أقصى حجم 400 كيلوبايت', 413)
+  /* الصورة المصغّرة اختيارية: لو المتصفح جهّزها بنخزنها، ولو لأ القوائم
+     بتكمل بالصورة الأصلية زي الأول */
+  let thumb: { mime: string; bytes: Uint8Array } | null = null
+  const thumbUrl = typeof body.thumbDataUrl === 'string' ? body.thumbDataUrl : ''
+  const thumbMatch = /^data:([a-z/+.-]+);base64,([A-Za-z0-9+/=]+)$/i.exec(thumbUrl)
+  if (thumbMatch && PHOTO_TYPES[thumbMatch[1].toLowerCase()]) {
+    try {
+      const bin = atob(thumbMatch[2])
+      const buf = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i)
+      if (buf.byteLength >= 64 && buf.byteLength <= 96 * 1024) thumb = { mime: PHOTO_TYPES[thumbMatch[1].toLowerCase()], bytes: buf }
+    } catch {
+      thumb = null
+    }
+  }
   const ts = nowIso()
   await ctx.env.DB.prepare(
-    `INSERT INTO user_photos (user_id, mime, bytes, byte_size, updated_at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(user_id) DO UPDATE SET mime = excluded.mime, bytes = excluded.bytes, byte_size = excluded.byte_size, updated_at = excluded.updated_at`,
+    `INSERT INTO user_photos (user_id, mime, bytes, byte_size, thumb_mime, thumb_bytes, thumb_size, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id) DO UPDATE SET mime = excluded.mime, bytes = excluded.bytes, byte_size = excluded.byte_size,
+       thumb_mime = excluded.thumb_mime, thumb_bytes = excluded.thumb_bytes, thumb_size = excluded.thumb_size, updated_at = excluded.updated_at`,
   )
-    .bind(user.id, mime, bytes, bytes.byteLength, ts)
+    .bind(user.id, mime, bytes, bytes.byteLength, thumb?.mime ?? null, thumb?.bytes ?? null, thumb?.bytes.byteLength ?? null, ts)
     .run()
   return json({ ok: true, photo: `/api/photos/${user.id}?v=${Date.parse(ts)}`, updatedAt: ts })
 })
@@ -318,13 +334,16 @@ add('DELETE', 'profile/photo', async (ctx) => {
 
 add('GET', 'photos/:id', async (ctx) => {
   requireUser(ctx)
-  const row: any = await ctx.env.DB.prepare('SELECT mime, bytes, byte_size FROM user_photos WHERE user_id = ?').bind(ctx.p.id).first()
+  const row: any = await ctx.env.DB.prepare('SELECT mime, bytes, byte_size, thumb_mime, thumb_bytes FROM user_photos WHERE user_id = ?').bind(ctx.p.id).first()
   if (!row || !row.bytes) return fail('مفيش صورة لهذا الحساب', 404)
-  const bytes = row.bytes instanceof ArrayBuffer ? new Uint8Array(row.bytes) : new Uint8Array(row.bytes)
+  const wantThumb = ctx.query.get('size') === 'thumb'
+  const useThumb = wantThumb && row.thumb_bytes
+  const raw = useThumb ? row.thumb_bytes : row.bytes
+  const bytes = raw instanceof ArrayBuffer ? new Uint8Array(raw) : new Uint8Array(raw)
   return new Response(bytes, {
     headers: {
       ...SECURITY_HEADERS,
-      'content-type': row.mime || 'image/jpeg',
+      'content-type': (useThumb ? row.thumb_mime : row.mime) || 'image/jpeg',
       'content-length': String(bytes.byteLength),
       'cache-control': 'private, max-age=300',
     },
@@ -535,9 +554,9 @@ add('GET', 'dashboard', async (ctx) => {
        (SELECT COALESCE(SUM(
                  CASE WHEN at.submitted_at IS NOT NULL
                    THEN MAX(0, MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
-                            COALESCE(NULLIF(e.duration_minutes, 0),
-                                     (SELECT MAX(duration_minutes) FROM exams WHERE duration_minutes > 0),
-                                     180)))
+                            MIN(COALESCE(NULLIF(e.duration_minutes, 0),
+                                         (SELECT MAX(duration_minutes) FROM exams WHERE duration_minutes > 0),
+                                         180), 240)))
                    ELSE 0 END), 0)
           FROM attempts at LEFT JOIN exams e ON e.id = at.exam_id
          WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS minutes,
