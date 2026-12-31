@@ -13,15 +13,27 @@ export function FloatingList({
   onPick,
   activeId,
   storageKey,
+  sheetOnPhone = false,
 }: {
   title: string
   items: RailItem[]
   onPick?: (item: RailItem) => void
   activeId?: string
   storageKey: string
+  /** على الموبايل بتفتح كشيت فوق الصفحة بدل ما تتحشر تحت المقال */
+  sheetOnPhone?: boolean
 }) {
   const [open, setOpen] = useState(false)
+  const [phone, setPhone] = useState(false)
   const tucked = useScrollTuck()
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 899px)')
+    const sync = () => setPhone(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     try {
@@ -61,7 +73,7 @@ export function FloatingList({
     )
   }
 
-  return (
+  const rail = (
     <div className="rail">
       <div className="rail-head">
         <span>{title}</span>
@@ -87,4 +99,16 @@ export function FloatingList({
       </nav>
     </div>
   )
+
+  if (sheetOnPhone && phone) {
+    return createPortal(
+      <div className="rail-sheet" role="dialog" aria-modal="true" aria-label={title}>
+        <button type="button" className="rail-sheet-scrim" aria-label="إغلاق القائمة" onClick={() => remember(false)} />
+        {rail}
+      </div>,
+      document.body,
+    )
+  }
+
+  return rail
 }

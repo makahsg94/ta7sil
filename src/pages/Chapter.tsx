@@ -587,6 +587,7 @@ export function ChapterPage() {
         <FloatingList
           title="محتويات الفصل"
           storageKey="tahsil:rail:chapter"
+          sheetOnPhone
           items={sections.map((section) => ({ id: `sec-${section.key}`, label: section.title || 'مقدمة' }))}
           onPick={(item) => {
             const key = item.id.replace('sec-', '')
