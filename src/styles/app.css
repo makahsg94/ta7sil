@@ -3405,10 +3405,12 @@ a.row-item:hover,
 .rail-tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--canvas); color: var(--ink-2); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; box-shadow: var(--shadow-sm); }
 .rail-tab:hover { border-color: var(--line-strong); color: var(--ink); }
 .rail-tab-icon { font-size: 15px; line-height: 1; }
-.board-layout { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start; }
+.board-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.board-layout:has(> .rail) { grid-template-columns: 210px minmax(0, 1fr); }
+.board-layout > .board-shell { min-width: 0; }
 .board-layout > .rail-tab { justify-self: start; }
 @media (max-width: 1200px) {
-  .board-layout { grid-template-columns: 1fr; }
+  .board-layout, .board-layout:has(> .rail) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .rail { position: static; max-height: none; }
