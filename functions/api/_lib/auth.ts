@@ -153,7 +153,7 @@ export async function sessionUser(env: Env, req: Request): Promise<SessionUser |
   /* المسار القديم (جلسة مخزّنة) — بيفضل شغال للكوكيز اللي اتوزعت قبل التغيير */
   const tokenHash = await sha256Hex(token)
   const row: any = await env.DB.prepare(
-    `SELECT ${USER_FIELDS}, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? LIMIT 1`,
+    `SELECT ${USER_FIELDS}, s.expires_at, s.created_at AS session_created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? LIMIT 1`,
   )
     .bind(tokenHash)
     .first()
@@ -163,6 +163,12 @@ export async function sessionUser(env: Env, req: Request): Promise<SessionUser |
     return null
   }
   if (row.status !== 'active') return null
+  /* نفس قاعدة الإبطال بتتطبق على الجلسة القديمة كمان: جلسة اتعملت قبل
+     لحظة الإبطال بتموت، وإلا الطالب الموقوف بيفضل داخل بكوكيه القديم */
+  if (row.sessions_valid_from && row.session_created_at && new Date(row.session_created_at).getTime() < new Date(row.sessions_valid_from).getTime()) {
+    await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run()
+    return null
+  }
   return toSessionUser(row)
 }
 

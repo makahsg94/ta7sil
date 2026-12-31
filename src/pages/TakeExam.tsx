@@ -128,32 +128,41 @@ export function TakeExamPage() {
     setActive(target)
   }, [data])
 
-  const flush = useCallback(async () => {
-    if (!id || id.startsWith('local-') || !isOnline()) return
-    /* بنستنى أي دفعة شغالة الأول، وبعدين نبعت — ترتيب مضمون */
-    await inFlightRef.current
-    const batch = pendingRef.current
-    pendingRef.current = {}
-    const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
-    if (!answers.length) return
-    const seq = ++seqRef.current
-    const send = (async () => {
-    try {
-      const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq })
-      if (res?.expired) {
-        push('انتهى وقت المحاولة وتم تسليمها.', 'error')
-        navigate(`/attempts/${id}/review`, { replace: true })
+  const flush = useCallback(async (): Promise<boolean> => {
+    if (!id || id.startsWith('local-') || !isOnline()) return false
+    /* سلسلة واحدة للدفعات: كل نداء بيتسلسل بعد اللي قبله، وبنحجز مكانه في
+       السلسلة قبل ما نستنى، فمستحيل يبقى فيه دفعتين شغالين في نفس الوقت */
+    const run = inFlightRef.current.then(async (): Promise<boolean> => {
+      const batch = pendingRef.current
+      pendingRef.current = {}
+      const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
+      if (!answers.length) return true
+      const seq = ++seqRef.current
+      try {
+        const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq })
+        if (res?.expired) {
+          push('انتهى وقت المحاولة وتم تسليمها.', 'error')
+          navigate(`/attempts/${id}/review`, { replace: true })
+          return true
+        }
+        if (res?.skipped) {
+          /* السيرفر ماسجّلش الدفعة دي لأن رقمها بقى قديم: مش نجاح.
+             بنرجّعها للطابور والمرة الجاية بتروح برقم أحدث */
+          pendingRef.current = { ...batch, ...pendingRef.current }
+          return false
+        }
+        return true
+      } catch (e: any) {
+        /* فشل الحفظ: بنرجّع الإجابات للطابور وبنرجّع رقم الدفعة، فأي إعادة
+           بتبعت نفس الرقم والسيرفر ما بيكتبهاش مرتين */
+        pendingRef.current = { ...batch, ...pendingRef.current }
+        seqRef.current = Math.max(0, seq - 1)
+        push(e?.message || 'تعذر حفظ الإجابة', 'error')
+        return false
       }
-    } catch (e: any) {
-      /* فشل الحفظ: بنرجّع الإجابات للطابور وبنرجّع رقم الدفعة، فأي إعادة
-         بتبعت نفس الرقم والسيرفر ما بيكتبهاش مرتين */
-      pendingRef.current = { ...batch, ...pendingRef.current }
-      seqRef.current = Math.max(0, seq - 1)
-      push(e?.message || 'تعذر حفظ الإجابة', 'error')
-    }
-    })()
-    inFlightRef.current = send.catch(() => null)
-    await send
+    })
+    inFlightRef.current = run.catch(() => false)
+    return await run.catch(() => false)
   }, [id, navigate, push])
 
   const submit = useCallback(async () => {
@@ -166,7 +175,15 @@ export function TakeExamPage() {
         clearTimeout(flushTimer.current)
         flushTimer.current = null
       }
-      await flush()
+      /* التسليم مايسبقش الحفظ: لو آخر دفعة مانزلتش، بنحاول تاني وبنقف
+         ونقول للطالب، بدل ما نسلم محاولة ناقصة من غير ما حد يعرف */
+      let saved = await flush()
+      if (!saved) saved = await flush()
+      if (!saved) {
+        push('مش قادرين نحفظ آخر إجاباتك. جرّب تسليم تاني بعد لحظة.', 'error')
+        submittedRef.current = false
+        return
+      }
       await api.post(`/attempts/${id}/submit`)
       navigate(`/attempts/${id}/review`)
     } catch (e: any) {

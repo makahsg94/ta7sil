@@ -454,7 +454,12 @@ export function handleExamRoutes(add: Add) {
     if (list.length > 200) return fail('عدد الإجابات كبير جدًا', 413)
     const rows: any = await ctx.env.DB.prepare('SELECT question_id FROM attempt_questions WHERE attempt_id = ?').bind(attempt.id).all()
     const allowed = new Set((rows.results || []).map((r: any) => r.question_id))
-    const statements: any[] = []
+    /* الحارس نفسه جوه المعاملة: أول استعلام بياخد الرقم بس لو لسه أحدث من
+       المخزّن، وكل إجابة بتتكتب مشروطة إن الرقم بقى بتاعنا. كده دفعتين
+       متزامنتين مستحيل يعدّوا الاتنين، حتى لو قراءة الرقم اللي فوق قديمة. */
+    const statements: any[] = [
+      ctx.env.DB.prepare('UPDATE attempts SET answers_seq = ? WHERE id = ? AND COALESCE(answers_seq, 0) < ?').bind(seq, attempt.id, seq),
+    ]
     const ts = nowIso()
     for (const item of list) {
       const questionId = typeof item?.questionId === 'string' ? item.questionId : ''
@@ -463,15 +468,16 @@ export function handleExamRoutes(add: Add) {
       if (answerJson.length > 20000) continue
       statements.push(
         ctx.env.DB.prepare(
-          `INSERT INTO answers (id, attempt_id, question_id, answer_json, answered_at) VALUES (?, ?, ?, ?, ?)
+          `INSERT INTO answers (id, attempt_id, question_id, answer_json, answered_at)
+           SELECT ?, ?, ?, ?, ?
+            WHERE (SELECT COALESCE(answers_seq, 0) FROM attempts WHERE id = ?) = ?
            ON CONFLICT(attempt_id, question_id) DO UPDATE SET answer_json = excluded.answer_json, answered_at = excluded.answered_at`,
-        ).bind(uid(), attempt.id, questionId, answerJson, ts),
+        ).bind(uid(), attempt.id, questionId, answerJson, ts, attempt.id, seq),
       )
     }
-    /* تحديث رقم الدفعة في نفس المعاملة: يا الإجابات ورقمها بيتكتبوا مع بعض، يا ولا حاجة */
-    statements.push(ctx.env.DB.prepare('UPDATE attempts SET answers_seq = ? WHERE id = ?').bind(seq, attempt.id))
-    await ctx.env.DB.batch(statements)
-    return json({ ok: true, saved: statements.length - 1, seq })
+    const results: any = await ctx.env.DB.batch(statements)
+    const won = Number(results?.[0]?.meta?.changes || 0) > 0
+    return json({ ok: true, saved: won ? statements.length - 1 : 0, skipped: !won, seq })
   })
 
   add('POST', 'attempts/:id/submit', async (ctx) => {
