@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { offlineAttempts, offlineContent, isOnline } from '../lib/offline'
+import { useAuth } from '../lib/session'
 import { QUESTION_TYPES } from '../lib/format'
 import { Badge, Icon, Loading, Modal, useToast } from '../components/ui'
 
@@ -28,6 +29,8 @@ export function TakeExamPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const push = useToast()
+  const { user } = useAuth()
+  const currentUserId = user?.id || ''
   const [data, setData] = useState<AttemptData | null>(null)
   const [answers, setAnswers] = useState<Record<string, any>>({})
   const [error, setError] = useState('')
@@ -36,6 +39,17 @@ export function TakeExamPage() {
   const [remaining, setRemaining] = useState('—')
   const [low, setLow] = useState(false)
   const submittedRef = useRef(false)
+  /* الإجابات بتتجمّع في دفعة واحدة بدل كتابة لكل سؤال: ٤١ سؤال = كتابة واحدة
+     تقريبًا كل ثانية بدل ٤١ رحلة على قاعدة البيانات. */
+  const pendingRef = useRef<Record<string, any>>({})
+  const flushTimer = useRef<any>(null)
+  /* رقم الدفعة بيبدأ من وقت البدء وبيزيد: إعادة المحاولة بعد فشل شبكة بتبعت
+     نفس الرقم، فالسيرفر بيعرف إنها نفس الدفعة وما بيكتبهاش مرتين. */
+  const seqRef = useRef<number>(Date.now())
+  /* الدفعات بتبعت واحدة ورا التانية: مفيش دفعة بتطلع قبل ما اللي قبلها تتأكد.
+     من غير ده ممكن دفعة أحدث توصل قبل أقدم، والأقدم تترفض ويضيع محتواها. */
+  const inFlightRef = useRef<Promise<any>>(Promise.resolve())
+
   const timers = useRef<Record<string, any>>({})
   const [flagged, setFlagged] = useState<Record<string, boolean>>({})
   const [active, setActive] = useState(0)
@@ -117,13 +131,111 @@ export function TakeExamPage() {
     setActive(target)
   }, [data])
 
+  const flush = useCallback(async (keepalive = false): Promise<boolean> => {
+    if (!id || id.startsWith('local-') || !isOnline()) return false
+    /* سلسلة واحدة للدفعات: كل نداء بيتسلسل بعد اللي قبله، وبنحجز مكانه في
+       السلسلة قبل ما نستنى، فمستحيل يبقى فيه دفعتين شغالين في نفس الوقت */
+    const run = inFlightRef.current.then(async (): Promise<boolean> => {
+      const batch = pendingRef.current
+      pendingRef.current = {}
+      const answers = Object.entries(batch).map(([questionId, answer]) => ({ questionId, answer }))
+      if (!answers.length) return true
+      const seq = ++seqRef.current
+      try {
+        const res = await api.post<{ expired?: boolean; skipped?: boolean }>(`/attempts/${id}/answers`, { answers, seq }, { keepalive })
+        if (res?.expired) {
+          push('انتهى وقت المحاولة وتم تسليمها.', 'error')
+          navigate(`/attempts/${id}/review`, { replace: true })
+          return true
+        }
+        if (res?.skipped) {
+          /* السيرفر ماسجّلش الدفعة دي لأن رقمها بقى قديم: مش نجاح.
+             بنرجّعها للطابور والمرة الجاية بتروح برقم أحدث */
+          pendingRef.current = { ...batch, ...pendingRef.current }
+          return false
+        }
+        return true
+      } catch (e: any) {
+        /* فشل الحفظ: بنرجّع الإجابات للطابور وبنرجّع رقم الدفعة، فأي إعادة
+           بتبعت نفس الرقم والسيرفر ما بيكتبهاش مرتين */
+        pendingRef.current = { ...batch, ...pendingRef.current }
+        seqRef.current = Math.max(0, seq - 1)
+        push(e?.message || 'تعذر حفظ الإجابة', 'error')
+        return false
+      }
+    })
+    inFlightRef.current = run.catch(() => false)
+    return await run.catch(() => false)
+  }, [id, navigate, push])
+
+  /* الباب بيتقفل أو التاب بيروح للخلفية: بنبعت اللي في الطابور على طول.
+     keepalive عشان المتصفح مايلغيش الطلب وهو خارج من الصفحة. */
+  useEffect(() => {
+    const send = () => {
+      if (flushTimer.current) {
+        clearTimeout(flushTimer.current)
+        flushTimer.current = null
+      }
+      void flush(true)
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') send()
+    }
+    window.addEventListener('pagehide', send)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', send)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [flush])
+
+  /* اللي على الجهاز ومش على السيرفر بيتبعت تاني: لو دفعة ضاعت (قفل المتصفح
+     قبل ما الطلب يوصل) الإجابة مش بتضيع معاها. اللي السيرفر عنده ما بيتلمسش. */
+  const reconciled = useRef(false)
+  useEffect(() => {
+    if (!data || !id || reconciled.current) return
+    reconciled.current = true
+    void (async () => {
+      const attempt = (data as any).attempt || {}
+      /* ما بنكتبش بعد التسليم ولا بعد ما الوقت يخلص */
+      if (attempt.status && attempt.status !== 'in_progress') return
+      if (typeof attempt.remainingSeconds === 'number' && attempt.remainingSeconds <= 0) return
+      const local = await offlineAttempts.get(id).catch(() => null)
+      if (!local?.answers) return
+      if (local.userId && currentUserId && local.userId !== currentUserId) return
+      const onServer = (data as any).answers || {}
+      /* أي سؤال السيرفر عنده — ولو إجابته اتشالت (null) — ملكه هو، مش بنلمسه */
+      const missing = Object.entries(local.answers).filter(
+        ([questionId, value]) => value !== null && value !== undefined && value !== '' && !(questionId in (onServer as any)),
+      )
+      if (!missing.length) return
+      for (const [questionId, value] of missing) pendingRef.current[questionId] = value
+      void flush()
+    })()
+  }, [data, id, flush])
+
   const submit = useCallback(async () => {
     if (!id || submittedRef.current) return
     submittedRef.current = true
     setBusy(true)
     try {
       if (!isOnline() || id.startsWith('local-')) throw { offline: true }
+      if (flushTimer.current) {
+        clearTimeout(flushTimer.current)
+        flushTimer.current = null
+      }
+      /* التسليم مايسبقش الحفظ: لو آخر دفعة مانزلتش، بنحاول تاني وبنقف
+         ونقول للطالب، بدل ما نسلم محاولة ناقصة من غير ما حد يعرف */
+      let saved = await flush()
+      if (!saved) saved = await flush()
+      if (!saved) {
+        push('مش قادرين نحفظ آخر إجاباتك. جرّب تسليم تاني بعد لحظة.', 'error')
+        submittedRef.current = false
+        return
+      }
       await api.post(`/attempts/${id}/submit`)
+      /* اتسلّمت خلاص: النسخة المحلية مش محتاجة تفضل على الجهاز */
+      await offlineAttempts.remove(id).catch(() => undefined)
       navigate(`/attempts/${id}/review`)
     } catch (e: any) {
       if (e?.offline || !isOnline()) {
@@ -167,23 +279,24 @@ export function TakeExamPage() {
     async (questionId: string, answer: any) => {
       if (!id) return
       /* كل إجابة بتتحفظ على الجهاز كمان، عشان تقفل التطبيق وترجع تلاقيها */
+      /* بنكتب النسخة المحلية دايمًا — حتى لو الطالب أونلاين — عشان لو الدفعة
+         ضاعت وقت القفل تبقى الإجابة موجودة على الجهاز وتترفع عند التحميل */
       const localRow = await offlineAttempts.get(id)
-      if (localRow) {
-        await offlineAttempts.save({ ...localRow, answers: { ...localRow.answers, [questionId]: answer } })
-      }
+      const merged = { ...(localRow?.answers || {}), [questionId]: answer }
+      await offlineAttempts.save(
+        localRow
+          ? { ...localRow, userId: currentUserId, answers: merged }
+          : { id, userId: currentUserId, examId: '', examTitle: '', startedAt: new Date().toISOString(), answers: merged, state: 'draft' },
+      ).catch(() => undefined)
       if (!isOnline() || id.startsWith('local-')) return
-      try {
-        const res = await api.put<{ expired?: boolean }>(`/attempts/${id}/answers/${questionId}`, { answer })
-        if (res.expired) {
-          push('انتهى وقت المحاولة وتم تسليمها.', 'error')
-          navigate(`/attempts/${id}/review`, { replace: true })
-          return
-        }
-      } catch (e: any) {
-        push(e.message || 'تعذر حفظ الإجابة', 'error')
-      }
+      pendingRef.current[questionId] = answer
+      if (flushTimer.current) return
+      flushTimer.current = setTimeout(() => {
+        flushTimer.current = null
+        void flush()
+      }, 3000)
     },
-    [id, navigate, push],
+    [id, navigate, push, flush],
   )
 
   const setAnswer = useCallback(

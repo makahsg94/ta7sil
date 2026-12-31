@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api, setUnauthorizedHandler } from './api'
-import { offlineContent } from './offline'
+import { offlineAttempts, offlineContent } from './offline'
 
 export type Role = 'super_admin' | 'content_manager' | 'student'
 export type User = {
@@ -20,6 +20,7 @@ type AuthValue = {
   user: User | null
   loading: boolean
   needsSetup: boolean
+  unread: number
   refresh: () => Promise<void>
   login: (username: string, password: string) => Promise<User>
   register: (name: string, username: string, password: string, phone?: string) => Promise<User>
@@ -59,6 +60,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   /* لو فيه مستخدم محفوظ، أول رسم بيحصل فورًا من غير ما نستنى الشبكة */
   const [loading, setLoading] = useState(!cached)
   const [needsSetup, setNeedsSetup] = useState(false)
+  const [unread, setUnread] = useState(0)
 
   const setUser = useCallback((next: User | null) => {
     setUserState(next)
@@ -66,27 +68,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const refresh = useCallback(async () => {
-    /* النداءين مابيعتمدوش على بعض، فبيمشوا مع بعض: أول رسم بيستنى رحلة واحدة مش اتنين */
-    const [status, me] = await Promise.allSettled([
-      api.get<{ needsSetup: boolean }>('/setup/status'),
-      api.get<{ user: User }>('/auth/me'),
-    ])
-    const needs = status.status === 'fulfilled' && status.value.needsSetup
-    if (me.status === 'fulfilled') {
-      setNeedsSetup(needs)
-      setUser(needs ? null : me.value.user)
+    /* رحلة واحدة: الهوية والإشعارات وحالة الإعداد بتيجي مع بعض */
+    try {
+      const res = await api.get<{ user: User; unread: number; needsSetup: boolean }>('/bootstrap')
+      setNeedsSetup(!!res.needsSetup)
+      setUnread(Number(res.unread || 0))
+      setUser(res.needsSetup ? null : res.user)
       setLoading(false)
       return
+    } catch {
+      /* مش داخلين، أو الشبكة واقعة: بنكمّل من غير ما نطرد حد */
     }
-    /* النداء فشل (أوفلاين أو السيرفر وقع): بنكمّل بالمستخدم المحفوظ.
-       الفشل هنا معناه «مش عارفين»، مش «مش داخل» — فما ينفعش يطرده. */
     const kept = readCachedUser()
-    setNeedsSetup(needs)
     if (kept) {
       setUserState(kept)
       setLoading(false)
       return
     }
+    /* مش داخلين فعلاً: هنا بس محتاجين نعرف إذا كانت المنصة محتاجة إعداد */
+    await api.get<{ needsSetup: boolean }>('/setup/status').then((res) => setNeedsSetup(!!res.needsSetup)).catch(() => undefined)
     const offline = await offlineContent.get<{ user: User }>('/auth/me').catch(() => null)
     const fromCache = offline?.data?.user || null
     if (fromCache) setUser(fromCache)
@@ -117,13 +117,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await api.post('/auth/logout')
     } finally {
+      /* الأجهزة مشتركة: محاولات الطالب مايفضلوش على الجهاز بعد خروجه */
+      await offlineAttempts.clearAll().catch(() => undefined)
       setUser(null)
     }
   }, [setUser])
 
   const value = useMemo<AuthValue>(
-    () => ({ user, loading, needsSetup, refresh, login, register, logout, setUser }),
-    [user, loading, needsSetup, refresh, login, register, logout],
+    () => ({ user, loading, needsSetup, unread, refresh, login, register, logout, setUser }),
+    [user, loading, needsSetup, unread, refresh, login, register, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

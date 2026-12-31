@@ -431,6 +431,55 @@ export function handleExamRoutes(add: Add) {
     return json({ ok: true })
   })
 
+  /* حفظ مجموعة إجابات في كتابة واحدة: الامتحان ٤١ سؤال كان بيكتب ٤١ مرة،
+     دلوقتي بيكتب مرة واحدة لكل دفعة (العميل بيجمّعها كل ثانية تقريبًا). */
+  add('POST', 'attempts/:id/answers', async (ctx) => {
+    const user = requireUser(ctx)
+    const attempt: any = await ctx.env.DB.prepare('SELECT * FROM attempts WHERE id = ? AND user_id = ?').bind(ctx.p.id, user.id).first()
+    if (!attempt) return fail('المحاولة غير موجودة', 404)
+    if (attempt.status !== 'in_progress') return fail('تم تسليم هذه المحاولة', 409)
+    if (attempt.expires_at && new Date(attempt.expires_at).getTime() < Date.now()) {
+      await submitAttempt(ctx.env, attempt.id)
+      return json({ expired: true, attemptId: attempt.id })
+    }
+    const body = await readJson(ctx.req)
+    const list = Array.isArray(body.answers) ? body.answers : []
+    if (!list.length) return json({ ok: true, saved: 0 })
+    /* ترقيم الدفعات: أي دفعة أقدم أو متكررة بتتجاهل، فإعادة المحاولة بعد فشل
+       شبكة ما بتكتبش مرتين وما بتلخبطش الترتيب. */
+    const seq = Number(body.seq)
+    if (!Number.isFinite(seq) || seq <= 0) return fail('رقم الدفعة مطلوب', 422)
+    const applied = Number(attempt.answers_seq || 0)
+    if (seq <= applied) return json({ ok: true, saved: 0, skipped: true, seq })
+    if (list.length > 200) return fail('عدد الإجابات كبير جدًا', 413)
+    const rows: any = await ctx.env.DB.prepare('SELECT question_id FROM attempt_questions WHERE attempt_id = ?').bind(attempt.id).all()
+    const allowed = new Set((rows.results || []).map((r: any) => r.question_id))
+    /* الحارس نفسه جوه المعاملة: أول استعلام بياخد الرقم بس لو لسه أحدث من
+       المخزّن، وكل إجابة بتتكتب مشروطة إن الرقم بقى بتاعنا. كده دفعتين
+       متزامنتين مستحيل يعدّوا الاتنين، حتى لو قراءة الرقم اللي فوق قديمة. */
+    const statements: any[] = [
+      ctx.env.DB.prepare('UPDATE attempts SET answers_seq = ? WHERE id = ? AND COALESCE(answers_seq, 0) < ?').bind(seq, attempt.id, seq),
+    ]
+    const ts = nowIso()
+    for (const item of list) {
+      const questionId = typeof item?.questionId === 'string' ? item.questionId : ''
+      if (!questionId || !allowed.has(questionId)) continue
+      const answerJson = JSON.stringify(item.answer ?? null)
+      if (answerJson.length > 20000) continue
+      statements.push(
+        ctx.env.DB.prepare(
+          `INSERT INTO answers (id, attempt_id, question_id, answer_json, answered_at)
+           SELECT ?, ?, ?, ?, ?
+            WHERE (SELECT COALESCE(answers_seq, 0) FROM attempts WHERE id = ?) = ?
+           ON CONFLICT(attempt_id, question_id) DO UPDATE SET answer_json = excluded.answer_json, answered_at = excluded.answered_at`,
+        ).bind(uid(), attempt.id, questionId, answerJson, ts, attempt.id, seq),
+      )
+    }
+    const results: any = await ctx.env.DB.batch(statements)
+    const won = Number(results?.[0]?.meta?.changes || 0) > 0
+    return json({ ok: true, saved: won ? statements.length - 1 : 0, skipped: !won, seq })
+  })
+
   add('POST', 'attempts/:id/submit', async (ctx) => {
     const user = requireUser(ctx)
     const attempt: any = await ctx.env.DB.prepare('SELECT * FROM attempts WHERE id = ? AND user_id = ?').bind(ctx.p.id, user.id).first()
@@ -526,10 +575,49 @@ async function correctAnswerPayload(env: any, questionId: string) {
   }
 }
 
-export async function submitAttempt(env: any, attemptId: string) {
+export async function submitAttempt(env: any, attemptId: string, isRetry = false) {
   const attempt: any = await env.DB.prepare('SELECT * FROM attempts WHERE id = ?').bind(attemptId).first()
   if (!attempt) throw new HttpError('المحاولة غير موجودة', 404)
-  if (attempt.status !== 'in_progress') return { score: attempt.score, max_score: attempt.max_score, percent: attempt.percent }
+
+  /* مقارنة-وتبديل: طلب تسليم واحد بس بيكسب. اللي يخسر بيستنى النتيجة
+     اللي كسب بدل ما يصحّح تاني. الالتقاط بيتم بواحد في نفس الجملة،
+     فمستحيل اتنين يعدّوا الفحص مع بعض. */
+  const claim = uid()
+  /* قفل التسليم بيتفك بعد ١٠ ثواني — التصحيح نفسه بياخد ثانيتين أو تلاتة،
+     وأي طالب واقف قدام امتحانه مش هيستنى دقيقة. */
+  const staleBefore = new Date(Date.now() - 10_000).toISOString()
+  const won: any = await env.DB.prepare(
+    "UPDATE attempts SET submit_claim = ? WHERE id = ? AND status = 'in_progress' AND (submit_claim IS NULL OR submit_claim < ?)",
+  )
+    .bind(claim, attemptId, staleBefore)
+    .run()
+  /* تغييرات Turso مش دايمًا بترجع عدد الصفوف، فبنتأكد بالقراءة: القفل اللي
+     كتبناه هو اللي في الصف؟ لو أيوه يبقى إحنا اللي كسبنا. */
+  const claimedRow: any = await env.DB.prepare('SELECT submit_claim FROM attempts WHERE id = ?').bind(attemptId).first()
+  const wonIt = String(claimedRow?.submit_claim || '') === claim
+  if (!wonIt) {
+    /* خسر: يا اتسلّمت خلاص، يا التسليم التاني شغال. بنستنى لحد ٨ ثواني لحد ما
+       النتيجة الحقيقية تبقى موجودة — الطالب مش هيشوف صفر مكانها. */
+    for (let i = 0; i < 80; i++) {
+      const row: any = await env.DB.prepare('SELECT status, score, max_score, percent, passed FROM attempts WHERE id = ?').bind(attemptId).first()
+      /* بنستنى التصحيح يخلص فعلاً: status بتبقى submitted قبل ما الدرجات تتكتب،
+         فلو رجعنا وقتها الطالب هيشوف صفر. */
+      const finished = row && (row.status === 'graded' || (row.status === 'submitted' && Number(row.max_score) > 0))
+      if (finished) return { score: row.score, max_score: row.max_score, percent: row.percent, passed: row.passed, alreadySubmitted: true }
+      await new Promise((r) => setTimeout(r, 100))
+    }
+    /* لسه واقف؟ بنفك القفل ونعيد المحاولة مرة واحدة بس، من غير ما نرجع أصفار */
+    if (!isRetry) {
+      await env.DB.prepare("UPDATE attempts SET submit_claim = NULL WHERE id = ? AND status = 'in_progress'").bind(attemptId).run().catch(() => null)
+      const left: any = await env.DB.prepare('SELECT submit_claim, status FROM attempts WHERE id = ?').bind(attemptId).first()
+      if (left && left.status === 'in_progress' && !left.submit_claim) return submitAttempt(env, attemptId, true)
+    }
+    return { pending: true }
+  }
+
+  /* نافذة صغيرة: أي دفعة إجابات كانت في الطريق لحظة الالتقاط بتخلص قبل
+     ما نقرا الإجابات، فما تضيعش. وبعد الالتقاط مفيش دفعة جديدة بتتقبل. */
+  await new Promise((r) => setTimeout(r, 200))
 
   const rows: any = await env.DB.prepare(
     `SELECT aq.question_id, aq.points, q.type, a.answer_json, a.id AS answer_id
@@ -577,11 +665,25 @@ export async function submitAttempt(env: any, attemptId: string) {
       )
     }
   }
-  if (statements.length) await env.DB.batch(statements)
-  await env.DB.prepare("UPDATE attempts SET submitted_at = ?, status = 'submitted' WHERE id = ?").bind(nowIso(), attemptId).run()
+  /* التصحيح وتحويل الحالة في معاملة واحدة: يا الاتنين يا ولا حاجة */
+  try {
+  statements.push(
+    env.DB.prepare("UPDATE attempts SET submitted_at = ?, status = 'submitted', submit_claim = NULL WHERE id = ?").bind(nowIso(), attemptId),
+  )
+  await env.DB.batch(statements)
+  } catch (error) {
+    /* لو التصحيح وقع، بنفك القفل عشان المحاولة ما تعلقش */
+    await env.DB.prepare('UPDATE attempts SET submit_claim = NULL WHERE id = ?').bind(attemptId).run().catch(() => null)
+    throw error
+  }
   const result = await recomputeAttempt(env, attemptId)
   await logActivity(env, attempt.user_id, 'submit_attempt', { attemptId, label: null })
   try {
+    /* الإشعار مرة واحدة بس: القفل على العمود نفسه */
+    const stamp = nowIso()
+    await env.DB.prepare('UPDATE attempts SET notified_at = ? WHERE id = ? AND notified_at IS NULL').bind(stamp, attemptId).run()
+    const noteRow: any = await env.DB.prepare('SELECT notified_at FROM attempts WHERE id = ?').bind(attemptId).first()
+    if (String(noteRow?.notified_at || '') !== stamp) return result
     const info: any = await env.DB.prepare('SELECT e.title FROM attempts a JOIN exams e ON e.id = a.exam_id WHERE a.id = ?').bind(attemptId).first()
     const percent = Number((result as any)?.percent ?? 0)
     await notify(env, {

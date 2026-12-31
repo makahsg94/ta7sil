@@ -100,7 +100,7 @@ function photoUrl(u: any): string | null {
   const ts = u.photo_updated_at
   if (!ts) return null
   const stamp = Date.parse(ts) || 0
-  return `/api/photos/${u.id}?v=${stamp}`
+  return `/api/photos/${u.id}?v=${stamp}&size=thumb`
 }
 
 const USERNAME_RE = /^[a-zA-Z0-9_.]{3,20}$/
@@ -153,14 +153,25 @@ add('POST', 'auth/login', async ({ env, req }) => {
   if (await overLimit(env, accountKey, 10, 5)) return fail('محاولات كثيرة على هذا الحساب. جرّب بعد 10 دقائق.', 429)
   const user: any = await env.DB.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE LIMIT 1').bind(username).first()
   const ok = user ? await verifyPassword(password, user.password_hash, user.password_salt) : false
-  if (!ok) await noteHit(env, accountKey)
-  await recordLoginAttempt(env, username, ip, ok)
-  if (!ok || !user) return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+  if (!ok) {
+    /* المحاولات الفاشلة بس هي اللي بتتسجل: عدّاد الحماية بيقرا الفشل،
+       وصف لكل دخول ناجح كان بياكل كتابة كاملة من ميزانية الدخول. */
+    await noteHit(env, accountKey)
+    await recordLoginAttempt(env, username, ip, false)
+    return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
+  }
+  if (!user) return fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401)
   if (user.status !== 'active') return fail('هذا الحساب موقوف. تواصل مع إدارة المنصة.', 403)
-  const ts = nowIso()
-  await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(ts, user.id).run()
+  /* آخر دخول بيتحدّث كل ٥ دقايق على الأكثر بدل كل دخول — الرقم بيبقى مفيد
+     وبنوفّر كتابة كاملة في المسار الحرج. */
+  const lastSeen = user.last_login_at ? new Date(user.last_login_at).getTime() : 0
+  if (!lastSeen || Date.now() - lastSeen > 5 * 60_000) {
+    await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(nowIso(), user.id).run()
+  }
+  /* إنشاء الجلسة هو الكتابة الوحيدة اللي الطلب بيستناها. */
   const token = await createSession(env, user.id, req)
-  await trimSessions(env, user.id)
+  /* تنضيف الجلسات القديمة مش لازم يحصل مع كل دخول. */
+  if (Math.random() < 0.1) await trimSessions(env, user.id)
   return json({ ok: true, user: publicUser(user) }, 200, { 'set-cookie': sessionCookie(token, 7 * 86400) })
 })
 
@@ -198,6 +209,28 @@ add('POST', 'auth/logout', async ({ env, req }) => {
 add('GET', 'auth/me', async (ctx) => {
   const user = requireUser(ctx)
   return json({ user: publicUser(user) })
+})
+
+/* نداء واحد بيجاوب على تلات أسئلة: مين الطالب، عنده كام إشعار جديد، والمنصة
+   محتاجة إعداد ولا لأ — بدل تلات رحلات منفصلة في كل صفحة. */
+add('GET', 'bootstrap', async (ctx) => {
+  const user = requireUser(ctx)
+  const row: any = await ctx.env.DB.prepare(
+    `SELECT
+       (SELECT COUNT(*) FROM users) AS users_total,
+       (SELECT COUNT(*) FROM users WHERE role = 'super_admin') AS admin_total,
+       (SELECT COUNT(*) FROM notifications n
+          LEFT JOIN notification_reads r ON r.notification_id = n.id AND r.user_id = ?
+         WHERE (n.user_id IS NULL OR n.user_id = ?) AND r.notification_id IS NULL) AS unread`,
+  )
+    .bind(user.id, user.id)
+    .first()
+  return json({
+    user: publicUser(user),
+    unread: Number(row?.unread || 0),
+    needsSetup: Number(row?.users_total || 0) === 0,
+    hasAdmin: Number(row?.admin_total || 0) > 0,
+  })
 })
 
 add('POST', 'auth/password-request', async ({ env, req }) => {
@@ -267,12 +300,28 @@ add('POST', 'profile/photo', async (ctx) => {
   }
   if (bytes.byteLength < 512) throw new HttpError('الصورة صغيرة جدًا أو غير صالحة', 422)
   if (bytes.byteLength > PHOTO_MAX_BYTES) throw new HttpError('الصورة كبيرة جدًا — أقصى حجم 400 كيلوبايت', 413)
+  /* الصورة المصغّرة اختيارية: لو المتصفح جهّزها بنخزنها، ولو لأ القوائم
+     بتكمل بالصورة الأصلية زي الأول */
+  let thumb: { mime: string; bytes: Uint8Array } | null = null
+  const thumbUrl = typeof body.thumbDataUrl === 'string' ? body.thumbDataUrl : ''
+  const thumbMatch = /^data:([a-z/+.-]+);base64,([A-Za-z0-9+/=]+)$/i.exec(thumbUrl)
+  if (thumbMatch && PHOTO_TYPES[thumbMatch[1].toLowerCase()]) {
+    try {
+      const bin = atob(thumbMatch[2])
+      const buf = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i)
+      if (buf.byteLength >= 64 && buf.byteLength <= 96 * 1024) thumb = { mime: PHOTO_TYPES[thumbMatch[1].toLowerCase()], bytes: buf }
+    } catch {
+      thumb = null
+    }
+  }
   const ts = nowIso()
   await ctx.env.DB.prepare(
-    `INSERT INTO user_photos (user_id, mime, bytes, byte_size, updated_at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(user_id) DO UPDATE SET mime = excluded.mime, bytes = excluded.bytes, byte_size = excluded.byte_size, updated_at = excluded.updated_at`,
+    `INSERT INTO user_photos (user_id, mime, bytes, byte_size, thumb_mime, thumb_bytes, thumb_size, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id) DO UPDATE SET mime = excluded.mime, bytes = excluded.bytes, byte_size = excluded.byte_size,
+       thumb_mime = excluded.thumb_mime, thumb_bytes = excluded.thumb_bytes, thumb_size = excluded.thumb_size, updated_at = excluded.updated_at`,
   )
-    .bind(user.id, mime, bytes, bytes.byteLength, ts)
+    .bind(user.id, mime, bytes, bytes.byteLength, thumb?.mime ?? null, thumb?.bytes ?? null, thumb?.bytes.byteLength ?? null, ts)
     .run()
   return json({ ok: true, photo: `/api/photos/${user.id}?v=${Date.parse(ts)}`, updatedAt: ts })
 })
@@ -285,13 +334,16 @@ add('DELETE', 'profile/photo', async (ctx) => {
 
 add('GET', 'photos/:id', async (ctx) => {
   requireUser(ctx)
-  const row: any = await ctx.env.DB.prepare('SELECT mime, bytes, byte_size FROM user_photos WHERE user_id = ?').bind(ctx.p.id).first()
+  const row: any = await ctx.env.DB.prepare('SELECT mime, bytes, byte_size, thumb_mime, thumb_bytes FROM user_photos WHERE user_id = ?').bind(ctx.p.id).first()
   if (!row || !row.bytes) return fail('مفيش صورة لهذا الحساب', 404)
-  const bytes = row.bytes instanceof ArrayBuffer ? new Uint8Array(row.bytes) : new Uint8Array(row.bytes)
+  const wantThumb = ctx.query.get('size') === 'thumb'
+  const useThumb = wantThumb && row.thumb_bytes
+  const raw = useThumb ? row.thumb_bytes : row.bytes
+  const bytes = raw instanceof ArrayBuffer ? new Uint8Array(raw) : new Uint8Array(raw)
   return new Response(bytes, {
     headers: {
       ...SECURITY_HEADERS,
-      'content-type': row.mime || 'image/jpeg',
+      'content-type': (useThumb ? row.thumb_mime : row.mime) || 'image/jpeg',
       'content-length': String(bytes.byteLength),
       'cache-control': 'private, max-age=300',
     },
@@ -491,15 +543,29 @@ add('GET', 'dashboard', async (ctx) => {
     .bind(user.id)
     .all()
 
+  /* كل رقم في استعلام مستقل: قبل كده كان في JOIN على answers بيضاعف
+     صفوف المحاولة بعدد إجاباتها، فدقايق المذاكرة كانت بتتضرب في عدد الأسئلة.
+     وكمان الوقت بيتحسب سقف بمدة الامتحان نفسها، عشان محاولة اتسابت مفتوحة
+     يوم كامل ما تتحسبش ١٧ ساعة مذاكرة. */
   const masteryTotals: any = await env.DB.prepare(
-    `SELECT COUNT(DISTINCT at.id) AS quizzes,
-            COALESCE(SUM(CASE WHEN at.submitted_at IS NOT NULL
-              THEN (julianday(at.submitted_at) - julianday(at.started_at)) * 24 * 60 ELSE 0 END), 0) AS minutes,
-            COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0) AS accuracy
-       FROM attempts at LEFT JOIN answers aa ON aa.attempt_id = at.id
-      WHERE at.user_id = ? AND at.status != 'in_progress'`,
+    `SELECT
+       (SELECT COUNT(*) FROM attempts at
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS quizzes,
+       (SELECT COALESCE(SUM(
+                 CASE WHEN at.submitted_at IS NOT NULL
+                   THEN MAX(0, MIN((julianday(at.submitted_at) - julianday(at.started_at)) * 1440,
+                            MIN(COALESCE(NULLIF(e.duration_minutes, 0),
+                                         (SELECT MAX(duration_minutes) FROM exams WHERE duration_minutes > 0),
+                                         180), 240)))
+                   ELSE 0 END), 0)
+          FROM attempts at LEFT JOIN exams e ON e.id = at.exam_id
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS minutes,
+       (SELECT COALESCE(AVG(CASE WHEN aa.is_correct IS NOT NULL
+                   THEN (CASE WHEN aa.is_correct = 1 THEN 100 ELSE 0 END) END), 0)
+          FROM answers aa JOIN attempts at ON at.id = aa.attempt_id
+         WHERE at.user_id = ? AND at.status != 'in_progress' AND at.submitted_at IS NOT NULL) AS accuracy`,
   )
-    .bind(user.id)
+    .bind(user.id, user.id, user.id)
     .first()
 
   const activeDays: any = await env.DB.prepare(

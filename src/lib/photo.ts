@@ -164,7 +164,33 @@ function toDataUrl(blob: Blob): Promise<string> {
   })
 }
 
-export type PreparedPhoto = { dataUrl: string; bytes: number; kind: PhotoKind; width: number; height: number }
+export type PreparedPhoto = { dataUrl: string; bytes: number; kind: PhotoKind; width: number; height: number; thumbDataUrl?: string }
+
+/* صورة مصغّرة 96×96 WebP للوحات والقوائم: الصورة الكاملة 320px بتتبعت
+   في الملف الشخصي بس، والقوائم بتاخد المصغّرة */
+const THUMB_SIZE = 96
+const THUMB_QUALITY = 0.8
+
+function encodeAs(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new PhotoError('المتصفح مش قادر يجهّز الصورة'))),
+      type,
+      quality,
+    )
+  })
+}
+
+async function makeThumb(source: CanvasImageSource, width: number, height: number): Promise<string | undefined> {
+  try {
+    const canvas = toSquareCanvas(source, width, height, THUMB_SIZE)
+    let blob = await encodeAs(canvas, 'image/webp', THUMB_QUALITY)
+    if (blob.type !== 'image/webp') blob = await encodeAs(canvas, 'image/jpeg', THUMB_QUALITY)
+    return await toDataUrl(blob)
+  } catch {
+    return undefined
+  }
+}
 
 export async function preparePhoto(file: File): Promise<PreparedPhoto> {
   if (!file || file.size === 0) throw new PhotoError('الملف فاضي — اختار صورة تانية')
@@ -206,7 +232,8 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto> {
       for (const quality of QUALITIES) {
         const encoded = await encode(canvas, quality)
         if (encoded.size <= PHOTO_MAX_BYTES) {
-          return { dataUrl: await toDataUrl(encoded), bytes: encoded.size, kind, width: size, height: size }
+          const thumbDataUrl = await makeThumb(decoded.source, decoded.width, decoded.height)
+          return { dataUrl: await toDataUrl(encoded), bytes: encoded.size, kind, width: size, height: size, thumbDataUrl }
         }
       }
     }

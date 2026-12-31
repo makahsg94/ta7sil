@@ -61,6 +61,78 @@ const ACTIVITY_LABELS: Record<string, string> = {
   admin_action: 'تغيير في لوحة التحكم',
 }
 
+/* تصفير ترتيب طالب واحد من الداشبورد — للمشرفين بس.
+   بيأثر على النقاط في المتصدرين، ومش بيمسح أي محاولة أو نتيجة من سجل الطالب. */
+function LeaderboardResetPanel() {
+  const push = useToast()
+  const [rows, setRows] = useState<{ id: string; name: string; username: string; leaderboard_reset_at?: string | null }[]>([])
+  const [pick, setPick] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    api
+      .get<{ users: any[] }>('/admin/users')
+      .then((res) => setRows((res.users || []).filter((u: any) => u.role === 'student')))
+      .catch(() => setRows([]))
+  }, [])
+
+  const chosen = rows.find((r) => r.id === pick) || null
+
+  const reset = async () => {
+    if (!chosen) return
+    setBusy(true)
+    try {
+      await api.post(`/admin/users/${chosen.id}/leaderboard-reset`)
+      setRows((prev) => prev.map((r) => (r.id === chosen.id ? { ...r, leaderboard_reset_at: new Date().toISOString() } : r)))
+      push(`اتصفّر ترتيب ${chosen.name} — نقاطه في المتصدرين بتبدأ من الصفر`)
+    } catch (error: any) {
+      push(error?.message || 'مش قادر أصفّر الترتيب دلوقتي')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const undo = async () => {
+    if (!chosen) return
+    setBusy(true)
+    try {
+      await api.del(`/admin/users/${chosen.id}/leaderboard-reset`)
+      setRows((prev) => prev.map((r) => (r.id === chosen.id ? { ...r, leaderboard_reset_at: null } : r)))
+      push(`رجّعت ترتيب ${chosen.name} زي ما كان`)
+    } catch (error: any) {
+      push(error?.message || 'مش قادر أرجّع الترتيب دلوقتي')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="panel" style={{ marginTop: 18 }}>
+      <SectionHead title="تصفير ترتيب طالب" />
+      <p className="panel-note">بيبدأ نقاط الطالب من الصفر في المتصدرين. محاولاته ونتايجه بتفضل في سجله زي ما هي.</p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="اختار الطالب" style={{ flex: '1 1 200px', minWidth: 0 }}>
+          <option value="">اختار طالب</option>
+          {rows.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name} · {r.username}
+              {r.leaderboard_reset_at ? ' (مصفّر)' : ''}
+            </option>
+          ))}
+        </select>
+        <button type="button" className="btn btn-sm" disabled={!chosen || busy} onClick={reset}>
+          صفّر الترتيب
+        </button>
+        {chosen?.leaderboard_reset_at ? (
+          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={undo}>
+            إلغاء التصفير
+          </button>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
 export function DashboardPage() {
   const { user } = useAuth()
   const [data, setData] = useState<Dashboard | null>(null)
@@ -321,6 +393,8 @@ export function DashboardPage() {
               />
             </div>
           )}
+
+          {isStaff(user?.role) ? <LeaderboardResetPanel /> : null}
 
           <SectionHead title="آخر نشاط" />
           {data.activity.length ? (

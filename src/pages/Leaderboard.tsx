@@ -109,7 +109,11 @@ export function LeaderboardPage() {
                       <td>
                         <span className="leader-name">
                           <span className="avatar avatar-sm">
-                            {entry.photo ? <img src={entry.photo} alt="" /> : (entry.name || '؟').trim().slice(0, 1)}
+                            {entry.photo ? (
+                              <img src={entry.photo} alt="" width={28} height={28} loading="lazy" decoding="async" />
+                            ) : (
+                              (entry.name || '؟').trim().slice(0, 1)
+                            )}
                           </span>
                           <span>
                             {entry.name}

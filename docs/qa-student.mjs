@@ -11,14 +11,16 @@ if (!/^qa_pc_[a-z0-9]{1,4}$/.test(name)) throw new Error('bad name')
 const conn = connect({ url: process.env.TURSO_URL, authToken: process.env.TURSO_TOKEN })
 const now = new Date().toISOString()
 if (cmd === 'create') {
+  const ri = args.indexOf('--role')
+  const role = (ri >= 0 ? args[ri + 1] : 'student').trim()
   const password = 'Qa!' + crypto.randomBytes(6).toString('hex')
   const salt = crypto.randomBytes(16)
   const hash = crypto.pbkdf2Sync(password, salt, 20000, 32, 'sha256').toString('hex')
   const id = 'u_' + crypto.randomBytes(8).toString('hex')
   await conn.run(
     `INSERT INTO users (id, username, name, role, password_hash, password_salt, status, created_at, updated_at, hide_from_leaderboard)
-     VALUES (?,?,?,'student',?,?,'active',?,?,1)`,
-    id, name, 'اختبار خريطة الإتقان', hash, salt.toString('base64'), now, now,
+     VALUES (?,?,?,?,?,?,'active',?,?,1)`,
+    id, name, 'اختبار خريطة الإتقان', role, hash, salt.toString('base64'), now, now,
   )
   console.log(JSON.stringify({ id, username: name, password }))
 } else if (cmd === 'delete') {

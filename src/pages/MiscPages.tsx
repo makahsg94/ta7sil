@@ -284,7 +284,7 @@ export function ProfilePage() {
     try {
       const prepared = await preparePhoto(file)
       setPhotoStep('جارٍ رفع الصورة…')
-      await api.post('/profile/photo', { dataUrl: prepared.dataUrl })
+      await api.post('/profile/photo', { dataUrl: prepared.dataUrl, thumbDataUrl: prepared.thumbDataUrl })
       await refresh()
       push('تم تحديث صورتك')
     } catch (err: any) {

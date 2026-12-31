@@ -623,24 +623,29 @@
 }
 
 /* زر محتويات الفصل: دايرة صغيرة زي المساعد، مش شريط على سطر القراية */
-@media (max-width: 899px) {
+.rail-tab {
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  inset-inline-start: 16px;
+  inset-inline-end: auto;
+  bottom: 18px;
+  font-size: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-tab .rail-tab-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+@media (min-width: 900px) {
   .rail-tab {
-    width: 56px;
-    height: 56px;
-    min-height: 56px;
-    padding: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    inset-inline-start: 16px;
-    inset-inline-end: auto;
-    bottom: 18px;
-    font-size: 0;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-  .rail-tab .rail-tab-icon {
-    font-size: 20px;
-    line-height: 1;
+    inset-inline-start: auto;
+    inset-inline-end: 16px;
+    bottom: 84px;
   }
 }
 .rail-tab.is-tucked {
